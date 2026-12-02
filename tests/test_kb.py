@@ -69,3 +69,41 @@ def test_example_from_spec_is_in_core():
 
 def test_core_patterns_do_not_collide_after_preprocessing():
     assert pattern_collisions(build_kb(CORE, None)) == []
+
+
+# ---------------------------------------------------------------- Task 6: intent families
+
+FAMILY = {
+    "family": "likes_food", "id_prefix": "F_FOOD", "context_set": "awaiting_yes_no",
+    "entity_fields": ["en", "id", "fact_en", "fact_id"],
+    "patterns": {"en": ["do you like {en}", "is {en} tasty"], "id": ["kamu suka {id}", "{id} enak tidak"]},
+    "responses": {"en": ["{En}? Yes! {fact_en} 😋"], "id": ["{Id}? Suka! {fact_id} 😋"]},
+    "follow_up": {"en": ["Do you like {en} too?"], "id": ["Kamu suka {id} juga?"]},
+    "entities": [["pizza", "pizza", "Cheesy and warm.", "Kejunya meleleh."],
+                 ["fried rice", "nasi goreng", "A classic.", "Menu sejuta umat."]],
+}
+
+
+def test_expand_family_substitutes_every_field():
+    intents = expand_family(FAMILY)
+    assert [i["intent"] for i in intents] == ["likes_food_pizza", "likes_food_fried_rice"]
+    assert [i["id"] for i in intents] == ["F_FOOD_PIZZA", "F_FOOD_FRIED_RICE"]
+    rice = intents[1]
+    assert rice["patterns"]["en"] == ["do you like fried rice", "is fried rice tasty"]
+    assert rice["patterns"]["id"][1] == "nasi goreng enak tidak"
+    assert rice["responses"]["en"] == ["Fried rice? Yes! A classic. 😋"]
+    assert rice["responses"]["id"] == ["Nasi goreng? Suka! Menu sejuta umat. 😋"]
+    assert rice["follow_up"]["id"] == ["Kamu suka nasi goreng juga?"]
+    assert rice["acknowledgments"] == {"en": [], "id": []}
+    assert rice["family"] == "likes_food" and rice["context_set"] == "awaiting_yes_no"
+
+
+def test_full_kb_valid():
+    kb = build_kb(CORE, FAMILIES)
+    assert validate_kb(kb) == []
+    # 200 core + 224 "what_is"; remaining families (food, hobby, places, ...) are deferred
+    assert len(kb["intents"]) >= 420
+
+
+def test_full_kb_patterns_do_not_collide_after_preprocessing():
+    assert pattern_collisions(build_kb(CORE, FAMILIES)) == []

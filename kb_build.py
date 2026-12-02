@@ -19,9 +19,39 @@ def _read(path) -> dict | list:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
+def _capitalize(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
 def expand_family(family: dict) -> list[dict]:
-    """Satu Intent Family → satu Intent per entitas (Task 6)."""
-    return []
+    """Satu Intent Family → satu Intent per entitas.
+
+    Template memakai placeholder {en} {id} {fact_en} {fact_id}; {En} dan {Id} = huruf awal kapital.
+    Setiap entitas ditulis sebagai list sesuai urutan `entity_fields`.
+    """
+    intents = []
+    for row in family["entities"]:
+        values = dict(zip(family["entity_fields"], row))
+        values |= {"En": _capitalize(values["en"]), "Id": _capitalize(values["id"])}
+        key = _slug(values["en"])
+
+        def fill(field: str) -> dict:
+            templates = family.get(field, {})
+            return {lang: [t.format(**values) for t in templates.get(lang, [])] for lang in LANGS}
+
+        intents.append({
+            "id": f"{family['id_prefix']}_{key.upper()}",
+            "intent": f"{family['family']}_{key}",
+            "family": family["family"],
+            **{field: fill(field) for field in FIELDS},
+            "context_set": family.get("context_set"),
+            "context_required": None,
+        })
+    return intents
 
 
 def build_kb(core_path, families_path=None) -> dict:
