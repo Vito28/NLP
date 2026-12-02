@@ -470,7 +470,8 @@
    "cakep": "cantik",
    "ganteng": "tampan",
    "babay": "sampai jumpa",
-   "bubay": "sampai jumpa"
+   "bubay": "sampai jumpa",
+   "menangis": "nangis"
   }
  },
  "synonyms": {
@@ -540,7 +541,6 @@
     "for sure"
    ],
    "no": [
-    "no way",
     "not at all",
     "of course not"
    ],
@@ -560,7 +560,6 @@
     "wonderful",
     "excellent",
     "superb",
-    "brilliant",
     "terrific",
     "fabulous"
    ],
@@ -569,8 +568,7 @@
     "not bad",
     "pretty good",
     "doing well",
-    "doing good",
-    "okay i guess"
+    "doing good"
    ],
    "bad": [
     "terrible",
@@ -597,15 +595,13 @@
     "upset",
     "feeling down",
     "gloomy",
-    "miserable",
-    "heartbroken"
+    "miserable"
    ],
    "happy": [
     "glad",
     "joyful",
     "cheerful",
-    "delighted",
-    "thrilled"
+    "delighted"
    ],
    "angry": [
     "mad",
@@ -716,8 +712,6 @@
     "baik baik saja",
     "alhamdulillah baik",
     "baik baik",
-    "lumayan",
-    "lumayan baik",
     "fine"
    ],
    "buruk": [
@@ -739,7 +733,6 @@
    "sedih": [
     "murung",
     "tidak bahagia",
-    "patah hati",
     "kecewa"
    ],
    "senang": [

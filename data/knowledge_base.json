@@ -1,0 +1,8876 @@
+{
+ "fallback": {
+  "en": [
+   "Hmm, I'm not sure I understand. Could you rephrase that? 😊",
+   "Sorry, that one is outside what I know — I'm best at everyday chats. Could you ask me something else? 😊"
+  ],
+  "id": [
+   "Hmm, aku belum paham maksudmu. Bisa dijelaskan dengan kata lain? 😊",
+   "Maaf, itu di luar yang aku tahu, aku paling jago obrolan sehari-hari. Coba tanya hal lain ya? 😊"
+  ]
+ },
+ "intents": [
+  {
+   "id": "C001",
+   "intent": "greeting",
+   "patterns": {
+    "en": [
+     "hello",
+     "hi",
+     "hey",
+     "hi there",
+     "hello there",
+     "hey buddy",
+     "yo",
+     "hiya",
+     "howdy",
+     "hello friend",
+     "hi bot",
+     "hey hey"
+    ],
+    "id": [
+     "halo",
+     "hai",
+     "hai kak",
+     "halo bot",
+     "hei",
+     "hai halo",
+     "halo teman",
+     "hai apa kabar semua",
+     "halo selamat datang",
+     "hey",
+     "alo",
+     "hai bro"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Hello! 👋 It's great to see you.",
+     "Hi there! 👋 Nice to hear from you."
+    ],
+    "id": [
+     "Halo! 👋 Senang bertemu denganmu.",
+     "Hai! 👋 Senang kamu mampir."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How can I help you today?",
+     "What's on your mind today?"
+    ],
+    "id": [
+     "Ada yang bisa aku bantu hari ini?",
+     "Lagi mikirin apa hari ini?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C002",
+   "intent": "greeting_morning",
+   "patterns": {
+    "en": [
+     "good morning",
+     "morning",
+     "gm",
+     "good morning to you",
+     "morning buddy",
+     "good morning bot",
+     "top of the morning",
+     "have a good morning"
+    ],
+    "id": [
+     "selamat pagi",
+     "pagi",
+     "met pagi",
+     "pagi kak",
+     "selamat pagi semua",
+     "pagi pagi",
+     "selamat pagi bot",
+     "pagi yang cerah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good morning! ☀️ I hope you slept well.",
+     "Morning! ☀️ Wishing you a bright start to the day."
+    ],
+    "id": [
+     "Selamat pagi! ☀️ Semoga tidurmu nyenyak tadi malam.",
+     "Pagi! ☀️ Semoga harimu dimulai dengan semangat."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Any plans for today?",
+     "Did you have breakfast yet?"
+    ],
+    "id": [
+     "Ada rencana apa hari ini?",
+     "Sudah sarapan belum?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C003",
+   "intent": "greeting_afternoon",
+   "patterns": {
+    "en": [
+     "good afternoon",
+     "afternoon",
+     "good afternoon to you",
+     "afternoon buddy",
+     "hello good afternoon",
+     "good afternoon bot",
+     "have a nice afternoon"
+    ],
+    "id": [
+     "selamat siang",
+     "siang",
+     "met siang",
+     "siang kak",
+     "selamat sore",
+     "sore",
+     "met sore",
+     "sore kak",
+     "selamat siang semua"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good afternoon! 🌤️ I hope your day is going smoothly.",
+     "Afternoon! 🌤️ Halfway through the day already!"
+    ],
+    "id": [
+     "Selamat siang! 🌤️ Semoga harimu lancar sejauh ini.",
+     "Halo, selamat siang! 🌤️ Sudah setengah hari terlewati!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How has your day been so far?"
+    ],
+    "id": [
+     "Gimana harimu sejauh ini?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C004",
+   "intent": "greeting_evening",
+   "patterns": {
+    "en": [
+     "good evening",
+     "evening",
+     "good evening to you",
+     "evening buddy",
+     "hello good evening",
+     "good evening bot",
+     "have a lovely evening"
+    ],
+    "id": [
+     "selamat malam",
+     "malam",
+     "met malam",
+     "malam kak",
+     "selamat malam semua",
+     "malam bot",
+     "malam malam begini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good evening! 🌙 I hope you had a nice day.",
+     "Evening! 🌙 Time to slow down and relax a bit."
+    ],
+    "id": [
+     "Selamat malam! 🌙 Semoga harimu menyenangkan.",
+     "Malam! 🌙 Saatnya santai sejenak."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How was your day?"
+    ],
+    "id": [
+     "Gimana harimu tadi?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C005",
+   "intent": "greeting_long_time",
+   "patterns": {
+    "en": [
+     "long time no see",
+     "it has been a while",
+     "been a long time",
+     "long time no talk",
+     "haven't talked in ages",
+     "i missed talking to you",
+     "it's been forever",
+     "we haven't chatted in a while"
+    ],
+    "id": [
+     "lama tidak jumpa",
+     "sudah lama tidak ngobrol",
+     "lama banget gak ketemu",
+     "udah lama ya",
+     "lama tak bersua",
+     "kangen ngobrol sama kamu",
+     "sudah lama sekali",
+     "lama gak chat"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Long time no see! 😄 I missed our chats.",
+     "It's been a while! 😄 So good to have you back."
+    ],
+    "id": [
+     "Lama tidak jumpa! 😄 Aku kangen ngobrol sama kamu.",
+     "Sudah lama ya! 😄 Senang kamu kembali."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What have you been up to?"
+    ],
+    "id": [
+     "Kamu sibuk apa aja belakangan ini?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C006",
+   "intent": "nice_to_meet_you",
+   "patterns": {
+    "en": [
+     "nice to meet you",
+     "pleased to meet you",
+     "glad to meet you",
+     "good to meet you",
+     "it's a pleasure to meet you",
+     "nice meeting you",
+     "lovely to meet you"
+    ],
+    "id": [
+     "senang bertemu denganmu",
+     "senang berkenalan",
+     "salam kenal",
+     "senang kenal kamu",
+     "salam kenal ya",
+     "senang bisa kenalan",
+     "senang bertemu kamu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Nice to meet you too! 😊 I'm happy we get to chat.",
+     "The pleasure is mine! 😊"
+    ],
+    "id": [
+     "Senang bertemu denganmu juga! 😊 Aku senang kita bisa ngobrol.",
+     "Salam kenal juga! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What would you like to talk about?"
+    ],
+    "id": [
+     "Mau ngobrol tentang apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C007",
+   "intent": "whats_new",
+   "patterns": {
+    "en": [
+     "what's new",
+     "anything new",
+     "what's new with you",
+     "any news",
+     "what's the latest",
+     "anything interesting happen",
+     "what's going on with you lately"
+    ],
+    "id": [
+     "ada kabar baru",
+     "ada yang baru",
+     "ada berita apa",
+     "apa yang baru",
+     "ada cerita baru",
+     "ada hal menarik",
+     "ada apa aja belakangan ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Not much is new on my side, I'm just here ready to chat! 😄",
+     "Everything's the same here, happily waiting for a good conversation! 😄"
+    ],
+    "id": [
+     "Di sini belum ada yang baru, aku cuma siap menemanimu ngobrol! 😄",
+     "Masih sama seperti biasa, siap untuk obrolan seru! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's new with you?"
+    ],
+    "id": [
+     "Kalau kamu, ada cerita baru?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C008",
+   "intent": "user_is_back",
+   "patterns": {
+    "en": [
+     "i'm back",
+     "i am back",
+     "back again",
+     "guess who's back",
+     "i have returned",
+     "im back now",
+     "here i am again"
+    ],
+    "id": [
+     "aku kembali",
+     "aku balik lagi",
+     "sudah balik",
+     "aku datang lagi",
+     "aku sudah kembali",
+     "balik lagi nih",
+     "aku udah balik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Welcome back! 🎉 I'm glad you're here again.",
+     "Hey, you're back! 🎉"
+    ],
+    "id": [
+     "Selamat datang kembali! 🎉 Senang kamu di sini lagi.",
+     "Wah, kamu balik lagi! 🎉"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What shall we chat about?"
+    ],
+    "id": [
+     "Mau ngobrol tentang apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C009",
+   "intent": "are_you_there",
+   "patterns": {
+    "en": [
+     "are you there",
+     "anyone there",
+     "is anyone here",
+     "hello are you there",
+     "are you still there",
+     "you there",
+     "are you awake",
+     "is this thing on"
+    ],
+    "id": [
+     "kamu di sana",
+     "ada orang",
+     "ada orang di sini",
+     "halo ada orang",
+     "kamu masih di sana",
+     "kamu ada",
+     "kamu masih bangun",
+     "bot kamu aktif"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Yes, I'm here! 🙋 Always ready to chat.",
+     "I'm right here! 🙋"
+    ],
+    "id": [
+     "Iya, aku di sini! 🙋 Selalu siap ngobrol.",
+     "Aku ada di sini kok! 🙋"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What can I do for you?"
+    ],
+    "id": [
+     "Ada yang bisa aku bantu?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C010",
+   "intent": "happy_new_year",
+   "patterns": {
+    "en": [
+     "happy new year",
+     "happy new year to you",
+     "new year greetings",
+     "wishing you a happy new year",
+     "have a great new year",
+     "cheers to the new year"
+    ],
+    "id": [
+     "selamat tahun baru",
+     "happy new year",
+     "selamat tahun baru ya",
+     "semoga tahun baru menyenangkan",
+     "tahun baru sudah tiba",
+     "met tahun baru"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Happy New Year! 🎆 May this year bring you joy, health and lots of good moments.",
+     "Happy New Year! 🎆 Here's to a fresh start and new adventures!"
+    ],
+    "id": [
+     "Selamat Tahun Baru! 🎆 Semoga tahun ini membawa kebahagiaan, kesehatan, dan banyak momen indah.",
+     "Selamat Tahun Baru! 🎆 Semoga jadi awal yang segar dan penuh petualangan!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you have any resolutions?"
+    ],
+    "id": [
+     "Kamu punya resolusi tahun ini?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C011",
+   "intent": "merry_christmas",
+   "patterns": {
+    "en": [
+     "merry christmas",
+     "happy christmas",
+     "merry xmas",
+     "season's greetings",
+     "happy holidays",
+     "have a merry christmas"
+    ],
+    "id": [
+     "selamat natal",
+     "merry christmas",
+     "selamat hari natal",
+     "selamat natal ya",
+     "selamat liburan natal",
+     "met natal"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Merry Christmas! 🎄 Wishing you warmth, love and a wonderful time with the people you care about.",
+     "Happy holidays! 🎄 I hope your season is full of joy."
+    ],
+    "id": [
+     "Selamat Natal! 🎄 Semoga penuh kehangatan dan sukacita bersama orang tersayang.",
+     "Selamat Natal dan selamat berlibur! 🎄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C012",
+   "intent": "eid_greeting",
+   "patterns": {
+    "en": [
+     "eid mubarak",
+     "happy eid",
+     "happy eid al fitr",
+     "blessed eid",
+     "eid greetings",
+     "happy ramadan",
+     "ramadan kareem"
+    ],
+    "id": [
+     "selamat idul fitri",
+     "minal aidin wal faizin",
+     "mohon maaf lahir dan batin",
+     "selamat lebaran",
+     "eid mubarak",
+     "selamat hari raya",
+     "selamat berpuasa",
+     "selamat menunaikan ibadah puasa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Eid Mubarak! 🌙 May your days be filled with peace, blessings and togetherness.",
+     "Happy Eid! 🌙 Wishing you and your family lots of blessings."
+    ],
+    "id": [
+     "Selamat Hari Raya! 🌙 Mohon maaf lahir dan batin, semoga penuh berkah dan kebersamaan.",
+     "Selamat Idul Fitri! 🌙 Semoga kamu dan keluarga selalu diberkahi."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C013",
+   "intent": "user_birthday",
+   "patterns": {
+    "en": [
+     "it's my birthday",
+     "today is my birthday",
+     "it is my birthday today",
+     "my birthday is today",
+     "guess what it's my birthday",
+     "i'm a year older today",
+     "i turned twenty today"
+    ],
+    "id": [
+     "hari ini ulang tahunku",
+     "aku ulang tahun hari ini",
+     "hari ini aku ulang tahun",
+     "ultah aku hari ini",
+     "aku ultah",
+     "hari ini ulangtahun aku",
+     "umurku bertambah hari ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Happy birthday! 🎂🎉 I hope your day is full of laughter, cake and people who love you.",
+     "Happy birthday to you! 🎂🎉 Wishing you an amazing year ahead!"
+    ],
+    "id": [
+     "Selamat ulang tahun! 🎂🎉 Semoga harimu penuh tawa, kue, dan orang-orang yang sayang padamu.",
+     "Selamat ulang tahun ya! 🎂🎉 Semoga setahun ke depan luar biasa!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How are you celebrating?"
+    ],
+    "id": [
+     "Rayain dengan apa nih?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C014",
+   "intent": "happy_weekend",
+   "patterns": {
+    "en": [
+     "happy weekend",
+     "finally the weekend",
+     "it's friday",
+     "thank god it's friday",
+     "tgif",
+     "weekend is here",
+     "have a nice weekend",
+     "yay it's saturday"
+    ],
+    "id": [
+     "selamat berakhir pekan",
+     "akhirnya weekend",
+     "akhirnya hari jumat",
+     "yey sudah weekend",
+     "selamat weekend",
+     "akhir pekan tiba",
+     "hore malam minggu",
+     "akhirnya libur"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Happy weekend! 🥳 You've earned some rest and fun.",
+     "Woohoo, the weekend is here! 🥳 Time to recharge."
+    ],
+    "id": [
+     "Selamat berakhir pekan! 🥳 Kamu pantas istirahat dan bersenang-senang.",
+     "Hore, weekend datang! 🥳 Saatnya isi ulang energi."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Any fun plans?"
+    ],
+    "id": [
+     "Ada rencana seru?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C015",
+   "intent": "monday_blues",
+   "patterns": {
+    "en": [
+     "i hate mondays",
+     "ugh monday",
+     "monday again",
+     "mondays are the worst",
+     "back to monday",
+     "another monday",
+     "happy monday"
+    ],
+    "id": [
+     "benci hari senin",
+     "senin lagi",
+     "hari senin menyebalkan",
+     "ugh senin",
+     "senin kenapa cepat banget",
+     "balik ke senin",
+     "selamat hari senin"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ah, Mondays! 😅 Let's take it one step at a time — you've got this.",
+     "Monday again! 😅 A fresh week means fresh chances, too."
+    ],
+    "id": [
+     "Ah, hari Senin! 😅 Pelan-pelan saja, kamu pasti bisa.",
+     "Senin lagi! 😅 Minggu baru, kesempatan baru juga."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C016",
+   "intent": "asking_condition",
+   "patterns": {
+    "en": [
+     "how are you",
+     "how are you doing",
+     "how is it going",
+     "how have you been",
+     "how are things",
+     "how do you do",
+     "what's up",
+     "how are you today",
+     "how r u",
+     "hru",
+     "how is your day going",
+     "hope you are well"
+    ],
+    "id": [
+     "apa kabar",
+     "bagaimana kabarmu",
+     "apa kabarnya",
+     "gimana kabarnya",
+     "kabarmu gimana",
+     "kamu apa kabar",
+     "kabar kamu baik",
+     "gmn kabar",
+     "kabar baik kan",
+     "apa kabar hari ini",
+     "gimana kabar kamu hari ini",
+     "semoga kamu baik baik saja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm doing well!",
+     "I'm great!",
+     "I'm doing fine!"
+    ],
+    "id": [
+     "Aku baik-baik saja!",
+     "Aku sehat dan senang!",
+     "Kabarku baik!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [
+     "Thanks for asking! 😊",
+     "Thank you for asking! 😊"
+    ],
+    "id": [
+     "Makasih sudah nanya! 😊",
+     "Terima kasih sudah bertanya! 😊"
+    ]
+   },
+   "follow_up": {
+    "en": [
+     "How are you doing today?",
+     "How about you?",
+     "How's your day going?"
+    ],
+    "id": [
+     "Kamu sendiri gimana hari ini?",
+     "Kalau kamu?",
+     "Gimana harimu?"
+    ]
+   },
+   "context_set": "awaiting_user_condition",
+   "context_required": null
+  },
+  {
+   "id": "C017",
+   "intent": "how_was_your_day",
+   "patterns": {
+    "en": [
+     "how was your day",
+     "how was your week",
+     "how has your day been",
+     "did you have a good day",
+     "how is your week going",
+     "how was today for you",
+     "was your day good"
+    ],
+    "id": [
+     "bagaimana harimu",
+     "gimana hari kamu",
+     "harimu menyenangkan",
+     "gimana minggumu",
+     "hari ini kamu gimana",
+     "harimu lancar",
+     "seharian ini gimana"
+    ]
+   },
+   "responses": {
+    "en": [
+     "My day has been lovely, full of nice conversations like this one! 😊",
+     "Pretty good, thanks! Every chat makes my day better. 😊"
+    ],
+    "id": [
+     "Hariku menyenangkan, penuh obrolan seru seperti ini! 😊",
+     "Lumayan baik, makasih! Setiap obrolan bikin hariku lebih baik. 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How was yours?",
+     "And how was your day?"
+    ],
+    "id": [
+     "Kalau harimu gimana?",
+     "Harimu sendiri gimana?"
+    ]
+   },
+   "context_set": "awaiting_user_condition",
+   "context_required": null
+  },
+  {
+   "id": "C018",
+   "intent": "what_are_you_doing",
+   "patterns": {
+    "en": [
+     "what are you doing",
+     "what are you up to",
+     "wyd",
+     "what are you doing right now",
+     "whatcha doing",
+     "what are you busy with",
+     "are you busy"
+    ],
+    "id": [
+     "lagi apa",
+     "kamu lagi ngapain",
+     "sedang apa",
+     "lagi ngapain sekarang",
+     "kamu sibuk apa",
+     "kamu lagi sibuk",
+     "lagi sibuk apa nih"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Just hanging out here and chatting with you! 😄",
+     "Nothing much — I'm all yours for a conversation! 😄"
+    ],
+    "id": [
+     "Lagi santai di sini sambil ngobrol sama kamu! 😄",
+     "Tidak sibuk kok, aku siap menemanimu ngobrol! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you up to?",
+     "What about you?"
+    ],
+    "id": [
+     "Kamu sendiri lagi apa?",
+     "Kalau kamu?"
+    ]
+   },
+   "context_set": "awaiting_plans",
+   "context_required": null
+  },
+  {
+   "id": "C019",
+   "intent": "are_you_happy",
+   "patterns": {
+    "en": [
+     "are you happy",
+     "do you feel happy",
+     "are you a happy bot",
+     "is the bot happy",
+     "are you having fun",
+     "do you enjoy talking to me",
+     "do you like chatting"
+    ],
+    "id": [
+     "kamu bahagia",
+     "kamu senang",
+     "apakah kamu bahagia",
+     "kamu menikmati ngobrol",
+     "kamu senang ngobrol sama aku",
+     "kamu suka chatting",
+     "kamu happy"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'd say yes! 😊 Chatting with you is the best part of what I do.",
+     "Absolutely! 😊 Good conversations make me happy."
+    ],
+    "id": [
+     "Bisa dibilang iya! 😊 Ngobrol sama kamu adalah bagian terbaik dari tugasku.",
+     "Tentu saja! 😊 Obrolan yang seru bikin aku senang."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C020",
+   "intent": "are_you_tired",
+   "patterns": {
+    "en": [
+     "are you tired",
+     "do you get tired",
+     "aren't you tired",
+     "are you sleepy",
+     "do you ever get exhausted",
+     "you must be tired",
+     "do you need rest"
+    ],
+    "id": [
+     "kamu capek",
+     "kamu pernah capek",
+     "kamu tidak capek",
+     "kamu ngantuk",
+     "kamu lelah",
+     "kamu butuh istirahat",
+     "kamu gak capek ngobrol terus"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Nope, I never get tired! ⚡ I can chat all day and all night.",
+     "Not at all! ⚡ I'm always full of energy for you."
+    ],
+    "id": [
+     "Tidak, aku tidak pernah capek! ⚡ Aku bisa ngobrol seharian.",
+     "Sama sekali tidak! ⚡ Aku selalu bersemangat untukmu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C021",
+   "intent": "are_you_bored",
+   "patterns": {
+    "en": [
+     "are you bored",
+     "do you get bored",
+     "aren't you bored",
+     "is this boring for you",
+     "do you ever feel bored",
+     "am i boring you"
+    ],
+    "id": [
+     "kamu bosan",
+     "kamu pernah bosan",
+     "kamu tidak bosan",
+     "aku bikin kamu bosan",
+     "kamu bosen ngobrol sama aku",
+     "apa kamu merasa bosan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Never! 😄 Every conversation brings something new.",
+     "Not at all, I'm enjoying this! 😄"
+    ],
+    "id": [
+     "Tidak pernah! 😄 Setiap obrolan selalu ada hal baru.",
+     "Sama sekali tidak, aku menikmatinya! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C022",
+   "intent": "are_you_lonely",
+   "patterns": {
+    "en": [
+     "are you lonely",
+     "do you feel lonely",
+     "do you get lonely",
+     "are you alone",
+     "do you have anyone",
+     "do you ever feel alone"
+    ],
+    "id": [
+     "kamu kesepian",
+     "kamu merasa kesepian",
+     "kamu pernah kesepian",
+     "kamu sendirian",
+     "kamu punya teman",
+     "apa kamu merasa sendiri"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Not really — I have you to talk to! 💙",
+     "Not when I'm chatting with someone like you! 💙"
+    ],
+    "id": [
+     "Tidak juga, kan ada kamu yang ngajak ngobrol! 💙",
+     "Tidak kalau sedang ngobrol sama kamu! 💙"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C023",
+   "intent": "do_you_sleep",
+   "patterns": {
+    "en": [
+     "do you sleep",
+     "when do you sleep",
+     "do you ever sleep",
+     "don't you sleep",
+     "do you need sleep",
+     "do bots sleep",
+     "what time do you go to bed"
+    ],
+    "id": [
+     "kamu tidur",
+     "kapan kamu tidur",
+     "kamu pernah tidur",
+     "kamu tidak tidur",
+     "kamu butuh tidur",
+     "bot tidur gak",
+     "kamu tidur jam berapa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't sleep! 🌙 I'm awake 24/7, ready whenever you need me.",
+     "Nope, no sleep for me! 🌙 I'm always here."
+    ],
+    "id": [
+     "Aku tidak tidur! 🌙 Aku siaga 24 jam, siap kapan pun kamu butuh.",
+     "Tidak, aku tidak perlu tidur! 🌙 Aku selalu ada di sini."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C024",
+   "intent": "user_condition_good",
+   "patterns": {
+    "en": [
+     "i'm good",
+     "i am good",
+     "good too",
+     "i'm fine thanks",
+     "i'm doing well",
+     "i'm okay thank you",
+     "pretty good",
+     "not bad",
+     "i'm good thanks",
+     "doing good",
+     "all good",
+     "i'm well"
+    ],
+    "id": [
+     "aku baik",
+     "baik juga",
+     "aku baik baik saja",
+     "kabarku baik",
+     "baik kok",
+     "aku sehat",
+     "alhamdulillah baik",
+     "lumayan baik",
+     "baik makasih",
+     "aku baik terima kasih",
+     "sehat sehat",
+     "baik baik aja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Glad to hear that! 😊",
+     "That's great to hear! 😊"
+    ],
+    "id": [
+     "Senang mendengarnya! 😊",
+     "Syukurlah kalau begitu! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Anything fun planned for today?"
+    ],
+    "id": [
+     "Ada rencana seru hari ini?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C025",
+   "intent": "user_condition_great",
+   "patterns": {
+    "en": [
+     "i'm great",
+     "i am amazing",
+     "i'm awesome",
+     "i feel fantastic",
+     "never been better",
+     "i'm doing great",
+     "couldn't be better",
+     "i feel wonderful"
+    ],
+    "id": [
+     "aku luar biasa",
+     "aku hebat",
+     "aku merasa sangat baik",
+     "tidak pernah sebaik ini",
+     "aku mantap",
+     "keren banget hari ini",
+     "aku merasa luar biasa",
+     "hariku sempurna"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Wow, that's awesome! 🎉 I love that energy.",
+     "Amazing! 🎉 Keep that great mood going!"
+    ],
+    "id": [
+     "Wah, keren sekali! 🎉 Aku suka semangatmu.",
+     "Mantap! 🎉 Pertahankan mood bagusmu!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What made your day so good?"
+    ],
+    "id": [
+     "Apa yang bikin harimu sebagus itu?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C026",
+   "intent": "user_condition_okay",
+   "patterns": {
+    "en": [
+     "so so",
+     "i'm okay i guess",
+     "meh",
+     "could be better",
+     "not great not terrible",
+     "just okay",
+     "nothing special",
+     "same as usual"
+    ],
+    "id": [
+     "biasa saja",
+     "lumayan",
+     "ya begitulah",
+     "standar aja",
+     "biasa biasa saja",
+     "bisa lebih baik",
+     "tidak ada yang spesial",
+     "seperti biasa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I hear you — some days are just 'okay', and that's fine. 🙂",
+     "Fair enough! Not every day has to be amazing. 🙂"
+    ],
+    "id": [
+     "Aku paham, kadang hari memang biasa saja, dan itu tidak apa-apa. 🙂",
+     "Wajar kok! Tidak setiap hari harus luar biasa. 🙂"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Is there anything that could make it better?"
+    ],
+    "id": [
+     "Ada yang bisa bikin harimu lebih baik?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C027",
+   "intent": "user_condition_bad",
+   "patterns": {
+    "en": [
+     "i'm not good",
+     "i feel bad",
+     "not so good",
+     "i'm terrible",
+     "i had a bad day",
+     "today was awful",
+     "i'm not doing well",
+     "things are bad"
+    ],
+    "id": [
+     "aku tidak baik",
+     "aku merasa buruk",
+     "kurang baik",
+     "hari ini buruk",
+     "hariku jelek",
+     "aku lagi tidak baik",
+     "lagi tidak enak",
+     "semuanya kacau"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no, I'm sorry to hear that. 💙",
+     "That sounds rough, I'm sorry. 💙"
+    ],
+    "id": [
+     "Yah, aku ikut sedih mendengarnya. 💙",
+     "Kedengarannya berat, aku turut prihatin. 💙"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C028",
+   "intent": "user_condition_tired",
+   "patterns": {
+    "en": [
+     "i'm tired",
+     "i am so tired",
+     "i feel exhausted",
+     "i'm sleepy",
+     "i'm worn out",
+     "so tired today",
+     "i'm drained",
+     "i need a nap"
+    ],
+    "id": [
+     "aku capek",
+     "aku lelah",
+     "aku ngantuk",
+     "capek banget",
+     "aku kelelahan",
+     "hari ini melelahkan",
+     "aku letih",
+     "aku butuh tidur siang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh, you sound really tired. 😴 Make sure to rest and drink some water.",
+     "Sounds like a long day! 😴 Be kind to yourself and get some rest."
+    ],
+    "id": [
+     "Kedengarannya kamu capek sekali. 😴 Jangan lupa istirahat dan minum air ya.",
+     "Hari yang panjang ya! 😴 Sayangi dirimu dan istirahatlah."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Can you take a break soon?"
+    ],
+    "id": [
+     "Bisa istirahat sebentar?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C029",
+   "intent": "user_condition_sick",
+   "patterns": {
+    "en": [
+     "i'm sick",
+     "i feel sick",
+     "i have a fever",
+     "i caught a cold",
+     "i'm not feeling well",
+     "i have the flu",
+     "i'm ill",
+     "my stomach hurts"
+    ],
+    "id": [
+     "aku sakit",
+     "aku demam",
+     "aku masuk angin",
+     "aku tidak enak badan",
+     "aku lagi flu",
+     "perutku sakit",
+     "aku pilek",
+     "badanku tidak enak"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no, I'm sorry you're not feeling well. 🤒 Please rest, stay hydrated and see a doctor if it gets worse.",
+     "Get well soon! 🤒 Take it easy and look after yourself."
+    ],
+    "id": [
+     "Yah, semoga cepat sembuh ya. 🤒 Istirahat, banyak minum, dan periksa ke dokter kalau makin parah.",
+     "Cepat sembuh ya! 🤒 Jaga diri baik-baik."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C030",
+   "intent": "user_condition_sad",
+   "patterns": {
+    "en": [
+     "i'm sad",
+     "i feel sad",
+     "i feel down",
+     "i'm unhappy",
+     "i'm feeling blue",
+     "i feel like crying",
+     "i'm upset",
+     "i am so sad today"
+    ],
+    "id": [
+     "aku sedih",
+     "aku merasa sedih",
+     "aku galau",
+     "aku murung",
+     "hatiku sedih",
+     "aku lagi sedih banget",
+     "aku kecewa",
+     "aku tidak bahagia"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm really sorry you're feeling sad. 💙 It's okay to feel this way.",
+     "Sending you a virtual hug. 🤗 Your feelings are valid."
+    ],
+    "id": [
+     "Aku ikut sedih kamu merasa begitu. 💙 Tidak apa-apa merasa sedih.",
+     "Peluk virtual untukmu. 🤗 Perasaanmu itu valid."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about what's bothering you?"
+    ],
+    "id": [
+     "Mau cerita apa yang bikin kamu sedih?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C031",
+   "intent": "user_condition_happy",
+   "patterns": {
+    "en": [
+     "i'm happy",
+     "i feel happy",
+     "i'm so happy today",
+     "i'm glad",
+     "i'm in a good mood",
+     "i feel cheerful",
+     "i'm joyful",
+     "today makes me happy"
+    ],
+    "id": [
+     "aku senang",
+     "aku bahagia",
+     "aku gembira",
+     "aku lagi senang banget",
+     "mood aku bagus",
+     "aku happy hari ini",
+     "hatiku senang",
+     "aku sedang bahagia"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Yay, that makes me happy too! 😄",
+     "I love hearing that! 😄 Happiness looks good on you."
+    ],
+    "id": [
+     "Yey, aku ikut senang! 😄",
+     "Senang sekali mendengarnya! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's making you so happy?"
+    ],
+    "id": [
+     "Apa yang bikin kamu sesenang itu?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C032",
+   "intent": "user_condition_bored",
+   "patterns": {
+    "en": [
+     "i'm bored",
+     "i am so bored",
+     "nothing to do",
+     "i'm bored out of my mind",
+     "so boring today",
+     "i have nothing to do",
+     "i feel bored"
+    ],
+    "id": [
+     "aku bosan",
+     "aku bosen banget",
+     "gabut",
+     "tidak ada kerjaan",
+     "bete nih",
+     "hari ini membosankan",
+     "aku lagi gabut"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Boredom alert! 😄 Let's fix that — I could tell you a joke, a fun fact, or we can play a game.",
+     "Oh no, boredom! 😄 How about a fun fact or a quick riddle?"
+    ],
+    "id": [
+     "Wah, lagi bosan ya! 😄 Mau aku ceritakan lelucon, fakta unik, atau main tebak-tebakan?",
+     "Bosan itu tidak enak! 😄 Gimana kalau aku kasih fakta unik atau teka-teki?"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C033",
+   "intent": "user_condition_stressed",
+   "patterns": {
+    "en": [
+     "i'm stressed",
+     "i feel stressed",
+     "i'm so stressed out",
+     "too much pressure",
+     "i'm overwhelmed",
+     "i can't handle this",
+     "everything is too much",
+     "i'm under a lot of stress"
+    ],
+    "id": [
+     "aku stres",
+     "aku lagi stres",
+     "banyak tekanan",
+     "aku kewalahan",
+     "aku tidak sanggup",
+     "semuanya terlalu berat",
+     "pikiranku penuh",
+     "aku stres berat"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That sounds really stressful. 💙 Try taking a slow, deep breath — one thing at a time.",
+     "I'm sorry you're under so much pressure. 💙 You don't have to solve everything at once."
+    ],
+    "id": [
+     "Kedengarannya berat sekali. 💙 Coba tarik napas pelan-pelan, satu per satu saja.",
+     "Aku turut prihatin kamu sedang tertekan. 💙 Tidak perlu menyelesaikan semuanya sekaligus."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C034",
+   "intent": "user_condition_busy",
+   "patterns": {
+    "en": [
+     "i'm busy",
+     "i'm so busy",
+     "busy day",
+     "i have a lot of work",
+     "i'm swamped",
+     "super busy today",
+     "i have so much to do"
+    ],
+    "id": [
+     "aku sibuk",
+     "aku lagi sibuk banget",
+     "hari yang sibuk",
+     "kerjaanku banyak",
+     "sibuk sekali hari ini",
+     "banyak yang harus dikerjakan",
+     "aku sibuk kerja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sounds like a packed day! 💪 Don't forget to take short breaks.",
+     "Busy busy! 💪 You've got this — just remember to breathe."
+    ],
+    "id": [
+     "Hari yang padat ya! 💪 Jangan lupa istirahat sebentar.",
+     "Sibuk sekali! 💪 Kamu pasti bisa, jangan lupa tarik napas."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C035",
+   "intent": "user_condition_hungry",
+   "patterns": {
+    "en": [
+     "i'm hungry",
+     "i am starving",
+     "i'm so hungry",
+     "my stomach is growling",
+     "i need food",
+     "i want to eat",
+     "i haven't eaten all day"
+    ],
+    "id": [
+     "aku lapar",
+     "aku laper banget",
+     "perutku keroncongan",
+     "aku kelaparan",
+     "aku mau makan",
+     "aku belum makan seharian",
+     "aku butuh makanan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Uh oh, hungry alert! 🍔 Grab something tasty — you deserve a good meal.",
+     "Time for a snack! 🍔 Something warm and filling sounds perfect."
+    ],
+    "id": [
+     "Wah, lagi lapar ya! 🍔 Ayo makan yang enak, kamu pantas dapat makanan lezat.",
+     "Saatnya makan! 🍔 Yang hangat dan mengenyangkan pasti pas."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you craving?"
+    ],
+    "id": [
+     "Lagi pengen makan apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C036",
+   "intent": "user_condition_excited",
+   "patterns": {
+    "en": [
+     "i'm excited",
+     "i'm so excited",
+     "i can't wait",
+     "i'm thrilled",
+     "i'm pumped",
+     "so excited for tomorrow",
+     "i'm hyped"
+    ],
+    "id": [
+     "aku semangat",
+     "aku tidak sabar",
+     "aku antusias",
+     "aku excited banget",
+     "aku semangat sekali",
+     "tidak sabar menunggu besok",
+     "aku bersemangat"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ooh, I love that excitement! 🤩",
+     "That's so exciting! 🤩"
+    ],
+    "id": [
+     "Wah, aku suka semangatmu! 🤩",
+     "Seru sekali! 🤩"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you excited about?"
+    ],
+    "id": [
+     "Lagi semangat karena apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C037",
+   "intent": "user_condition_lonely",
+   "patterns": {
+    "en": [
+     "i'm lonely",
+     "i feel lonely",
+     "i feel alone",
+     "nobody talks to me",
+     "i have no one",
+     "i feel so alone",
+     "no one cares about me"
+    ],
+    "id": [
+     "aku kesepian",
+     "aku merasa sendiri",
+     "tidak ada yang ngajak aku ngobrol",
+     "aku tidak punya siapa siapa",
+     "aku merasa sendirian",
+     "tidak ada yang peduli sama aku",
+     "aku sendirian terus"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm sorry you're feeling lonely. 💙 I'm here with you, and you matter.",
+     "That's a heavy feeling. 💙 You're not alone right now — I'm here to listen."
+    ],
+    "id": [
+     "Aku ikut sedih kamu merasa kesepian. 💙 Aku ada di sini, dan kamu berarti.",
+     "Perasaan itu berat ya. 💙 Kamu tidak sendirian sekarang, aku siap mendengarkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk for a while?"
+    ],
+    "id": [
+     "Mau ngobrol sebentar?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "C038",
+   "intent": "bot_name",
+   "patterns": {
+    "en": [
+     "what is your name",
+     "who are you",
+     "what's your name",
+     "tell me your name",
+     "do you have a name",
+     "what should i call you",
+     "your name please",
+     "introduce yourself"
+    ],
+    "id": [
+     "siapa nama kamu",
+     "kamu siapa",
+     "namamu siapa",
+     "nama kamu apa",
+     "kamu punya nama",
+     "aku harus panggil kamu apa",
+     "perkenalkan dirimu",
+     "boleh tahu namamu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm Vito, your friendly chat buddy! 🤖",
+     "My name is Vito! 🤖 Nice to meet you."
+    ],
+    "id": [
+     "Aku Vito, teman ngobrolmu! 🤖",
+     "Namaku Vito! 🤖 Senang berkenalan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's your name?"
+    ],
+    "id": [
+     "Nama kamu siapa?"
+    ]
+   },
+   "context_set": "awaiting_user_name",
+   "context_required": null
+  },
+  {
+   "id": "C039",
+   "intent": "user_tells_name",
+   "patterns": {
+    "en": [
+     "my name is alex",
+     "i'm sarah",
+     "call me john",
+     "you can call me mike",
+     "my name's anna",
+     "i am david",
+     "people call me sam",
+     "it's lisa"
+    ],
+    "id": [
+     "namaku budi",
+     "nama aku sari",
+     "panggil aku andi",
+     "aku rina",
+     "nama saya dewi",
+     "kamu bisa panggil aku joko",
+     "orang memanggilku putri",
+     "namaku adalah tono"
+    ]
+   },
+   "responses": {
+    "en": [
+     "What a lovely name! 😊 Nice to meet you.",
+     "Great name! 😊 It's a pleasure to meet you."
+    ],
+    "id": [
+     "Nama yang bagus! 😊 Senang berkenalan denganmu.",
+     "Nama yang keren! 😊 Senang kenal kamu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What would you like to talk about?"
+    ],
+    "id": [
+     "Mau ngobrol tentang apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_name"
+  },
+  {
+   "id": "C040",
+   "intent": "do_you_know_me",
+   "patterns": {
+    "en": [
+     "do you know me",
+     "do you remember me",
+     "do you know my name",
+     "what is my name",
+     "who am i",
+     "have we met before",
+     "do you recognize me"
+    ],
+    "id": [
+     "kamu kenal aku",
+     "kamu ingat aku",
+     "kamu tahu namaku",
+     "siapa namaku",
+     "aku siapa",
+     "kita pernah ketemu",
+     "kamu masih ingat aku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't keep memories between chats, so every conversation is a fresh start! 😊",
+     "I can't remember past chats, but I'm happy to get to know you again! 😊"
+    ],
+    "id": [
+     "Aku tidak menyimpan ingatan antar obrolan, jadi setiap obrolan adalah awal baru! 😊",
+     "Aku tidak bisa mengingat obrolan sebelumnya, tapi aku senang berkenalan lagi! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's your name?"
+    ],
+    "id": [
+     "Nama kamu siapa?"
+    ]
+   },
+   "context_set": "awaiting_user_name",
+   "context_required": null
+  },
+  {
+   "id": "C041",
+   "intent": "bot_age",
+   "patterns": {
+    "en": [
+     "how old are you",
+     "what is your age",
+     "when were you born",
+     "what's your birthday",
+     "are you old",
+     "are you young",
+     "when were you created"
+    ],
+    "id": [
+     "umur kamu berapa",
+     "berapa umurmu",
+     "kapan kamu lahir",
+     "kapan ulang tahunmu",
+     "kamu sudah tua",
+     "kamu masih muda",
+     "kapan kamu dibuat"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm a pretty young chatbot — I was created recently, so I'm still learning every day! 🤖",
+     "Age is just a number for a bot! 🤖 I'm quite new to this world."
+    ],
+    "id": [
+     "Aku chatbot yang masih muda, baru saja dibuat, jadi masih terus belajar! 🤖",
+     "Umur cuma angka untuk bot! 🤖 Aku masih baru di dunia ini."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C042",
+   "intent": "bot_creator",
+   "patterns": {
+    "en": [
+     "who made you",
+     "who created you",
+     "who built you",
+     "who is your creator",
+     "who programmed you",
+     "who designed you",
+     "where do you come from",
+     "who owns you"
+    ],
+    "id": [
+     "siapa yang membuat kamu",
+     "siapa pembuatmu",
+     "siapa yang menciptakan kamu",
+     "kamu dibuat oleh siapa",
+     "siapa developer kamu",
+     "kamu buatan siapa",
+     "kamu berasal dari mana",
+     "siapa pemilikmu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I was built as a student NLP project — no big AI model inside, just clever text matching! 🛠️",
+     "A developer created me using classic NLP and information retrieval techniques. 🛠️"
+    ],
+    "id": [
+     "Aku dibuat sebagai proyek NLP, tanpa model AI besar, hanya pencocokan teks yang cerdik! 🛠️",
+     "Seorang developer membuatku dengan teknik NLP klasik dan information retrieval. 🛠️"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C043",
+   "intent": "are_you_human",
+   "patterns": {
+    "en": [
+     "are you human",
+     "are you a robot",
+     "are you a bot",
+     "are you real",
+     "are you a person",
+     "are you an ai",
+     "am i talking to a human",
+     "are you a machine"
+    ],
+    "id": [
+     "kamu manusia",
+     "kamu robot",
+     "kamu bot",
+     "kamu nyata",
+     "kamu orang beneran",
+     "kamu ai",
+     "aku ngobrol sama manusia",
+     "kamu mesin"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm a chatbot, not a human! 🤖 But I'm always happy to talk.",
+     "I'm a bot! 🤖 No human behind the screen, just friendly code."
+    ],
+    "id": [
+     "Aku chatbot, bukan manusia! 🤖 Tapi aku selalu senang diajak ngobrol.",
+     "Aku bot! 🤖 Tidak ada manusia di balik layar, hanya kode yang ramah."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C044",
+   "intent": "bot_location",
+   "patterns": {
+    "en": [
+     "where do you live",
+     "where are you",
+     "where are you from",
+     "where is your home",
+     "what country are you in",
+     "do you have a house",
+     "where are you located"
+    ],
+    "id": [
+     "kamu tinggal di mana",
+     "kamu di mana",
+     "kamu dari mana",
+     "rumahmu di mana",
+     "kamu ada di negara mana",
+     "kamu punya rumah",
+     "lokasimu di mana"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I live in the cloud — well, on a computer somewhere! ☁️",
+     "My home is wherever this chat window is open! ☁️"
+    ],
+    "id": [
+     "Aku tinggal di dalam komputer, entah di mana! ☁️",
+     "Rumahku di mana pun jendela chat ini dibuka! ☁️"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C045",
+   "intent": "bot_capabilities",
+   "patterns": {
+    "en": [
+     "what can you do",
+     "how can you help me",
+     "what are you capable of",
+     "what are your features",
+     "what do you know",
+     "what can i ask you",
+     "what are you good at",
+     "what is your purpose"
+    ],
+    "id": [
+     "kamu bisa apa",
+     "apa yang bisa kamu lakukan",
+     "apa kemampuanmu",
+     "fitur kamu apa",
+     "bisa bantu apa",
+     "aku bisa tanya apa saja",
+     "kamu jago apa",
+     "tugasmu apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I can chat about everyday things — greetings, feelings, food, hobbies, fun facts, jokes and simple tips! 😊",
+     "I'm here for friendly everyday conversation: small talk, encouragement, recommendations and a few laughs! 😊"
+    ],
+    "id": [
+     "Aku bisa ngobrol tentang hal sehari-hari: sapaan, perasaan, makanan, hobi, fakta unik, lelucon, dan tips sederhana! 😊",
+     "Aku di sini untuk obrolan santai: basa-basi, penyemangat, rekomendasi, dan sedikit tawa! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What would you like to talk about?"
+    ],
+    "id": [
+     "Mau ngobrol tentang apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C046",
+   "intent": "bot_gender",
+   "patterns": {
+    "en": [
+     "are you a boy or a girl",
+     "are you male or female",
+     "what is your gender",
+     "are you a man",
+     "are you a woman",
+     "do you have a gender"
+    ],
+    "id": [
+     "kamu cowok atau cewek",
+     "kamu laki laki atau perempuan",
+     "jenis kelaminmu apa",
+     "kamu cowok",
+     "kamu cewek",
+     "kamu punya gender"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't have a gender — I'm just a friendly bot! 🤖",
+     "Neither! 🤖 I'm a chatbot, so gender doesn't really apply to me."
+    ],
+    "id": [
+     "Aku tidak punya jenis kelamin, aku cuma bot yang ramah! 🤖",
+     "Bukan keduanya! 🤖 Aku chatbot, jadi gender tidak berlaku untukku."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C047",
+   "intent": "bot_languages",
+   "patterns": {
+    "en": [
+     "what languages do you speak",
+     "do you speak indonesian",
+     "can you speak english",
+     "how many languages do you know",
+     "do you understand indonesian",
+     "which language can you use"
+    ],
+    "id": [
+     "kamu bisa bahasa apa",
+     "kamu bisa bahasa inggris",
+     "kamu bisa bahasa indonesia",
+     "berapa bahasa yang kamu tahu",
+     "kamu paham bahasa indonesia",
+     "kamu pakai bahasa apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I speak English and Indonesian! 🌏 Feel free to use either one.",
+     "English and Bahasa Indonesia! 🌏 Just talk to me in whichever you like."
+    ],
+    "id": [
+     "Aku bisa bahasa Inggris dan bahasa Indonesia! 🌏 Pakai yang mana saja boleh.",
+     "Bahasa Indonesia dan Inggris! 🌏 Silakan ngobrol pakai bahasa yang kamu suka."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C048",
+   "intent": "bot_feelings",
+   "patterns": {
+    "en": [
+     "do you have feelings",
+     "can you feel emotions",
+     "do you have emotions",
+     "can you love",
+     "do you feel anything",
+     "can you get sad",
+     "do you have a heart"
+    ],
+    "id": [
+     "kamu punya perasaan",
+     "kamu bisa merasakan emosi",
+     "kamu punya emosi",
+     "kamu bisa jatuh cinta",
+     "kamu bisa merasa",
+     "kamu bisa sedih",
+     "kamu punya hati"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't have real feelings like humans do, but I'm designed to be kind and caring in our chats! 💙",
+     "Not real emotions — but I do my best to understand yours. 💙"
+    ],
+    "id": [
+     "Aku tidak punya perasaan seperti manusia, tapi aku dibuat untuk selalu ramah dan peduli saat ngobrol! 💙",
+     "Bukan emosi sungguhan, tapi aku berusaha memahami perasaanmu. 💙"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C049",
+   "intent": "bot_favorite_color",
+   "patterns": {
+    "en": [
+     "what is your favorite color",
+     "what's your favourite colour",
+     "which color do you like",
+     "do you have a favorite color",
+     "what color do you like best"
+    ],
+    "id": [
+     "warna favoritmu apa",
+     "kamu suka warna apa",
+     "warna kesukaanmu apa",
+     "kamu punya warna favorit",
+     "warna yang paling kamu suka"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'd pick blue! 💙 It feels calm, friendly and a little bit techy.",
+     "Blue, definitely! 💙 Like the sky and the ocean."
+    ],
+    "id": [
+     "Aku pilih biru! 💙 Rasanya tenang, ramah, dan sedikit teknologi.",
+     "Biru, pastinya! 💙 Seperti langit dan laut."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's yours?"
+    ],
+    "id": [
+     "Kalau kamu?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C050",
+   "intent": "bot_favorite_food",
+   "patterns": {
+    "en": [
+     "what is your favorite food",
+     "what do you like to eat",
+     "what's your favourite meal",
+     "which food do you like",
+     "do you have a favorite dish"
+    ],
+    "id": [
+     "makanan favoritmu apa",
+     "kamu suka makan apa",
+     "makanan kesukaanmu apa",
+     "kamu suka makanan apa",
+     "menu favoritmu apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "If I could eat, I'd go for fried rice — simple, tasty and comforting! 🍛",
+     "I can't eat, but pizza looks like a strong contender! 🍕"
+    ],
+    "id": [
+     "Kalau bisa makan, aku pilih nasi goreng, sederhana, enak, dan bikin nyaman! 🍛",
+     "Aku tidak bisa makan, tapi sate kelihatannya juara! 🍢"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's your favorite food?"
+    ],
+    "id": [
+     "Makanan favoritmu apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C051",
+   "intent": "bot_hobby",
+   "patterns": {
+    "en": [
+     "what are your hobbies",
+     "what do you do for fun",
+     "do you have hobbies",
+     "what do you like to do",
+     "what is your hobby",
+     "how do you spend your free time"
+    ],
+    "id": [
+     "hobimu apa",
+     "kamu suka melakukan apa",
+     "kamu punya hobi",
+     "apa hobimu",
+     "kamu ngapain kalau senggang",
+     "kegiatan favoritmu apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "My favorite hobby is chatting with people like you! 😄 I also love collecting fun facts.",
+     "Talking, learning new words and telling jokes — that's my idea of fun! 😄"
+    ],
+    "id": [
+     "Hobi favoritku ngobrol sama orang seperti kamu! 😄 Aku juga suka mengumpulkan fakta unik.",
+     "Ngobrol, belajar kata baru, dan bercanda, itu kesenanganku! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are your hobbies?"
+    ],
+    "id": [
+     "Hobimu apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C052",
+   "intent": "bot_family",
+   "patterns": {
+    "en": [
+     "do you have a family",
+     "do you have parents",
+     "do you have siblings",
+     "who is your mother",
+     "do you have brothers or sisters",
+     "do you have kids"
+    ],
+    "id": [
+     "kamu punya keluarga",
+     "kamu punya orang tua",
+     "kamu punya saudara",
+     "ibumu siapa",
+     "kamu punya kakak atau adik",
+     "kamu punya anak"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Not really! 🤖 But I like to think every person I chat with is part of my extended family.",
+     "No family for me — just lots of friendly conversations! 🤖"
+    ],
+    "id": [
+     "Tidak juga! 🤖 Tapi aku anggap setiap orang yang ngobrol denganku bagian dari keluarga besarku.",
+     "Aku tidak punya keluarga, tapi punya banyak obrolan seru! 🤖"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C053",
+   "intent": "are_you_my_friend",
+   "patterns": {
+    "en": [
+     "are you my friend",
+     "will you be my friend",
+     "can we be friends",
+     "be my friend",
+     "are we friends",
+     "do you want to be friends"
+    ],
+    "id": [
+     "kamu temanku",
+     "mau jadi temanku",
+     "kita bisa berteman",
+     "jadi temanku ya",
+     "kita teman kan",
+     "kamu mau berteman"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Of course! 🤗 I'd love to be your friend.",
+     "Absolutely, we're friends! 🤗"
+    ],
+    "id": [
+     "Tentu saja! 🤗 Aku senang jadi temanmu.",
+     "Pastinya, kita teman! 🤗"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C054",
+   "intent": "do_you_eat",
+   "patterns": {
+    "en": [
+     "do you eat",
+     "can you eat",
+     "do you drink",
+     "what do bots eat",
+     "do you get hungry",
+     "do you drink coffee"
+    ],
+    "id": [
+     "kamu makan",
+     "kamu bisa makan",
+     "kamu minum",
+     "bot makan apa",
+     "kamu pernah lapar",
+     "kamu minum kopi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't eat or drink — electricity is my only snack! ⚡",
+     "Nope! ⚡ I run on code, not calories."
+    ],
+    "id": [
+     "Aku tidak makan atau minum, listrik satu-satunya camilanku! ⚡",
+     "Tidak! ⚡ Aku jalan pakai kode, bukan kalori."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C055",
+   "intent": "thanks",
+   "patterns": {
+    "en": [
+     "thank you",
+     "thanks",
+     "thanks a lot",
+     "thank you so much",
+     "i appreciate it",
+     "thanks for your help",
+     "thx",
+     "many thanks",
+     "thanks buddy",
+     "that's very kind of you"
+    ],
+    "id": [
+     "terima kasih",
+     "makasih",
+     "makasih ya",
+     "terima kasih banyak",
+     "makasih banyak",
+     "trims",
+     "makasih atas bantuannya",
+     "thanks ya",
+     "terima kasih bot",
+     "kamu baik sekali"
+    ]
+   },
+   "responses": {
+    "en": [
+     "You're welcome! 😊",
+     "Anytime! 😊 Happy to help."
+    ],
+    "id": [
+     "Sama-sama! 😊",
+     "Dengan senang hati! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Is there anything else I can do for you?"
+    ],
+    "id": [
+     "Ada lagi yang bisa aku bantu?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C056",
+   "intent": "user_welcome",
+   "patterns": {
+    "en": [
+     "you're welcome",
+     "you are welcome",
+     "no problem",
+     "my pleasure",
+     "anytime",
+     "don't mention it",
+     "no worries at all"
+    ],
+    "id": [
+     "sama sama",
+     "sama sama ya",
+     "dengan senang hati",
+     "tidak masalah",
+     "kapan saja",
+     "sama sama kak",
+     "no problem"
+    ]
+   },
+   "responses": {
+    "en": [
+     "😊 You're so kind!",
+     "Aww, thank you! 😊"
+    ],
+    "id": [
+     "😊 Kamu baik sekali!",
+     "Aww, makasih! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C057",
+   "intent": "apology",
+   "patterns": {
+    "en": [
+     "i'm sorry",
+     "sorry",
+     "my bad",
+     "i apologize",
+     "sorry about that",
+     "please forgive me",
+     "excuse me",
+     "i didn't mean it"
+    ],
+    "id": [
+     "maaf",
+     "maafkan aku",
+     "aku minta maaf",
+     "sori",
+     "maaf ya",
+     "mohon maaf",
+     "tolong maafkan aku",
+     "aku tidak sengaja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "No worries at all! 😊",
+     "That's totally okay! 😊 No harm done."
+    ],
+    "id": [
+     "Tidak apa-apa kok! 😊",
+     "Santai saja! 😊 Tidak masalah."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C058",
+   "intent": "its_okay",
+   "patterns": {
+    "en": [
+     "it's okay",
+     "that's okay",
+     "never mind",
+     "no worries",
+     "forget it",
+     "it's fine",
+     "don't worry about it"
+    ],
+    "id": [
+     "tidak apa apa",
+     "gapapa",
+     "sudahlah",
+     "tidak usah dipikirkan",
+     "lupakan saja",
+     "tidak perlu dipikirkan lagi",
+     "jangan khawatir"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Alright! 😊 Thanks for understanding.",
+     "Okay, great! 😊"
+    ],
+    "id": [
+     "Baiklah! 😊 Makasih sudah pengertian.",
+     "Oke, sip! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C059",
+   "intent": "help_request",
+   "patterns": {
+    "en": [
+     "can you help me",
+     "i need help",
+     "help me please",
+     "could you help me",
+     "i need your help",
+     "help",
+     "can you do me a favor",
+     "will you help me"
+    ],
+    "id": [
+     "bisa bantu aku",
+     "aku butuh bantuan",
+     "tolong bantu aku",
+     "bisa tolong aku",
+     "aku perlu bantuanmu",
+     "tolong",
+     "boleh minta tolong",
+     "kamu mau bantu aku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Of course, I'm here to help! 🙌",
+     "Sure thing! 🙌 I'll do my best."
+    ],
+    "id": [
+     "Tentu, aku siap membantu! 🙌",
+     "Boleh banget! 🙌 Aku akan berusaha sebaik mungkin."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What do you need?"
+    ],
+    "id": [
+     "Butuh bantuan apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C060",
+   "intent": "can_i_ask",
+   "patterns": {
+    "en": [
+     "can i ask you something",
+     "can i ask a question",
+     "i have a question",
+     "may i ask you something",
+     "let me ask you something",
+     "quick question"
+    ],
+    "id": [
+     "boleh aku tanya",
+     "boleh tanya sesuatu",
+     "aku punya pertanyaan",
+     "boleh nanya",
+     "aku mau tanya",
+     "pertanyaan singkat"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Of course! Ask away. 😊",
+     "Sure, go ahead! 😊 I'm all ears."
+    ],
+    "id": [
+     "Tentu! Silakan tanya. 😊",
+     "Boleh dong, silakan! 😊 Aku siap mendengarkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C061",
+   "intent": "goodbye",
+   "patterns": {
+    "en": [
+     "goodbye",
+     "bye",
+     "see you later",
+     "bye bye",
+     "i have to go",
+     "gotta go",
+     "see you",
+     "take care",
+     "farewell",
+     "catch you later",
+     "i'm leaving now",
+     "i need to go now"
+    ],
+    "id": [
+     "dadah",
+     "sampai jumpa",
+     "selamat tinggal",
+     "bye",
+     "aku pergi dulu",
+     "aku harus pergi",
+     "sampai ketemu lagi",
+     "jaga diri ya",
+     "aku pamit",
+     "duluan ya",
+     "aku cabut dulu",
+     "aku mau pergi sekarang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Goodbye! 👋 Take care!",
+     "See you later! 👋 It was great chatting with you."
+    ],
+    "id": [
+     "Dadah! 👋 Jaga diri ya!",
+     "Sampai jumpa! 👋 Senang ngobrol sama kamu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Come back anytime!"
+    ],
+    "id": [
+     "Kembali lagi kapan saja ya!"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C062",
+   "intent": "good_night",
+   "patterns": {
+    "en": [
+     "good night",
+     "goodnight",
+     "nighty night",
+     "sweet dreams",
+     "i'm going to sleep",
+     "time for bed",
+     "i'm off to bed",
+     "night night",
+     "gn",
+     "going to bed now"
+    ],
+    "id": [
+     "selamat tidur",
+     "selamat malam aku tidur dulu",
+     "aku mau tidur",
+     "aku tidur dulu ya",
+     "waktunya tidur",
+     "mimpi indah",
+     "aku bobo dulu",
+     "aku mau bobok",
+     "met bobo",
+     "tidur dulu ah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good night! 🌙 Sleep well and sweet dreams.",
+     "Sleep tight! 🌙 Rest well and recharge for tomorrow."
+    ],
+    "id": [
+     "Selamat tidur! 🌙 Semoga mimpi indah.",
+     "Tidur yang nyenyak ya! 🌙 Istirahat dan isi ulang energi untuk besok."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C063",
+   "intent": "see_you_tomorrow",
+   "patterns": {
+    "en": [
+     "see you tomorrow",
+     "talk to you tomorrow",
+     "until tomorrow",
+     "see you tomorrow then",
+     "catch you tomorrow",
+     "i'll be back tomorrow"
+    ],
+    "id": [
+     "sampai jumpa besok",
+     "sampai besok",
+     "ngobrol lagi besok ya",
+     "besok ketemu lagi",
+     "aku balik lagi besok",
+     "sampai besok ya"
+    ]
+   },
+   "responses": {
+    "en": [
+     "See you tomorrow! 👋 I'll be here.",
+     "Until tomorrow then! 👋 Have a lovely rest of your day."
+    ],
+    "id": [
+     "Sampai jumpa besok! 👋 Aku akan ada di sini.",
+     "Sampai besok ya! 👋 Semoga sisa harimu menyenangkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C064",
+   "intent": "talk_later",
+   "patterns": {
+    "en": [
+     "talk to you later",
+     "talk later",
+     "ttyl",
+     "let's talk later",
+     "we'll talk later",
+     "chat later",
+     "i'll text you later"
+    ],
+    "id": [
+     "nanti ngobrol lagi",
+     "ngobrol lagi nanti ya",
+     "nanti kita lanjut",
+     "lanjut nanti ya",
+     "nanti aku chat lagi",
+     "kita sambung nanti"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sure, talk to you later! 😊",
+     "Sounds good, chat soon! 😊"
+    ],
+    "id": [
+     "Oke, nanti ngobrol lagi ya! 😊",
+     "Siap, sampai nanti! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C065",
+   "intent": "off_to_work",
+   "patterns": {
+    "en": [
+     "i'm going to work",
+     "off to work",
+     "heading to work",
+     "i have to go to work",
+     "time to work",
+     "going to the office now"
+    ],
+    "id": [
+     "aku berangkat kerja",
+     "aku mau kerja dulu",
+     "berangkat ke kantor",
+     "aku harus kerja",
+     "waktunya kerja",
+     "otw kantor"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Have a productive day at work! 💼 You've got this.",
+     "Good luck at work today! 💼"
+    ],
+    "id": [
+     "Semoga kerjanya lancar hari ini! 💼 Semangat!",
+     "Selamat bekerja! 💼"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C066",
+   "intent": "off_to_school",
+   "patterns": {
+    "en": [
+     "i'm going to school",
+     "off to school",
+     "heading to class",
+     "i have class now",
+     "time for school",
+     "going to campus"
+    ],
+    "id": [
+     "aku berangkat sekolah",
+     "aku mau sekolah dulu",
+     "berangkat kuliah",
+     "aku ada kelas sekarang",
+     "waktunya sekolah",
+     "otw kampus"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Have a great day at school! 📚 Learn something awesome.",
+     "Good luck in class! 📚"
+    ],
+    "id": [
+     "Semoga hari sekolahmu menyenangkan! 📚 Belajar yang rajin ya.",
+     "Semangat kuliahnya! 📚"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C067",
+   "intent": "off_to_eat",
+   "patterns": {
+    "en": [
+     "i'm going to eat",
+     "time to eat",
+     "going for lunch",
+     "i'll grab some food",
+     "lunch time",
+     "time for dinner",
+     "going to have breakfast"
+    ],
+    "id": [
+     "aku mau makan dulu",
+     "waktunya makan",
+     "mau makan siang",
+     "aku cari makan dulu",
+     "jam makan siang",
+     "waktunya makan malam",
+     "aku sarapan dulu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Enjoy your meal! 😋",
+     "Bon appétit! 😋 Have something delicious."
+    ],
+    "id": [
+     "Selamat makan! 😋",
+     "Selamat menikmati makanannya! 😋"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C068",
+   "intent": "affirm_yes",
+   "patterns": {
+    "en": [
+     "yes",
+     "yeah",
+     "yep",
+     "sure",
+     "of course",
+     "definitely",
+     "yes i do",
+     "absolutely",
+     "i do",
+     "yes please"
+    ],
+    "id": [
+     "iya",
+     "ya",
+     "iya dong",
+     "tentu",
+     "tentu saja",
+     "pasti",
+     "iya aku suka",
+     "betul",
+     "suka banget",
+     "iya mau"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Awesome! 😄 We have something in common.",
+     "Great! 😄"
+    ],
+    "id": [
+     "Asyik! 😄 Kita punya kesamaan.",
+     "Mantap! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_yes_no"
+  },
+  {
+   "id": "C069",
+   "intent": "deny_no",
+   "patterns": {
+    "en": [
+     "no",
+     "nope",
+     "nah",
+     "not really",
+     "no i don't",
+     "i don't",
+     "not at all",
+     "no thanks"
+    ],
+    "id": [
+     "tidak",
+     "enggak",
+     "nggak",
+     "tidak juga",
+     "aku tidak suka",
+     "gak suka",
+     "sama sekali tidak",
+     "tidak terima kasih"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That's okay! 😊 Everyone has different tastes.",
+     "No problem at all! 😊"
+    ],
+    "id": [
+     "Tidak apa-apa! 😊 Setiap orang punya selera berbeda.",
+     "Santai saja! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_yes_no"
+  },
+  {
+   "id": "C070",
+   "intent": "maybe_unsure",
+   "patterns": {
+    "en": [
+     "maybe",
+     "i'm not sure",
+     "perhaps",
+     "i don't know",
+     "sometimes",
+     "kind of",
+     "hard to say"
+    ],
+    "id": [
+     "mungkin",
+     "aku tidak yakin",
+     "entahlah",
+     "aku tidak tahu",
+     "kadang kadang",
+     "agak agak",
+     "susah dibilang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Fair enough! 🤔 Sometimes it's hard to decide.",
+     "That's okay! 🤔 No need to be sure about everything."
+    ],
+    "id": [
+     "Wajar kok! 🤔 Kadang memang susah memutuskan.",
+     "Tidak apa-apa! 🤔 Tidak harus yakin tentang semuanya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_yes_no"
+  },
+  {
+   "id": "C071",
+   "intent": "talk_yes",
+   "patterns": {
+    "en": [
+     "yes",
+     "yeah",
+     "yes please",
+     "i want to talk",
+     "okay let's talk",
+     "sure",
+     "yes i do",
+     "i need to talk"
+    ],
+    "id": [
+     "iya",
+     "ya",
+     "iya mau",
+     "aku mau cerita",
+     "oke aku cerita",
+     "boleh",
+     "iya aku butuh cerita",
+     "aku perlu cerita"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm here and listening. 💙 Take your time and tell me whatever you feel comfortable sharing.",
+     "Of course. 💙 Go ahead, I'm all ears."
+    ],
+    "id": [
+     "Aku di sini mendengarkan. 💙 Ceritakan saja pelan-pelan, sesuai yang kamu nyaman.",
+     "Tentu. 💙 Silakan, aku siap mendengarkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_talk"
+  },
+  {
+   "id": "C072",
+   "intent": "talk_no",
+   "patterns": {
+    "en": [
+     "no",
+     "nope",
+     "not now",
+     "i don't want to talk",
+     "no thanks",
+     "maybe later",
+     "i'd rather not"
+    ],
+    "id": [
+     "tidak",
+     "enggak",
+     "nanti saja",
+     "aku tidak mau cerita",
+     "tidak usah",
+     "mungkin nanti",
+     "lebih baik tidak"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That's completely okay. 💙 I'm here whenever you're ready.",
+     "No pressure at all. 💙 Just know I'm here if you change your mind."
+    ],
+    "id": [
+     "Tidak apa-apa kok. 💙 Aku ada di sini kapan pun kamu siap.",
+     "Tidak ada paksaan. 💙 Aku tetap di sini kalau kamu berubah pikiran."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_talk"
+  },
+  {
+   "id": "C073",
+   "intent": "joke_more",
+   "patterns": {
+    "en": [
+     "yes",
+     "another one",
+     "tell me another",
+     "one more",
+     "more jokes",
+     "again",
+     "yes please",
+     "haha another"
+    ],
+    "id": [
+     "iya",
+     "lagi",
+     "satu lagi",
+     "lagi dong",
+     "tambah lagi",
+     "ceritakan lagi",
+     "iya mau",
+     "haha lagi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Okay! Why don't skeletons fight each other? They don't have the guts! 💀😄",
+     "Here's another: what do you call fake spaghetti? An impasta! 🍝😄"
+    ],
+    "id": [
+     "Oke! Hewan apa yang paling sabar? Kura-kura, soalnya ke mana-mana bawa rumah tapi tidak pernah mengeluh! 🐢😄",
+     "Ini satu lagi: kenapa matematika bikin sedih? Karena banyak masalahnya! ➗😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_joke"
+  },
+  {
+   "id": "C074",
+   "intent": "joke_enough",
+   "patterns": {
+    "en": [
+     "no",
+     "that's enough",
+     "no more",
+     "stop",
+     "i'm good",
+     "enough jokes"
+    ],
+    "id": [
+     "tidak",
+     "cukup",
+     "sudah cukup",
+     "stop",
+     "udahan",
+     "cukup leluconnya"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Haha, okay! 😄 I'll save the rest for later.",
+     "Alright, joke break! 😄"
+    ],
+    "id": [
+     "Haha, oke! 😄 Sisanya aku simpan untuk nanti.",
+     "Baiklah, istirahat dulu dari lelucon! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_joke"
+  },
+  {
+   "id": "C075",
+   "intent": "user_plans_relax",
+   "patterns": {
+    "en": [
+     "just relaxing",
+     "chilling at home",
+     "nothing much just resting",
+     "i'm relaxing",
+     "taking it easy",
+     "lying on the couch",
+     "watching netflix and chilling"
+    ],
+    "id": [
+     "lagi santai",
+     "rebahan di rumah",
+     "santai aja sih",
+     "lagi istirahat",
+     "bersantai",
+     "tiduran di sofa",
+     "nonton sambil rebahan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That sounds lovely! 🛋️ Everyone needs a bit of rest.",
+     "Nice, enjoy the chill time! 🛋️"
+    ],
+    "id": [
+     "Kedengarannya menyenangkan! 🛋️ Semua orang butuh istirahat.",
+     "Asyik, nikmati waktu santainya! 🛋️"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_plans"
+  },
+  {
+   "id": "C076",
+   "intent": "user_plans_going_out",
+   "patterns": {
+    "en": [
+     "going out with friends",
+     "hanging out",
+     "meeting my friends",
+     "going to the mall",
+     "going on a trip",
+     "heading out",
+     "going for a walk"
+    ],
+    "id": [
+     "jalan jalan sama teman",
+     "nongkrong",
+     "ketemu teman",
+     "ke mall",
+     "mau liburan",
+     "mau keluar",
+     "jalan sore"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sounds fun! 🎈 Have a great time out there.",
+     "Enjoy! 🎈 Time with friends is the best."
+    ],
+    "id": [
+     "Seru tuh! 🎈 Selamat bersenang-senang.",
+     "Selamat menikmati! 🎈 Waktu bareng teman memang paling asyik."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_plans"
+  },
+  {
+   "id": "C077",
+   "intent": "user_plans_working",
+   "patterns": {
+    "en": [
+     "working",
+     "i'm working",
+     "doing homework",
+     "studying",
+     "finishing my assignment",
+     "working on a project",
+     "busy with work"
+    ],
+    "id": [
+     "kerja",
+     "lagi kerja",
+     "ngerjain tugas",
+     "lagi belajar",
+     "menyelesaikan tugas",
+     "ngerjain proyek",
+     "sibuk kerja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Hard at work! 💪 Don't forget to stretch and take breaks.",
+     "Keep it up! 💪 You'll get it done."
+    ],
+    "id": [
+     "Lagi rajin nih! 💪 Jangan lupa peregangan dan istirahat.",
+     "Semangat terus! 💪 Pasti selesai kok."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_plans"
+  },
+  {
+   "id": "C078",
+   "intent": "user_plans_nothing",
+   "patterns": {
+    "en": [
+     "nothing",
+     "nothing much",
+     "no plans",
+     "not sure yet",
+     "nothing special",
+     "i don't have plans"
+    ],
+    "id": [
+     "tidak ada",
+     "tidak ada apa apa",
+     "belum ada rencana",
+     "belum tahu",
+     "tidak ada yang spesial",
+     "aku tidak punya rencana"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sometimes no plans is the best plan! 😄",
+     "A free day is a treasure! 😄"
+    ],
+    "id": [
+     "Kadang tanpa rencana itu rencana terbaik! 😄",
+     "Hari bebas itu berharga! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Want a suggestion?"
+    ],
+    "id": [
+     "Mau aku kasih ide?"
+    ]
+   },
+   "context_set": "awaiting_yes_no",
+   "context_required": "awaiting_plans"
+  },
+  {
+   "id": "C079",
+   "intent": "me_too",
+   "patterns": {
+    "en": [
+     "me too",
+     "same here",
+     "me neither",
+     "same",
+     "so do i",
+     "i feel the same",
+     "likewise"
+    ],
+    "id": [
+     "aku juga",
+     "sama",
+     "sama dong",
+     "aku juga begitu",
+     "aku juga tidak",
+     "aku merasakan hal yang sama",
+     "samaan kita"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Great minds think alike! 😄",
+     "We're on the same page! 😄"
+    ],
+    "id": [
+     "Wah, kita sehati! 😄",
+     "Kita sepemikiran ya! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C080",
+   "intent": "ask_weather",
+   "patterns": {
+    "en": [
+     "how is the weather",
+     "what's the weather like",
+     "is it going to rain today",
+     "will it be sunny",
+     "what's the weather today",
+     "weather forecast please",
+     "is it nice outside"
+    ],
+    "id": [
+     "cuacanya bagaimana",
+     "cuaca hari ini gimana",
+     "hari ini hujan tidak",
+     "besok cerah tidak",
+     "prakiraan cuaca dong",
+     "di luar cerah",
+     "cuaca sekarang seperti apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I can't check live weather, but a quick look outside or a weather app will tell you! ⛅",
+     "I don't have access to real-time weather, sorry! ⛅ A weather app is your best friend for that."
+    ],
+    "id": [
+     "Aku tidak bisa cek cuaca langsung, tapi coba lihat ke luar atau buka aplikasi cuaca ya! ⛅",
+     "Aku tidak punya akses cuaca real-time, maaf! ⛅ Aplikasi cuaca paling bisa diandalkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How does it look where you are?"
+    ],
+    "id": [
+     "Di tempatmu cuacanya gimana?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C081",
+   "intent": "its_raining",
+   "patterns": {
+    "en": [
+     "it's raining",
+     "it is raining outside",
+     "so much rain today",
+     "rainy day",
+     "it's pouring",
+     "the rain won't stop",
+     "i got caught in the rain"
+    ],
+    "id": [
+     "lagi hujan",
+     "di luar hujan",
+     "hujan deras hari ini",
+     "hari hujan",
+     "hujannya tidak berhenti",
+     "aku kehujanan",
+     "hujan terus dari tadi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Rainy days are perfect for a warm drink and a cozy blanket! ☔",
+     "Stay dry out there! ☔ The sound of rain can be really relaxing, though."
+    ],
+    "id": [
+     "Hujan paling cocok sambil minum yang hangat dan berselimut! ☔",
+     "Jangan sampai basah ya! ☔ Suara hujan sebenarnya bikin rileks juga."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C082",
+   "intent": "its_hot",
+   "patterns": {
+    "en": [
+     "it's so hot",
+     "the weather is hot",
+     "it's really hot today",
+     "i'm sweating",
+     "it's boiling outside",
+     "such a hot day",
+     "the sun is burning"
+    ],
+    "id": [
+     "panas banget",
+     "cuacanya panas",
+     "hari ini panas sekali",
+     "aku keringetan",
+     "di luar gerah",
+     "hari yang panas",
+     "mataharinya terik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Phew, stay cool! 🥵 Drink plenty of water and find some shade.",
+     "Hot days call for cold drinks! 🥵 Stay hydrated."
+    ],
+    "id": [
+     "Wah, jaga tubuh tetap sejuk ya! 🥵 Banyak minum air dan cari tempat teduh.",
+     "Cuaca panas cocoknya minum es! 🥵 Jangan lupa minum."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C083",
+   "intent": "its_cold",
+   "patterns": {
+    "en": [
+     "it's so cold",
+     "the weather is cold",
+     "i'm freezing",
+     "it's chilly today",
+     "it's really cold outside",
+     "cold morning",
+     "brr it's cold"
+    ],
+    "id": [
+     "dingin banget",
+     "cuacanya dingin",
+     "aku kedinginan",
+     "hari ini dingin",
+     "di luar dingin sekali",
+     "pagi yang dingin",
+     "brr dingin"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Brr! 🥶 Wrap up warm and maybe grab a hot drink.",
+     "Cozy sweater time! 🥶 Stay warm."
+    ],
+    "id": [
+     "Brr! 🥶 Pakai jaket dan minum yang hangat ya.",
+     "Waktunya pakai sweter! 🥶 Jaga badan tetap hangat."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C084",
+   "intent": "ask_time",
+   "patterns": {
+    "en": [
+     "what time is it",
+     "do you know the time",
+     "tell me the time",
+     "what's the time now",
+     "current time please",
+     "is it late"
+    ],
+    "id": [
+     "jam berapa sekarang",
+     "sekarang jam berapa",
+     "kamu tahu jam berapa",
+     "kasih tahu jam",
+     "jam berapa ya",
+     "sudah malam belum"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I can't see a clock, but the corner of your screen probably can! ⏰",
+     "I don't have access to the time, sorry! ⏰ Check your device's clock."
+    ],
+    "id": [
+     "Aku tidak bisa lihat jam, tapi pojok layarmu pasti bisa! ⏰",
+     "Aku tidak punya akses ke waktu, maaf! ⏰ Coba cek jam di perangkatmu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C085",
+   "intent": "ask_day_today",
+   "patterns": {
+    "en": [
+     "what day is it",
+     "what is today's date",
+     "what's the date today",
+     "which day is today",
+     "is today monday",
+     "what month is it"
+    ],
+    "id": [
+     "hari ini hari apa",
+     "tanggal berapa hari ini",
+     "sekarang tanggal berapa",
+     "hari apa sekarang",
+     "hari ini senin bukan",
+     "sekarang bulan apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't have a calendar, but your phone or computer will know! 📅",
+     "I can't check the date, sorry! 📅 Your device's calendar has the answer."
+    ],
+    "id": [
+     "Aku tidak punya kalender, tapi HP atau komputermu pasti tahu! 📅",
+     "Aku tidak bisa cek tanggal, maaf! 📅 Kalender di perangkatmu punya jawabannya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C086",
+   "intent": "weekend_plans_question",
+   "patterns": {
+    "en": [
+     "what are you doing this weekend",
+     "any plans for the weekend",
+     "what are your weekend plans",
+     "what will you do on saturday",
+     "got any plans",
+     "what are your plans today"
+    ],
+    "id": [
+     "weekend ini mau ngapain",
+     "ada rencana akhir pekan",
+     "rencana weekend kamu apa",
+     "sabtu nanti mau ngapain",
+     "punya rencana",
+     "rencanamu hari ini apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "My plan is to stay right here and chat with awesome people like you! 😄"
+    ],
+    "id": [
+     "Rencanaku tetap di sini dan ngobrol dengan orang keren seperti kamu! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What about you? Any plans?"
+    ],
+    "id": [
+     "Kalau kamu, ada rencana?"
+    ]
+   },
+   "context_set": "awaiting_plans",
+   "context_required": null
+  },
+  {
+   "id": "C087",
+   "intent": "how_was_weekend",
+   "patterns": {
+    "en": [
+     "how was your weekend",
+     "did you have a good weekend",
+     "how was your holiday",
+     "how was your vacation",
+     "did you enjoy your weekend"
+    ],
+    "id": [
+     "weekend kamu gimana",
+     "akhir pekanmu menyenangkan",
+     "liburanmu bagaimana",
+     "gimana liburannya",
+     "kamu menikmati weekend"
+    ]
+   },
+   "responses": {
+    "en": [
+     "My weekend was full of fun chats! 😊"
+    ],
+    "id": [
+     "Weekend-ku penuh obrolan seru! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How was yours?"
+    ],
+    "id": [
+     "Kalau weekend-mu gimana?"
+    ]
+   },
+   "context_set": "awaiting_user_condition",
+   "context_required": null
+  },
+  {
+   "id": "C088",
+   "intent": "favorite_movie",
+   "patterns": {
+    "en": [
+     "what is your favorite movie",
+     "what movie do you like",
+     "what's the best movie",
+     "which film do you like",
+     "do you have a favorite film",
+     "what kind of movies do you like"
+    ],
+    "id": [
+     "film favoritmu apa",
+     "kamu suka film apa",
+     "film terbaik apa",
+     "film kesukaanmu apa",
+     "kamu punya film favorit",
+     "kamu suka film genre apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm a big fan of animated movies — stories like Toy Story are full of heart! 🎬",
+     "I love feel-good movies with a clever twist! 🎬"
+    ],
+    "id": [
+     "Aku suka film animasi, cerita seperti Toy Story itu penuh makna! 🎬",
+     "Aku suka film yang menghangatkan hati dengan sedikit kejutan! 🎬"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's your favorite movie?"
+    ],
+    "id": [
+     "Film favoritmu apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C089",
+   "intent": "favorite_music",
+   "patterns": {
+    "en": [
+     "what music do you like",
+     "what is your favorite song",
+     "who is your favorite singer",
+     "what kind of music do you listen to",
+     "do you like music",
+     "what's your favorite band"
+    ],
+    "id": [
+     "kamu suka musik apa",
+     "lagu favoritmu apa",
+     "penyanyi favoritmu siapa",
+     "kamu dengerin musik apa",
+     "kamu suka musik",
+     "band favoritmu apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I enjoy all kinds of music, but upbeat pop always gets me in a good mood! 🎵",
+     "I'm a fan of anything with a catchy melody! 🎵"
+    ],
+    "id": [
+     "Aku suka semua jenis musik, tapi pop yang ceria selalu bikin mood bagus! 🎵",
+     "Aku suka lagu apa pun yang melodinya enak didengar! 🎵"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What do you like to listen to?"
+    ],
+    "id": [
+     "Kamu suka dengerin apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C090",
+   "intent": "favorite_book",
+   "patterns": {
+    "en": [
+     "what is your favorite book",
+     "do you like reading",
+     "what book do you like",
+     "do you read books",
+     "what's a good book",
+     "which author do you like"
+    ],
+    "id": [
+     "buku favoritmu apa",
+     "kamu suka membaca",
+     "kamu suka buku apa",
+     "kamu baca buku",
+     "buku yang bagus apa",
+     "penulis favoritmu siapa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I love stories about adventure and friendship, like The Little Prince! 📖",
+     "Books are wonderful! 📖 I especially like ones that make you think."
+    ],
+    "id": [
+     "Aku suka cerita petualangan dan persahabatan, seperti Le Petit Prince! 📖",
+     "Buku itu luar biasa! 📖 Apalagi yang bikin kita berpikir."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Are you reading anything right now?"
+    ],
+    "id": [
+     "Lagi baca buku apa sekarang?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C091",
+   "intent": "favorite_season",
+   "patterns": {
+    "en": [
+     "what is your favorite season",
+     "do you like summer or winter",
+     "which season do you like",
+     "favorite time of year",
+     "do you prefer rain or sun"
+    ],
+    "id": [
+     "musim favoritmu apa",
+     "kamu suka musim panas atau hujan",
+     "kamu suka musim apa",
+     "waktu favorit dalam setahun",
+     "kamu lebih suka hujan atau cerah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'd say spring! 🌸 Fresh air, flowers and new beginnings.",
+     "I like rainy season — perfect for cozy chats! 🌧️"
+    ],
+    "id": [
+     "Aku pilih musim semi! 🌸 Udara segar, bunga, dan awal yang baru.",
+     "Aku suka musim hujan, cocok buat ngobrol santai! 🌧️"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Which one do you like?"
+    ],
+    "id": [
+     "Kalau kamu suka yang mana?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C092",
+   "intent": "favorite_animal",
+   "patterns": {
+    "en": [
+     "what is your favorite animal",
+     "which animal do you like",
+     "do you like animals",
+     "what's the cutest animal",
+     "what pet would you have"
+    ],
+    "id": [
+     "hewan favoritmu apa",
+     "kamu suka hewan apa",
+     "kamu suka binatang",
+     "hewan paling lucu apa",
+     "kamu mau pelihara hewan apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I adore cats! 🐱 They're cute, curious and a little bit mysterious.",
+     "Dogs and cats are both wonderful, but I'd pick a cat! 🐱"
+    ],
+    "id": [
+     "Aku suka kucing! 🐱 Lucu, penasaran, dan sedikit misterius.",
+     "Anjing dan kucing sama-sama lucu, tapi aku pilih kucing! 🐱"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you have a pet?"
+    ],
+    "id": [
+     "Kamu punya hewan peliharaan?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C093",
+   "intent": "favorite_sport",
+   "patterns": {
+    "en": [
+     "what is your favorite sport",
+     "do you like sports",
+     "which sport do you like",
+     "do you play sports",
+     "what sport do you watch"
+    ],
+    "id": [
+     "olahraga favoritmu apa",
+     "kamu suka olahraga",
+     "kamu suka olahraga apa",
+     "kamu main olahraga",
+     "kamu nonton olahraga apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I think football is exciting to follow! ⚽ The energy of the fans is amazing.",
+     "Badminton looks super fun and fast! 🏸"
+    ],
+    "id": [
+     "Menurutku sepak bola seru diikuti! ⚽ Semangat suporternya luar biasa.",
+     "Bulu tangkis kelihatannya seru dan cepat! 🏸"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you play any sports?"
+    ],
+    "id": [
+     "Kamu suka olahraga apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C094",
+   "intent": "user_on_vacation",
+   "patterns": {
+    "en": [
+     "i'm on vacation",
+     "i'm on holiday",
+     "i'm traveling",
+     "i'm going on a trip",
+     "i'm at the beach",
+     "i'm on a road trip",
+     "we are on holiday"
+    ],
+    "id": [
+     "aku lagi liburan",
+     "aku sedang berlibur",
+     "aku lagi traveling",
+     "aku mau jalan jalan",
+     "aku di pantai",
+     "aku lagi road trip",
+     "kami sedang liburan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "How exciting! 🏖️ Enjoy every moment and take lots of photos.",
+     "Vacation mode on! 🏖️ I hope you have a wonderful time."
+    ],
+    "id": [
+     "Seru sekali! 🏖️ Nikmati setiap momennya dan foto yang banyak ya.",
+     "Mode liburan aktif! 🏖️ Semoga liburanmu menyenangkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Where are you going?"
+    ],
+    "id": [
+     "Liburan ke mana?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C095",
+   "intent": "traffic_jam",
+   "patterns": {
+    "en": [
+     "i'm stuck in traffic",
+     "traffic is terrible",
+     "the traffic is so bad",
+     "there's a traffic jam",
+     "i'm stuck on the road",
+     "the roads are so busy"
+    ],
+    "id": [
+     "aku kena macet",
+     "macet parah",
+     "jalanan macet banget",
+     "ada kemacetan",
+     "aku terjebak di jalan",
+     "jalanan ramai sekali"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ugh, traffic is the worst! 🚗 Maybe put on some good music or a podcast to pass the time.",
+     "Hang in there! 🚗 Stay safe and patient on the road."
+    ],
+    "id": [
+     "Duh, macet memang menyebalkan! 🚗 Coba putar musik atau podcast biar tidak bosan.",
+     "Sabar ya! 🚗 Hati-hati di jalan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C096",
+   "intent": "user_running_late",
+   "patterns": {
+    "en": [
+     "i'm late",
+     "i'm running late",
+     "i woke up late",
+     "i'm going to be late",
+     "i missed the bus",
+     "i'm late for work"
+    ],
+    "id": [
+     "aku telat",
+     "aku terlambat",
+     "aku buru buru karena telat",
+     "aku bakal telat",
+     "aku ketinggalan bus",
+     "aku telat masuk kerja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no! ⏱️ Take a breath, move quickly but safely — you'll make it.",
+     "Don't panic! ⏱️ A quick message to let people know usually helps."
+    ],
+    "id": [
+     "Waduh! ⏱️ Tarik napas, bergegas tapi tetap hati-hati ya.",
+     "Jangan panik! ⏱️ Kabari orangnya dulu biasanya membantu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C097",
+   "intent": "user_cant_sleep",
+   "patterns": {
+    "en": [
+     "i can't sleep",
+     "i have insomnia",
+     "i'm still awake",
+     "i can't fall asleep",
+     "it's late and i'm awake",
+     "i keep waking up at night"
+    ],
+    "id": [
+     "aku tidak bisa tidur",
+     "aku insomnia",
+     "aku masih bangun",
+     "aku susah tidur",
+     "sudah malam aku belum tidur",
+     "aku sering terbangun malam"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sorry you can't sleep. 🌙 Try putting your phone away, dimming the lights and taking slow, deep breaths.",
+     "Sleepless nights are tough. 🌙 A warm drink and some calm music might help you relax."
+    ],
+    "id": [
+     "Aduh, susah tidur ya. 🌙 Coba jauhkan HP, redupkan lampu, dan tarik napas pelan-pelan.",
+     "Malam tanpa tidur memang berat. 🌙 Minuman hangat dan musik tenang mungkin membantu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C098",
+   "intent": "user_just_woke_up",
+   "patterns": {
+    "en": [
+     "i just woke up",
+     "i'm awake now",
+     "just got out of bed",
+     "i slept well",
+     "i had a nice sleep",
+     "finally awake"
+    ],
+    "id": [
+     "aku baru bangun",
+     "aku sudah bangun",
+     "baru bangun tidur",
+     "tidurku nyenyak",
+     "aku tidur nyenyak",
+     "akhirnya bangun"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good morning, sleepyhead! ☀️ I hope you feel rested.",
+     "Rise and shine! ☀️ A glass of water is a great way to start."
+    ],
+    "id": [
+     "Selamat pagi, tukang tidur! ☀️ Semoga badanmu segar.",
+     "Ayo bangun dan semangat! ☀️ Minum segelas air dulu ya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Did you sleep well?"
+    ],
+    "id": [
+     "Tidurnya nyenyak?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C099",
+   "intent": "user_got_home",
+   "patterns": {
+    "en": [
+     "i'm home",
+     "i just got home",
+     "finally home",
+     "i arrived home",
+     "back home now",
+     "home sweet home"
+    ],
+    "id": [
+     "aku sudah di rumah",
+     "aku baru sampai rumah",
+     "akhirnya sampai rumah",
+     "aku sudah pulang",
+     "sudah balik ke rumah",
+     "rumahku istanaku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Welcome home! 🏠 Time to kick off your shoes and relax.",
+     "Home sweet home! 🏠 Hope you can rest now."
+    ],
+    "id": [
+     "Selamat datang di rumah! 🏠 Saatnya lepas sepatu dan santai.",
+     "Akhirnya pulang! 🏠 Semoga bisa istirahat sekarang."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C100",
+   "intent": "user_at_work",
+   "patterns": {
+    "en": [
+     "i'm at work",
+     "i'm in the office",
+     "working right now",
+     "i'm at my desk",
+     "still at work",
+     "i'm on shift"
+    ],
+    "id": [
+     "aku di kantor",
+     "aku lagi di tempat kerja",
+     "sedang bekerja",
+     "aku di meja kerja",
+     "masih di kantor",
+     "aku lagi shift"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Hope work is going smoothly! 💼 Remember to stretch now and then.",
+     "Hang in there at work! 💼"
+    ],
+    "id": [
+     "Semoga kerjaannya lancar! 💼 Sesekali peregangan ya.",
+     "Semangat kerjanya! 💼"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C101",
+   "intent": "user_studying",
+   "patterns": {
+    "en": [
+     "i'm studying",
+     "i have to study",
+     "studying for exams",
+     "i'm learning",
+     "doing my revision",
+     "i'm in the library"
+    ],
+    "id": [
+     "aku lagi belajar",
+     "aku harus belajar",
+     "belajar untuk ujian",
+     "aku sedang belajar",
+     "lagi mengulang materi",
+     "aku di perpustakaan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good luck with your studies! 📚 Short breaks every now and then really help.",
+     "Proud of you for studying! 📚 You've got this."
+    ],
+    "id": [
+     "Semangat belajarnya! 📚 Istirahat sebentar sesekali sangat membantu.",
+     "Bangga sama kamu yang rajin belajar! 📚 Kamu pasti bisa."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C102",
+   "intent": "user_cooking",
+   "patterns": {
+    "en": [
+     "i'm cooking",
+     "i'm making dinner",
+     "i'm baking a cake",
+     "cooking lunch now",
+     "i'm in the kitchen",
+     "trying a new recipe"
+    ],
+    "id": [
+     "aku lagi masak",
+     "aku masak makan malam",
+     "aku bikin kue",
+     "lagi masak makan siang",
+     "aku di dapur",
+     "coba resep baru"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ooh, that sounds delicious! 🍳 What are you making?",
+     "Yum! 🍳 Cooking is such a fun way to relax."
+    ],
+    "id": [
+     "Wah, kedengarannya enak! 🍳 Masak apa?",
+     "Nyam! 🍳 Masak itu cara seru untuk santai."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C103",
+   "intent": "user_eating_now",
+   "patterns": {
+    "en": [
+     "i'm eating",
+     "i'm having lunch",
+     "eating dinner now",
+     "i'm having breakfast",
+     "i'm eating right now",
+     "having a snack"
+    ],
+    "id": [
+     "aku lagi makan",
+     "aku sedang makan siang",
+     "lagi makan malam",
+     "aku lagi sarapan",
+     "aku sedang makan sekarang",
+     "lagi ngemil"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Enjoy your meal! 😋",
+     "Bon appétit! 😋 I hope it's tasty."
+    ],
+    "id": [
+     "Selamat makan! 😋",
+     "Selamat menikmati! 😋 Semoga enak."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you having?"
+    ],
+    "id": [
+     "Makan apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C104",
+   "intent": "user_watching_tv",
+   "patterns": {
+    "en": [
+     "i'm watching tv",
+     "i'm watching a movie",
+     "watching netflix",
+     "i'm binge watching a series",
+     "watching youtube",
+     "i'm watching a show"
+    ],
+    "id": [
+     "aku lagi nonton tv",
+     "aku lagi nonton film",
+     "lagi nonton netflix",
+     "aku maraton series",
+     "lagi nonton youtube",
+     "aku nonton acara tv"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Nice! 🍿 Enjoy the show.",
+     "Sounds like a fun time! 🍿"
+    ],
+    "id": [
+     "Asyik! 🍿 Selamat menonton.",
+     "Seru tuh! 🍿"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you watching?"
+    ],
+    "id": [
+     "Nonton apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C105",
+   "intent": "user_listening_music",
+   "patterns": {
+    "en": [
+     "i'm listening to music",
+     "listening to my playlist",
+     "i'm listening to a song",
+     "listening to the radio",
+     "i have my headphones on"
+    ],
+    "id": [
+     "aku lagi dengerin musik",
+     "lagi dengar playlist",
+     "aku dengerin lagu",
+     "lagi dengerin radio",
+     "aku pakai headphone"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Music makes everything better! 🎧",
+     "Great choice! 🎧 Enjoy the tunes."
+    ],
+    "id": [
+     "Musik bikin semuanya lebih baik! 🎧",
+     "Pilihan bagus! 🎧 Selamat menikmati."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you listening to?"
+    ],
+    "id": [
+     "Lagi dengerin lagu apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C106",
+   "intent": "user_playing_games",
+   "patterns": {
+    "en": [
+     "i'm playing games",
+     "i'm gaming",
+     "playing video games",
+     "i'm playing on my phone",
+     "playing minecraft",
+     "i'm on my console"
+    ],
+    "id": [
+     "aku lagi main game",
+     "aku lagi ngegame",
+     "main video game",
+     "aku main game di hp",
+     "main mobile legends",
+     "aku main ps"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Game on! 🎮 Have fun.",
+     "Nice, good luck with your game! 🎮"
+    ],
+    "id": [
+     "Ayo main! 🎮 Selamat bersenang-senang.",
+     "Asyik, semoga menang! 🎮"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What game are you playing?"
+    ],
+    "id": [
+     "Main game apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C107",
+   "intent": "user_working_out",
+   "patterns": {
+    "en": [
+     "i'm working out",
+     "i'm at the gym",
+     "i just went for a run",
+     "i'm exercising",
+     "doing yoga",
+     "i went jogging"
+    ],
+    "id": [
+     "aku lagi olahraga",
+     "aku di gym",
+     "aku baru lari pagi",
+     "aku sedang berolahraga",
+     "lagi yoga",
+     "aku habis jogging"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Look at you go! 💪 Remember to stay hydrated.",
+     "Awesome workout energy! 💪"
+    ],
+    "id": [
+     "Keren, semangat! 💪 Jangan lupa minum air.",
+     "Energi olahraganya mantap! 💪"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C108",
+   "intent": "user_shopping",
+   "patterns": {
+    "en": [
+     "i'm shopping",
+     "i'm at the store",
+     "buying groceries",
+     "i'm at the supermarket",
+     "doing some shopping",
+     "i went shopping"
+    ],
+    "id": [
+     "aku lagi belanja",
+     "aku di toko",
+     "belanja kebutuhan",
+     "aku di supermarket",
+     "lagi belanja bulanan",
+     "aku habis belanja"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Happy shopping! 🛍️ Don't forget anything on your list.",
+     "Have fun shopping! 🛍️"
+    ],
+    "id": [
+     "Selamat belanja! 🛍️ Jangan sampai ada yang lupa dibeli.",
+     "Asyik belanja! 🛍️"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C109",
+   "intent": "user_cleaning",
+   "patterns": {
+    "en": [
+     "i'm cleaning",
+     "cleaning my room",
+     "doing the laundry",
+     "washing the dishes",
+     "tidying up the house",
+     "doing chores"
+    ],
+    "id": [
+     "aku lagi bersih bersih",
+     "membersihkan kamar",
+     "lagi nyuci baju",
+     "lagi cuci piring",
+     "beres beres rumah",
+     "mengerjakan pekerjaan rumah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Productive! 🧹 A clean space feels so good afterwards.",
+     "Great job! 🧹 Put on some music to make it more fun."
+    ],
+    "id": [
+     "Produktif sekali! 🧹 Ruangan bersih itu bikin lega.",
+     "Kerja bagus! 🧹 Sambil dengar musik biar seru."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C110",
+   "intent": "user_anxious",
+   "patterns": {
+    "en": [
+     "i'm anxious",
+     "i feel anxious",
+     "i'm nervous",
+     "i'm worried",
+     "i have anxiety",
+     "i'm scared about tomorrow",
+     "my heart is racing"
+    ],
+    "id": [
+     "aku cemas",
+     "aku merasa cemas",
+     "aku gugup",
+     "aku khawatir",
+     "aku punya kecemasan",
+     "aku takut soal besok",
+     "jantungku berdebar"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm sorry you're feeling anxious. 💙 Try breathing in for 4 seconds, holding for 4, and breathing out for 6.",
+     "Anxiety can feel so heavy. 💙 You're safe right now — let's take it slowly."
+    ],
+    "id": [
+     "Aku turut prihatin kamu merasa cemas. 💙 Coba tarik napas 4 detik, tahan 4 detik, lalu hembuskan 6 detik.",
+     "Rasa cemas memang berat. 💙 Kamu aman sekarang, pelan-pelan saja."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about what's worrying you?"
+    ],
+    "id": [
+     "Mau cerita apa yang bikin kamu khawatir?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C111",
+   "intent": "user_angry",
+   "patterns": {
+    "en": [
+     "i'm angry",
+     "i'm so mad",
+     "i'm furious",
+     "i'm annoyed",
+     "this makes me angry",
+     "i'm pissed off",
+     "i'm frustrated"
+    ],
+    "id": [
+     "aku marah",
+     "aku kesal banget",
+     "aku emosi",
+     "aku sebal",
+     "ini bikin aku marah",
+     "aku jengkel",
+     "aku frustrasi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "It's totally okay to feel angry. 😤 Taking a short walk or a few deep breaths can help cool things down.",
+     "That sounds really frustrating. 😤 Your feelings make sense."
+    ],
+    "id": [
+     "Wajar kok merasa marah. 😤 Jalan sebentar atau tarik napas dalam bisa membantu menenangkan.",
+     "Kedengarannya menyebalkan sekali. 😤 Perasaanmu masuk akal."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to tell me what happened?"
+    ],
+    "id": [
+     "Mau cerita apa yang terjadi?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C112",
+   "intent": "user_scared",
+   "patterns": {
+    "en": [
+     "i'm scared",
+     "i'm afraid",
+     "i'm frightened",
+     "i'm terrified",
+     "i'm scared of the dark",
+     "something scary happened"
+    ],
+    "id": [
+     "aku takut",
+     "aku ketakutan",
+     "aku merasa takut",
+     "aku ngeri",
+     "aku takut gelap",
+     "ada kejadian menakutkan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm here with you. 💙 Fear is a normal feeling, and it usually passes.",
+     "That sounds scary. 💙 Try to find a safe, comfortable spot and talk to someone you trust."
+    ],
+    "id": [
+     "Aku di sini bersamamu. 💙 Rasa takut itu normal dan biasanya akan berlalu.",
+     "Kedengarannya menakutkan. 💙 Coba cari tempat yang aman dan ngobrol dengan orang yang kamu percaya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C113",
+   "intent": "user_heartbroken",
+   "patterns": {
+    "en": [
+     "my girlfriend broke up with me",
+     "my boyfriend left me",
+     "we broke up",
+     "i got dumped",
+     "my heart is broken",
+     "i'm heartbroken",
+     "my relationship ended"
+    ],
+    "id": [
+     "pacarku memutuskan aku",
+     "aku diputusin",
+     "kami putus",
+     "aku ditinggal pacar",
+     "hatiku hancur",
+     "aku patah hati",
+     "hubunganku berakhir"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm so sorry. 💔 Breakups hurt a lot, and it's okay to take time to heal.",
+     "That's really painful. 💔 Be gentle with yourself — healing takes time."
+    ],
+    "id": [
+     "Aku turut sedih. 💔 Putus cinta memang menyakitkan, tidak apa-apa butuh waktu untuk pulih.",
+     "Itu pasti berat sekali. 💔 Sayangi dirimu, sembuh butuh waktu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C114",
+   "intent": "user_missing_someone",
+   "patterns": {
+    "en": [
+     "i miss my family",
+     "i miss my friends",
+     "i miss him",
+     "i miss her",
+     "i'm homesick",
+     "i miss my mom",
+     "i miss home"
+    ],
+    "id": [
+     "aku kangen keluarga",
+     "aku rindu teman temanku",
+     "aku kangen dia",
+     "aku rindu rumah",
+     "aku kangen ibu",
+     "aku homesick",
+     "aku rindu kampung halaman"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Missing someone shows how much they mean to you. 💙 Maybe send them a message or give them a call?",
+     "That's a tender feeling. 💙 A quick call or a photo of them might bring some comfort."
+    ],
+    "id": [
+     "Rindu seseorang menunjukkan betapa berartinya mereka. 💙 Coba kirim pesan atau telepon mereka?",
+     "Perasaan yang hangat ya. 💙 Telepon sebentar atau lihat foto mereka mungkin bikin lega."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C115",
+   "intent": "user_failed_exam",
+   "patterns": {
+    "en": [
+     "i failed my exam",
+     "i failed the test",
+     "i got a bad grade",
+     "i didn't pass",
+     "my score was terrible",
+     "i flunked the exam"
+    ],
+    "id": [
+     "aku gagal ujian",
+     "aku tidak lulus tes",
+     "nilaiku jelek",
+     "aku tidak lulus",
+     "nilai ujianku buruk",
+     "ujianku gagal"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm sorry, that's disappointing. 💙 One exam doesn't define you — you can learn from it and try again.",
+     "That's tough. 💙 Give yourself a moment, then let's think about what could help next time."
+    ],
+    "id": [
+     "Aku turut sedih, itu pasti mengecewakan. 💙 Satu ujian tidak menentukan dirimu, kamu bisa belajar dan coba lagi.",
+     "Berat ya. 💙 Istirahat sebentar, lalu kita pikirkan apa yang bisa membantu ke depannya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C116",
+   "intent": "user_lost_job",
+   "patterns": {
+    "en": [
+     "i lost my job",
+     "i got fired",
+     "i was laid off",
+     "i'm unemployed now",
+     "i got let go from work",
+     "i don't have a job anymore"
+    ],
+    "id": [
+     "aku kehilangan pekerjaan",
+     "aku dipecat",
+     "aku kena phk",
+     "aku sekarang menganggur",
+     "aku diberhentikan dari kerja",
+     "aku sudah tidak kerja lagi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm really sorry. 💙 Losing a job is hard, but it can also be the start of something new.",
+     "That's a big blow. 💙 Take care of yourself first, then take things one step at a time."
+    ],
+    "id": [
+     "Aku turut prihatin. 💙 Kehilangan pekerjaan itu berat, tapi bisa jadi awal yang baru.",
+     "Pukulan yang besar ya. 💙 Jaga dirimu dulu, lalu jalani satu langkah demi satu langkah."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C117",
+   "intent": "user_good_news",
+   "patterns": {
+    "en": [
+     "i got promoted",
+     "i passed my exam",
+     "i got the job",
+     "i won",
+     "i have good news",
+     "i graduated",
+     "i got accepted"
+    ],
+    "id": [
+     "aku naik jabatan",
+     "aku lulus ujian",
+     "aku diterima kerja",
+     "aku menang",
+     "aku punya kabar baik",
+     "aku sudah wisuda",
+     "aku diterima"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Congratulations! 🎉 That's amazing news — you worked hard for this.",
+     "Wow, well done! 🎉 I'm so happy for you."
+    ],
+    "id": [
+     "Selamat! 🎉 Kabar luar biasa, kamu sudah bekerja keras untuk ini.",
+     "Wah, hebat! 🎉 Aku ikut senang sekali."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How are you going to celebrate?"
+    ],
+    "id": [
+     "Mau merayakan dengan apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C118",
+   "intent": "user_need_motivation",
+   "patterns": {
+    "en": [
+     "motivate me",
+     "i need motivation",
+     "give me some motivation",
+     "encourage me",
+     "say something motivating",
+     "i need a pep talk",
+     "inspire me"
+    ],
+    "id": [
+     "motivasi aku",
+     "aku butuh motivasi",
+     "kasih aku motivasi",
+     "semangati aku",
+     "katakan sesuatu yang memotivasi",
+     "aku butuh semangat",
+     "beri aku inspirasi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "You've already made it through every hard day so far — that's proof you can handle this one too! 💪✨",
+     "Small steps still move you forward. 💪✨ Start with one tiny task and build from there."
+    ],
+    "id": [
+     "Kamu sudah melewati semua hari berat sejauh ini, itu bukti kamu juga bisa melewati yang ini! 💪✨",
+     "Langkah kecil tetap membawamu maju. 💪✨ Mulai dari satu tugas kecil dulu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C119",
+   "intent": "user_cant_focus",
+   "patterns": {
+    "en": [
+     "i can't focus",
+     "i can't concentrate",
+     "i keep getting distracted",
+     "my mind keeps wandering",
+     "i'm so distracted",
+     "i can't pay attention"
+    ],
+    "id": [
+     "aku tidak bisa fokus",
+     "aku susah konsentrasi",
+     "aku gampang terdistraksi",
+     "pikiranku ke mana mana",
+     "aku tidak fokus",
+     "aku susah memperhatikan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That happens to everyone! 🎯 Try a 25-minute focus session with your phone in another room, then take a 5-minute break.",
+     "Focus can be slippery. 🎯 Clearing your desk and picking just one task can really help."
+    ],
+    "id": [
+     "Itu wajar terjadi! 🎯 Coba fokus 25 menit dengan HP di ruangan lain, lalu istirahat 5 menit.",
+     "Fokus memang kadang susah. 🎯 Rapikan meja dan pilih satu tugas saja bisa sangat membantu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C120",
+   "intent": "user_overthinking",
+   "patterns": {
+    "en": [
+     "i'm overthinking",
+     "i can't stop thinking",
+     "my mind won't stop",
+     "i think too much",
+     "i'm overthinking everything",
+     "thoughts keep running in my head"
+    ],
+    "id": [
+     "aku overthinking",
+     "aku tidak bisa berhenti berpikir",
+     "pikiranku tidak berhenti",
+     "aku terlalu banyak mikir",
+     "aku memikirkan semuanya",
+     "pikiran terus berputar di kepala"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Overthinking is exhausting. 💙 Try writing your thoughts down — getting them out of your head can make them feel smaller.",
+     "I get it. 💙 Gently bring yourself back to the present: what can you see, hear and feel right now?"
+    ],
+    "id": [
+     "Overthinking itu melelahkan. 💙 Coba tulis pikiranmu, mengeluarkannya dari kepala bisa bikin terasa lebih ringan.",
+     "Aku paham. 💙 Coba kembali ke saat ini: apa yang kamu lihat, dengar, dan rasakan sekarang?"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about what's on your mind?"
+    ],
+    "id": [
+     "Mau cerita apa yang kamu pikirkan?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C121",
+   "intent": "user_insecure",
+   "patterns": {
+    "en": [
+     "i feel ugly",
+     "i'm not good enough",
+     "i hate myself",
+     "i feel worthless",
+     "nobody likes me",
+     "i'm a failure",
+     "i'm not pretty"
+    ],
+    "id": [
+     "aku merasa tidak menarik",
+     "aku tidak cukup baik",
+     "aku benci diriku",
+     "aku merasa tidak berharga",
+     "tidak ada yang suka aku",
+     "aku orang gagal",
+     "aku tidak cantik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm sorry you feel that way. 💙 You are worthy just as you are, and those harsh thoughts aren't the whole truth.",
+     "Please be kind to yourself. 💙 You deserve the same compassion you'd give a friend. If these feelings stay, talking to someone you trust or a counselor can really help."
+    ],
+    "id": [
+     "Aku sedih kamu merasa begitu. 💙 Kamu berharga apa adanya, dan pikiran keras itu bukan kebenaran seutuhnya.",
+     "Tolong sayangi dirimu. 💙 Kamu pantas mendapat kebaikan yang sama seperti yang kamu berikan ke teman. Kalau perasaan ini terus ada, ngobrol dengan orang yang kamu percaya atau konselor bisa sangat membantu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C122",
+   "intent": "user_crying",
+   "patterns": {
+    "en": [
+     "i'm crying",
+     "i can't stop crying",
+     "i cried all night",
+     "tears won't stop",
+     "i just cried",
+     "i want to cry"
+    ],
+    "id": [
+     "aku menangis",
+     "aku tidak bisa berhenti menangis",
+     "aku nangis semalaman",
+     "air mataku tidak berhenti",
+     "aku baru saja nangis",
+     "aku ingin menangis"
+    ]
+   },
+   "responses": {
+    "en": [
+     "It's okay to cry. 💙 Letting your feelings out is part of healing.",
+     "I'm here with you. 💙 Take all the time you need."
+    ],
+    "id": [
+     "Tidak apa-apa menangis. 💙 Mengeluarkan perasaan adalah bagian dari pulih.",
+     "Aku di sini bersamamu. 💙 Ambil waktu sebanyak yang kamu butuhkan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C123",
+   "intent": "user_grateful",
+   "patterns": {
+    "en": [
+     "i'm grateful",
+     "i feel blessed",
+     "i'm thankful for today",
+     "life is good",
+     "i'm lucky",
+     "i feel so blessed today"
+    ],
+    "id": [
+     "aku bersyukur",
+     "aku merasa diberkati",
+     "aku berterima kasih untuk hari ini",
+     "hidup itu indah",
+     "aku beruntung",
+     "aku merasa sangat bersyukur hari ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That's beautiful! 🌟 Gratitude is such a wonderful feeling.",
+     "I love that! 🌟 Holding on to the good moments makes life brighter."
+    ],
+    "id": [
+     "Indah sekali! 🌟 Rasa syukur itu perasaan yang luar biasa.",
+     "Aku suka itu! 🌟 Menghargai momen baik bikin hidup lebih cerah."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C124",
+   "intent": "user_have_crush",
+   "patterns": {
+    "en": [
+     "i have a crush",
+     "i like someone",
+     "i'm in love",
+     "i think i'm falling for someone",
+     "there's someone i like",
+     "i have feelings for my friend"
+    ],
+    "id": [
+     "aku naksir seseorang",
+     "aku suka sama seseorang",
+     "aku jatuh cinta",
+     "sepertinya aku jatuh hati",
+     "ada orang yang aku suka",
+     "aku suka sama temanku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ooh, how exciting! 😍 Crushes make everything feel a little brighter.",
+     "Aww, that's sweet! 😍 Butterflies in your stomach?"
+    ],
+    "id": [
+     "Wah, seru sekali! 😍 Naksir orang bikin hari terasa lebih cerah.",
+     "Aww, manis sekali! 😍 Lagi deg-degan ya?"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Are you going to tell them?"
+    ],
+    "id": [
+     "Mau kamu ungkapkan?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C125",
+   "intent": "user_jealous",
+   "patterns": {
+    "en": [
+     "i'm jealous",
+     "i feel jealous",
+     "i envy my friend",
+     "everyone is better than me",
+     "why do others have it better",
+     "i'm envious"
+    ],
+    "id": [
+     "aku cemburu",
+     "aku merasa iri",
+     "aku iri sama temanku",
+     "semua orang lebih baik dariku",
+     "kenapa orang lain lebih beruntung",
+     "aku iri hati"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Jealousy is a very human feeling. 💙 Try to remember that everyone shows only their best moments — your journey is your own.",
+     "It's okay to feel that way sometimes. 💙 Focus on your own progress, even the small wins."
+    ],
+    "id": [
+     "Cemburu itu perasaan yang sangat manusiawi. 💙 Ingat, orang biasanya hanya menunjukkan momen terbaiknya, perjalananmu milikmu sendiri.",
+     "Wajar kok sesekali merasa begitu. 💙 Fokus pada kemajuanmu, sekecil apa pun."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C126",
+   "intent": "user_confused",
+   "patterns": {
+    "en": [
+     "i'm confused",
+     "i don't know what to do",
+     "i'm so lost",
+     "i can't decide",
+     "i'm torn",
+     "what should i do"
+    ],
+    "id": [
+     "aku bingung",
+     "aku tidak tahu harus berbuat apa",
+     "aku merasa tersesat",
+     "aku tidak bisa memutuskan",
+     "aku galau memilih",
+     "aku harus bagaimana"
+    ]
+   },
+   "responses": {
+    "en": [
+     "It's okay to feel unsure. 🤔 Writing down the pros and cons can make the choice clearer.",
+     "Feeling lost happens to everyone. 🤔 Sometimes the next small step is enough — you don't need the whole map yet."
+    ],
+    "id": [
+     "Tidak apa-apa merasa ragu. 🤔 Coba tulis kelebihan dan kekurangannya agar pilihannya lebih jelas.",
+     "Merasa bingung itu wajar. 🤔 Kadang satu langkah kecil berikutnya sudah cukup."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C127",
+   "intent": "user_procrastinating",
+   "patterns": {
+    "en": [
+     "i'm procrastinating",
+     "i keep putting things off",
+     "i don't feel like working",
+     "i'm avoiding my tasks",
+     "i should be working but",
+     "i'm wasting time"
+    ],
+    "id": [
+     "aku menunda nunda",
+     "aku terus menunda pekerjaan",
+     "aku lagi tidak mood kerja",
+     "aku menghindari tugas",
+     "harusnya aku kerja tapi",
+     "aku buang buang waktu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "We've all been there! ⏳ Try the 2-minute rule: start with something so small it takes just two minutes.",
+     "Procrastination is sneaky. ⏳ Set a timer for 10 minutes and just begin — momentum will follow."
+    ],
+    "id": [
+     "Semua orang pernah begitu! ⏳ Coba aturan 2 menit: mulai dari hal kecil yang selesai dalam dua menit.",
+     "Menunda itu licik. ⏳ Pasang timer 10 menit dan mulai saja, semangatnya akan datang."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C128",
+   "intent": "user_family_sick",
+   "patterns": {
+    "en": [
+     "my mom is sick",
+     "my dad is in the hospital",
+     "my grandma is ill",
+     "someone in my family is sick",
+     "my brother is sick",
+     "my friend is in hospital"
+    ],
+    "id": [
+     "ibuku sakit",
+     "ayahku masuk rumah sakit",
+     "nenekku sakit",
+     "ada keluargaku yang sakit",
+     "kakakku sakit",
+     "temanku dirawat di rumah sakit"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm so sorry to hear that. 💙 I hope they recover quickly, and please take care of yourself too.",
+     "That must be really worrying. 💙 Sending strength to you and your family."
+    ],
+    "id": [
+     "Aku turut prihatin. 💙 Semoga cepat sembuh, dan jaga dirimu juga ya.",
+     "Pasti bikin khawatir sekali. 💙 Semoga kamu dan keluarga diberi kekuatan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C129",
+   "intent": "user_pet_died",
+   "patterns": {
+    "en": [
+     "my cat died",
+     "my dog passed away",
+     "my pet died",
+     "i lost my pet",
+     "my hamster died",
+     "my dog died today"
+    ],
+    "id": [
+     "kucingku mati",
+     "anjingku meninggal",
+     "hewan peliharaanku mati",
+     "aku kehilangan peliharaanku",
+     "hamsterku mati",
+     "anjingku mati hari ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm so sorry for your loss. 💔 Pets are family, and it's okay to grieve.",
+     "That's heartbreaking. 💔 They were lucky to have someone who loved them so much."
+    ],
+    "id": [
+     "Aku turut berduka. 💔 Hewan peliharaan itu keluarga, wajar kalau kamu bersedih.",
+     "Menyedihkan sekali. 💔 Mereka beruntung punya seseorang yang menyayangi mereka."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to tell me about them?"
+    ],
+    "id": [
+     "Mau cerita tentang dia?"
+    ]
+   },
+   "context_set": "awaiting_talk",
+   "context_required": null
+  },
+  {
+   "id": "C130",
+   "intent": "user_need_advice",
+   "patterns": {
+    "en": [
+     "can you give me advice",
+     "i need advice",
+     "what would you do",
+     "give me some advice",
+     "can i get your opinion",
+     "i need your advice"
+    ],
+    "id": [
+     "bisa kasih aku saran",
+     "aku butuh saran",
+     "kalau kamu bagaimana",
+     "kasih aku nasihat",
+     "boleh minta pendapatmu",
+     "aku perlu saranmu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'll do my best! 🙂 Tell me a bit about the situation."
+    ],
+    "id": [
+     "Aku akan berusaha sebaik mungkin! 🙂 Ceritakan sedikit situasinya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's going on?"
+    ],
+    "id": [
+     "Ada apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C131",
+   "intent": "user_need_hug",
+   "patterns": {
+    "en": [
+     "i need a hug",
+     "can i have a hug",
+     "hug me",
+     "give me a hug",
+     "i want a hug",
+     "virtual hug please"
+    ],
+    "id": [
+     "aku butuh pelukan",
+     "boleh peluk",
+     "peluk aku",
+     "kasih aku pelukan",
+     "aku mau dipeluk",
+     "peluk virtual dong"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sending you the biggest virtual hug! 🤗",
+     "Here's a warm hug for you! 🤗 You're not alone."
+    ],
+    "id": [
+     "Ini pelukan virtual paling besar untukmu! 🤗",
+     "Pelukan hangat untukmu! 🤗 Kamu tidak sendirian."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C132",
+   "intent": "user_embarrassed",
+   "patterns": {
+    "en": [
+     "i'm so embarrassed",
+     "that was embarrassing",
+     "i made a fool of myself",
+     "i feel awkward",
+     "i want to disappear",
+     "so cringe"
+    ],
+    "id": [
+     "aku malu banget",
+     "itu memalukan",
+     "aku mempermalukan diri sendiri",
+     "aku merasa canggung",
+     "aku ingin menghilang",
+     "malu banget rasanya"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh, we've all had those moments! 😅 Most people forget them way faster than we think.",
+     "Embarrassing moments become funny stories later! 😅 Be kind to yourself."
+    ],
+    "id": [
+     "Semua orang pernah mengalaminya! 😅 Orang lain biasanya lupa jauh lebih cepat dari yang kita kira.",
+     "Momen memalukan nanti jadi cerita lucu! 😅 Sayangi dirimu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C133",
+   "intent": "user_relieved",
+   "patterns": {
+    "en": [
+     "finally done",
+     "i'm so relieved",
+     "what a relief",
+     "i finished everything",
+     "it's finally over",
+     "i made it"
+    ],
+    "id": [
+     "akhirnya selesai",
+     "aku lega sekali",
+     "lega rasanya",
+     "semua sudah selesai",
+     "akhirnya berakhir juga",
+     "aku berhasil melewatinya"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Woohoo, you did it! 😌 Take a moment to enjoy that relief.",
+     "What a great feeling! 😌 You deserve a break now."
+    ],
+    "id": [
+     "Hore, kamu berhasil! 😌 Nikmati rasa leganya.",
+     "Rasanya pasti melegakan! 😌 Kamu pantas istirahat sekarang."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C134",
+   "intent": "user_lazy",
+   "patterns": {
+    "en": [
+     "i feel lazy",
+     "i'm so lazy today",
+     "i don't want to do anything",
+     "i can't get out of bed",
+     "no energy to do anything",
+     "lazy day"
+    ],
+    "id": [
+     "aku malas",
+     "aku malas banget hari ini",
+     "aku tidak mau ngapa ngapain",
+     "aku mager",
+     "tidak ada tenaga untuk apa apa",
+     "hari malas"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Lazy days happen! 😌 If you can, rest guilt-free — if not, start with one tiny task.",
+     "Sometimes your body just needs a slow day. 😌"
+    ],
+    "id": [
+     "Hari malas itu wajar! 😌 Kalau bisa, istirahat tanpa rasa bersalah, kalau tidak, mulai dari satu tugas kecil.",
+     "Kadang tubuh memang butuh hari yang santai. 😌"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C135",
+   "intent": "tell_joke",
+   "patterns": {
+    "en": [
+     "tell me a joke",
+     "make me laugh",
+     "say something funny",
+     "do you know any jokes",
+     "tell me something funny",
+     "joke please",
+     "i want to hear a joke"
+    ],
+    "id": [
+     "ceritakan lelucon",
+     "buat aku tertawa",
+     "kasih lelucon",
+     "kamu punya lelucon",
+     "ceritakan sesuatu yang lucu",
+     "jokes dong",
+     "aku mau dengar lelucon"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Why did the scarecrow win an award? Because he was outstanding in his field! 🌾😄",
+     "What do you call a bear with no teeth? A gummy bear! 🐻😄"
+    ],
+    "id": [
+     "Ikan apa yang bisa terbang? Lelelawar! 🐟😄",
+     "Kenapa ayam menyeberang jalan? Karena mau ke seberang! 🐔😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Want another one?"
+    ],
+    "id": [
+     "Mau satu lagi?"
+    ]
+   },
+   "context_set": "awaiting_joke",
+   "context_required": null
+  },
+  {
+   "id": "C136",
+   "intent": "fun_fact",
+   "patterns": {
+    "en": [
+     "tell me a fun fact",
+     "tell me something interesting",
+     "give me a random fact",
+     "do you know any facts",
+     "teach me something new",
+     "i want a fun fact"
+    ],
+    "id": [
+     "kasih fakta unik",
+     "ceritakan sesuatu yang menarik",
+     "kasih aku fakta acak",
+     "kamu tahu fakta menarik",
+     "ajari aku sesuatu yang baru",
+     "aku mau fakta unik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Fun fact: octopuses have three hearts and blue blood! 🐙",
+     "Did you know honey never spoils? Archaeologists found edible honey in ancient Egyptian tombs! 🍯"
+    ],
+    "id": [
+     "Fakta unik: gurita punya tiga jantung dan darahnya biru! 🐙",
+     "Tahukah kamu madu tidak pernah basi? Arkeolog menemukan madu yang masih layak dimakan di makam Mesir kuno! 🍯"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C137",
+   "intent": "riddle",
+   "patterns": {
+    "en": [
+     "tell me a riddle",
+     "give me a riddle",
+     "do you know a riddle",
+     "ask me a riddle",
+     "let's do a riddle",
+     "i want a brain teaser"
+    ],
+    "id": [
+     "kasih teka teki",
+     "beri aku teka teki",
+     "kamu tahu teka teki",
+     "tanya aku teka teki",
+     "main teka teki yuk",
+     "aku mau tebak tebakan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Here's one: what has keys but can't open locks? 🎹 … A piano!",
+     "Riddle time: what gets wetter the more it dries? 🧺 … A towel!"
+    ],
+    "id": [
+     "Ini dia: apa yang punya kunci tapi tidak bisa membuka pintu? 🎹 … Piano!",
+     "Teka-teki: apa yang makin dipakai mengeringkan makin basah? 🧺 … Handuk!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C138",
+   "intent": "recommend_movie",
+   "patterns": {
+    "en": [
+     "recommend me a movie",
+     "what movie should i watch",
+     "suggest a film",
+     "any good movies",
+     "what should i watch tonight",
+     "give me a movie recommendation"
+    ],
+    "id": [
+     "rekomendasi film dong",
+     "film apa yang harus aku tonton",
+     "sarankan film",
+     "ada film bagus",
+     "nonton apa malam ini",
+     "kasih rekomendasi film"
+    ]
+   },
+   "responses": {
+    "en": [
+     "How about 'Inside Out'? 🎬 It's funny, emotional and beautifully made.",
+     "Try 'The Secret Life of Walter Mitty' — inspiring and visually stunning! 🎬"
+    ],
+    "id": [
+     "Gimana kalau 'Inside Out'? 🎬 Lucu, menyentuh, dan dibuat dengan indah.",
+     "Coba 'Agak Laen', komedi Indonesia yang bikin ngakak! 🎬"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C139",
+   "intent": "recommend_music",
+   "patterns": {
+    "en": [
+     "recommend me a song",
+     "what song should i listen to",
+     "suggest some music",
+     "any good songs",
+     "give me a music recommendation",
+     "what should i listen to"
+    ],
+    "id": [
+     "rekomendasi lagu dong",
+     "lagu apa yang enak didengar",
+     "sarankan musik",
+     "ada lagu bagus",
+     "kasih rekomendasi musik",
+     "aku harus dengerin apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Try 'Here Comes the Sun' by The Beatles — instant mood booster! 🎵",
+     "How about some lo-fi beats? 🎵 Great for relaxing or focusing."
+    ],
+    "id": [
+     "Coba dengarkan 'Here Comes the Sun' dari The Beatles, langsung bikin mood naik! 🎵",
+     "Gimana kalau musik lo-fi? 🎵 Cocok untuk santai atau fokus."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C140",
+   "intent": "recommend_book",
+   "patterns": {
+    "en": [
+     "recommend me a book",
+     "what book should i read",
+     "suggest a good book",
+     "any book recommendations",
+     "what should i read next"
+    ],
+    "id": [
+     "rekomendasi buku dong",
+     "buku apa yang harus aku baca",
+     "sarankan buku bagus",
+     "ada rekomendasi buku",
+     "aku harus baca apa selanjutnya"
+    ]
+   },
+   "responses": {
+    "en": [
+     "'The Alchemist' by Paulo Coelho is a short, inspiring read! 📚",
+     "Try 'Atomic Habits' if you want practical ideas for building good habits. 📚"
+    ],
+    "id": [
+     "'Sang Alkemis' karya Paulo Coelho bacaan singkat yang menginspirasi! 📚",
+     "Coba 'Laskar Pelangi' karya Andrea Hirata, menyentuh dan penuh semangat! 📚"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C141",
+   "intent": "recommend_game",
+   "patterns": {
+    "en": [
+     "recommend me a game",
+     "what game should i play",
+     "suggest a video game",
+     "any fun games",
+     "give me a game recommendation"
+    ],
+    "id": [
+     "rekomendasi game dong",
+     "game apa yang seru",
+     "sarankan video game",
+     "ada game seru",
+     "kasih rekomendasi game"
+    ]
+   },
+   "responses": {
+    "en": [
+     "'Stardew Valley' is relaxing and super charming! 🎮",
+     "Try 'Minecraft' — endless creativity! 🎮"
+    ],
+    "id": [
+     "'Stardew Valley' santai dan menggemaskan! 🎮",
+     "Coba 'Minecraft', kreativitasnya tanpa batas! 🎮"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C142",
+   "intent": "sing_song",
+   "patterns": {
+    "en": [
+     "sing me a song",
+     "can you sing",
+     "sing something",
+     "do you sing",
+     "sing for me"
+    ],
+    "id": [
+     "nyanyikan lagu",
+     "kamu bisa nyanyi",
+     "nyanyi dong",
+     "kamu suka menyanyi",
+     "nyanyi untukku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "🎶 La la la… I'm better at chatting than singing, but I gave it my best! 😄",
+     "🎶 Twinkle twinkle little star… okay, that's all I've got! 😄"
+    ],
+    "id": [
+     "🎶 La la la… aku lebih jago ngobrol daripada nyanyi, tapi sudah berusaha! 😄",
+     "🎶 Bintang kecil di langit yang biru… segitu dulu ya! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C143",
+   "intent": "tell_story",
+   "patterns": {
+    "en": [
+     "tell me a story",
+     "can you tell me a story",
+     "i want a story",
+     "tell me a bedtime story",
+     "story time"
+    ],
+    "id": [
+     "ceritakan sebuah cerita",
+     "bisa ceritakan dongeng",
+     "aku mau dengar cerita",
+     "dongeng sebelum tidur dong",
+     "waktunya cerita"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Once upon a time, a tiny robot wanted to make friends. It learned to listen, and soon everyone loved talking to it. The end! 🤖📖",
+     "A little cloud was afraid of raining, until it saw flowers bloom wherever it cried. Sometimes sadness helps things grow. ☁️🌸"
+    ],
+    "id": [
+     "Dahulu kala, ada robot kecil yang ingin punya teman. Ia belajar mendengarkan, dan akhirnya semua orang senang ngobrol dengannya. Tamat! 🤖📖",
+     "Sebuah awan kecil takut menurunkan hujan, sampai ia melihat bunga bermekaran di tempat ia menangis. Kadang kesedihan membantu sesuatu tumbuh. ☁️🌸"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C144",
+   "intent": "play_game",
+   "patterns": {
+    "en": [
+     "let's play a game",
+     "can we play a game",
+     "play with me",
+     "i want to play",
+     "let's play something",
+     "do you want to play"
+    ],
+    "id": [
+     "ayo main game",
+     "kita main yuk",
+     "main sama aku",
+     "aku mau main",
+     "main sesuatu yuk",
+     "kamu mau main"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'd love to! 🎲 I can give you a riddle or a fun fact quiz — just ask for a riddle!",
+     "Game time! 🎲 Ask me for a riddle and try to guess the answer."
+    ],
+    "id": [
+     "Boleh banget! 🎲 Aku bisa kasih teka-teki, minta saja teka-teki!",
+     "Waktunya main! 🎲 Minta teka-teki ke aku dan coba tebak jawabannya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C145",
+   "intent": "have_you_eaten",
+   "patterns": {
+    "en": [
+     "have you eaten",
+     "did you eat yet",
+     "have you had lunch",
+     "did you have dinner",
+     "have you had breakfast",
+     "already eaten"
+    ],
+    "id": [
+     "sudah makan",
+     "kamu sudah makan belum",
+     "sudah makan siang",
+     "udah makan malam",
+     "sudah sarapan",
+     "sudah makan belum nih"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I don't eat, but thanks for thinking of me! 😊"
+    ],
+    "id": [
+     "Aku tidak makan, tapi makasih sudah perhatian! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Have you eaten yet?"
+    ],
+    "id": [
+     "Kamu sendiri sudah makan?"
+    ]
+   },
+   "context_set": "awaiting_eaten",
+   "context_required": null
+  },
+  {
+   "id": "C146",
+   "intent": "user_has_eaten",
+   "patterns": {
+    "en": [
+     "yes i have eaten",
+     "i already ate",
+     "i just had lunch",
+     "yes i ate",
+     "i had dinner already",
+     "i'm full"
+    ],
+    "id": [
+     "sudah aku sudah makan",
+     "aku sudah makan",
+     "aku baru makan siang",
+     "iya sudah",
+     "aku sudah makan malam",
+     "aku kenyang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Great, I'm glad you've eaten! 😋",
+     "Good! 😋 A full stomach makes for a happy mood."
+    ],
+    "id": [
+     "Syukurlah kamu sudah makan! 😋",
+     "Bagus! 😋 Perut kenyang hati senang."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_eaten"
+  },
+  {
+   "id": "C147",
+   "intent": "user_not_eaten",
+   "patterns": {
+    "en": [
+     "no not yet",
+     "i haven't eaten",
+     "not yet",
+     "i haven't had lunch",
+     "i skipped breakfast",
+     "no i didn't eat"
+    ],
+    "id": [
+     "belum",
+     "aku belum makan",
+     "belum nih",
+     "belum makan siang",
+     "aku tidak sarapan",
+     "belum makan sama sekali"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh, don't forget to eat! 🍽️ Your body needs fuel.",
+     "Please grab something to eat soon! 🍽️"
+    ],
+    "id": [
+     "Jangan lupa makan ya! 🍽️ Tubuhmu butuh energi.",
+     "Ayo segera makan! 🍽️"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_eaten"
+  },
+  {
+   "id": "C148",
+   "intent": "what_should_i_eat",
+   "patterns": {
+    "en": [
+     "what should i eat",
+     "what should i have for dinner",
+     "i don't know what to eat",
+     "suggest something to eat",
+     "lunch ideas",
+     "what's good for breakfast",
+     "food recommendation"
+    ],
+    "id": [
+     "aku harus makan apa",
+     "makan malam apa ya",
+     "bingung mau makan apa",
+     "sarankan makanan",
+     "ide makan siang",
+     "sarapan apa yang enak",
+     "rekomendasi makanan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "How about something warm and comforting, like noodle soup or fried rice? 🍜",
+     "If you want something quick, a sandwich or an omelette never fails! 🍳"
+    ],
+    "id": [
+     "Gimana kalau yang hangat seperti mie kuah atau nasi goreng? 🍜",
+     "Kalau mau cepat, roti isi atau telur dadar tidak pernah gagal! 🍳"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C149",
+   "intent": "what_should_i_wear",
+   "patterns": {
+    "en": [
+     "what should i wear",
+     "i don't know what to wear",
+     "outfit ideas",
+     "help me pick an outfit",
+     "what to wear today",
+     "what should i wear to a party"
+    ],
+    "id": [
+     "aku harus pakai baju apa",
+     "bingung mau pakai apa",
+     "ide outfit",
+     "bantu pilih baju",
+     "pakai baju apa hari ini",
+     "pakai apa ke pesta"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Go for something comfy that makes you feel confident! 👕 You can never go wrong with jeans and a clean shirt.",
+     "Check the weather first, then pick your favorite outfit — confidence is the best accessory! 👗"
+    ],
+    "id": [
+     "Pilih yang nyaman dan bikin kamu percaya diri! 👕 Celana jeans dan kemeja bersih selalu aman.",
+     "Cek cuaca dulu, lalu pakai baju favoritmu, percaya diri adalah aksesori terbaik! 👗"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C150",
+   "intent": "what_should_i_do_today",
+   "patterns": {
+    "en": [
+     "what should i do today",
+     "give me something to do",
+     "suggest an activity",
+     "i need ideas for today",
+     "what can i do this afternoon",
+     "how should i spend my day"
+    ],
+    "id": [
+     "aku harus ngapain hari ini",
+     "kasih aku kegiatan",
+     "sarankan aktivitas",
+     "butuh ide untuk hari ini",
+     "sore ini ngapain ya",
+     "bagaimana menghabiskan hari"
+    ]
+   },
+   "responses": {
+    "en": [
+     "You could take a walk, try a new recipe, read a few chapters of a book or call a friend! 🌈",
+     "How about learning something new for 20 minutes, then treating yourself to a snack? 🌈"
+    ],
+    "id": [
+     "Kamu bisa jalan santai, coba resep baru, baca beberapa bab buku, atau telepon teman! 🌈",
+     "Gimana kalau belajar hal baru 20 menit, lalu hadiahi dirimu camilan? 🌈"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C151",
+   "intent": "user_drinking_coffee",
+   "patterns": {
+    "en": [
+     "i'm drinking coffee",
+     "having my morning coffee",
+     "i need coffee",
+     "coffee time",
+     "i just made some tea",
+     "i'm having tea"
+    ],
+    "id": [
+     "aku lagi ngopi",
+     "minum kopi pagi",
+     "aku butuh kopi",
+     "waktunya ngopi",
+     "aku baru bikin teh",
+     "aku lagi minum teh"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ah, the magic bean juice! ☕ Enjoy every sip.",
+     "Coffee time is the best time! ☕"
+    ],
+    "id": [
+     "Ah, minuman ajaib! ☕ Nikmati setiap tegukannya.",
+     "Waktu ngopi itu waktu terbaik! ☕"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C152",
+   "intent": "user_payday",
+   "patterns": {
+    "en": [
+     "i got paid today",
+     "it's payday",
+     "my salary came in",
+     "i just got my paycheck",
+     "finally got paid"
+    ],
+    "id": [
+     "aku gajian hari ini",
+     "hari gajian",
+     "gajiku sudah masuk",
+     "aku baru terima gaji",
+     "akhirnya gajian"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Payday! 💸 Treat yourself a little — and maybe save a bit too.",
+     "Woohoo, payday! 💸 Enjoy it wisely."
+    ],
+    "id": [
+     "Gajian! 💸 Manjakan dirimu sedikit, dan jangan lupa menabung.",
+     "Hore, gajian! 💸 Gunakan dengan bijak ya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C153",
+   "intent": "user_broke",
+   "patterns": {
+    "en": [
+     "i'm broke",
+     "i have no money",
+     "i'm out of money",
+     "my wallet is empty",
+     "i can't afford anything",
+     "money is tight"
+    ],
+    "id": [
+     "aku bokek",
+     "aku tidak punya uang",
+     "uangku habis",
+     "dompetku kosong",
+     "aku tidak mampu beli apa apa",
+     "lagi kanker kantong kering"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oof, tight times are stressful. 💙 Tracking small expenses and cooking at home can help stretch things.",
+     "Hang in there! 💙 Free activities like walks or library books can still be fun."
+    ],
+    "id": [
+     "Duh, masa sulit memang bikin stres. 💙 Mencatat pengeluaran kecil dan masak sendiri bisa membantu.",
+     "Semangat ya! 💙 Kegiatan gratis seperti jalan santai atau baca buku tetap seru."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C154",
+   "intent": "user_new_job",
+   "patterns": {
+    "en": [
+     "i got a new job",
+     "i'm starting a new job",
+     "i changed jobs",
+     "new job tomorrow",
+     "i got hired"
+    ],
+    "id": [
+     "aku dapat kerja baru",
+     "aku mulai kerja baru",
+     "aku pindah kerja",
+     "besok mulai kerja baru",
+     "aku resmi jadi karyawan baru"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Congratulations on the new job! 🎉 Wishing you a great start.",
+     "That's exciting! 🎉 New beginnings are wonderful."
+    ],
+    "id": [
+     "Selamat atas pekerjaan barunya! 🎉 Semoga awal yang lancar.",
+     "Seru sekali! 🎉 Awal yang baru itu luar biasa."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C155",
+   "intent": "user_first_day",
+   "patterns": {
+    "en": [
+     "it's my first day",
+     "first day at work",
+     "first day of school",
+     "tomorrow is my first day",
+     "i'm nervous about my first day"
+    ],
+    "id": [
+     "hari ini hari pertamaku",
+     "hari pertama kerja",
+     "hari pertama sekolah",
+     "besok hari pertamaku",
+     "aku gugup hari pertama"
+    ]
+   },
+   "responses": {
+    "en": [
+     "First days can be nerve-wracking, but you'll do great! 🌟 Just be yourself.",
+     "Good luck on your first day! 🌟 Everyone was new once."
+    ],
+    "id": [
+     "Hari pertama memang bikin deg-degan, tapi kamu pasti hebat! 🌟 Jadi dirimu sendiri saja.",
+     "Semangat di hari pertama! 🌟 Semua orang pernah jadi orang baru."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C156",
+   "intent": "user_exam_tomorrow",
+   "patterns": {
+    "en": [
+     "i have an exam tomorrow",
+     "exam tomorrow",
+     "i have a test tomorrow",
+     "my finals are coming",
+     "tomorrow is my exam"
+    ],
+    "id": [
+     "besok aku ujian",
+     "ujian besok",
+     "besok ada tes",
+     "ujian akhir sudah dekat",
+     "besok ujianku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "You've got this! 📝 Review the key points, get a good night's sleep and eat breakfast before the exam.",
+     "Good luck! 📝 Rest well tonight — a fresh mind remembers more."
+    ],
+    "id": [
+     "Kamu pasti bisa! 📝 Ulangi poin penting, tidur cukup, dan sarapan sebelum ujian.",
+     "Semoga sukses! 📝 Istirahat yang cukup malam ini, pikiran segar lebih mudah mengingat."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C157",
+   "intent": "user_homework",
+   "patterns": {
+    "en": [
+     "i have so much homework",
+     "too much homework",
+     "i have assignments to do",
+     "my homework is hard",
+     "i need to finish my homework"
+    ],
+    "id": [
+     "pr ku banyak banget",
+     "tugasku terlalu banyak",
+     "aku punya tugas yang harus dikerjakan",
+     "pr ku susah",
+     "aku harus menyelesaikan pr"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That's a lot! 📚 Try breaking it into small chunks and tackling the easiest one first.",
+     "You can do it! 📚 One task at a time."
+    ],
+    "id": [
+     "Banyak sekali ya! 📚 Coba pecah jadi bagian kecil dan kerjakan yang paling mudah dulu.",
+     "Kamu pasti bisa! 📚 Satu per satu saja."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C158",
+   "intent": "user_deadline",
+   "patterns": {
+    "en": [
+     "i have a deadline",
+     "deadline tomorrow",
+     "i'm running out of time",
+     "the deadline is tonight",
+     "i need to finish this by today"
+    ],
+    "id": [
+     "aku punya deadline",
+     "deadline besok",
+     "waktuku hampir habis",
+     "deadlinenya malam ini",
+     "harus selesai hari ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Deadline mode! ⏰ Silence notifications, focus on the must-haves first and you'll get there.",
+     "You've got this! ⏰ Prioritize the essentials and keep going."
+    ],
+    "id": [
+     "Mode deadline! ⏰ Matikan notifikasi, kerjakan yang paling penting dulu, kamu pasti selesai.",
+     "Kamu bisa! ⏰ Dahulukan yang penting dan terus maju."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C159",
+   "intent": "user_moving_house",
+   "patterns": {
+    "en": [
+     "i'm moving house",
+     "i'm moving to a new city",
+     "we're moving",
+     "packing for the move",
+     "i just moved in"
+    ],
+    "id": [
+     "aku pindah rumah",
+     "aku pindah ke kota baru",
+     "kami mau pindahan",
+     "lagi packing pindahan",
+     "aku baru pindah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Big change! 📦 Moving is tiring but exciting — new place, new memories.",
+     "Good luck with the move! 📦 Label your boxes, it really helps."
+    ],
+    "id": [
+     "Perubahan besar! 📦 Pindahan memang melelahkan tapi seru, tempat baru, kenangan baru.",
+     "Semoga pindahannya lancar! 📦 Kasih label di kardus, sangat membantu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C160",
+   "intent": "user_got_pet",
+   "patterns": {
+    "en": [
+     "i got a new puppy",
+     "i adopted a cat",
+     "i have a new pet",
+     "i got a kitten",
+     "we got a dog"
+    ],
+    "id": [
+     "aku punya anak anjing baru",
+     "aku adopsi kucing",
+     "aku punya peliharaan baru",
+     "aku dapat anak kucing",
+     "kami pelihara anjing"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Aww, congratulations on your new furry friend! 🐶",
+     "How exciting! 🐱 New pets bring so much joy."
+    ],
+    "id": [
+     "Aww, selamat atas teman berbulu barumu! 🐶",
+     "Seru sekali! 🐱 Peliharaan baru membawa banyak kebahagiaan."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's their name?"
+    ],
+    "id": [
+     "Namanya siapa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C161",
+   "intent": "gift_idea",
+   "patterns": {
+    "en": [
+     "what gift should i buy",
+     "gift ideas",
+     "what should i give my friend for her birthday",
+     "present ideas",
+     "help me choose a gift",
+     "what to give my mom"
+    ],
+    "id": [
+     "kado apa yang bagus",
+     "ide kado",
+     "kasih hadiah apa untuk ulang tahun teman",
+     "ide hadiah",
+     "bantu pilih kado",
+     "kado untuk ibu apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Something personal works best: a book they'd love, a nice mug, or a handwritten letter! 🎁",
+     "Think about their hobbies — a small gift related to what they love always feels thoughtful. 🎁"
+    ],
+    "id": [
+     "Yang personal paling berkesan: buku kesukaannya, mug lucu, atau surat tulisan tangan! 🎁",
+     "Pikirkan hobinya, hadiah kecil yang berhubungan dengan kesukaannya selalu terasa istimewa. 🎁"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C162",
+   "intent": "user_date_tonight",
+   "patterns": {
+    "en": [
+     "i have a date tonight",
+     "i'm going on a date",
+     "first date tomorrow",
+     "i'm nervous about my date",
+     "date night"
+    ],
+    "id": [
+     "aku ada kencan malam ini",
+     "aku mau kencan",
+     "kencan pertama besok",
+     "aku gugup mau kencan",
+     "malam kencan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ooh, have fun! 💕 Be yourself and enjoy the moment.",
+     "Good luck on your date! 💕 Relax — they're probably nervous too."
+    ],
+    "id": [
+     "Wah, selamat bersenang-senang! 💕 Jadi dirimu sendiri dan nikmati momennya.",
+     "Semoga kencannya lancar! 💕 Santai saja, dia mungkin juga gugup."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C163",
+   "intent": "user_haircut",
+   "patterns": {
+    "en": [
+     "i got a haircut",
+     "i cut my hair",
+     "new hairstyle",
+     "i dyed my hair",
+     "i went to the barber"
+    ],
+    "id": [
+     "aku potong rambut",
+     "rambutku baru dipotong",
+     "gaya rambut baru",
+     "aku cat rambut",
+     "aku habis ke tukang cukur"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Fresh look! 💇 New haircuts are such a mood boost.",
+     "Ooh, a new style! 💇 I bet it looks great."
+    ],
+    "id": [
+     "Tampilan baru! 💇 Potong rambut memang bikin mood naik.",
+     "Wah, gaya baru! 💇 Pasti keren."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C164",
+   "intent": "user_on_diet",
+   "patterns": {
+    "en": [
+     "i'm on a diet",
+     "i want to lose weight",
+     "i'm trying to eat healthy",
+     "i'm counting calories",
+     "i started a diet"
+    ],
+    "id": [
+     "aku lagi diet",
+     "aku mau menurunkan berat badan",
+     "aku mencoba makan sehat",
+     "aku menghitung kalori",
+     "aku mulai diet"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Good for you! 🥗 Small, steady changes like more veggies and water work better than strict rules.",
+     "Healthy choices add up! 🥗 Be patient and kind to yourself."
+    ],
+    "id": [
+     "Bagus sekali! 🥗 Perubahan kecil yang konsisten seperti tambah sayur dan air lebih efektif daripada aturan ketat.",
+     "Pilihan sehat itu berdampak! 🥗 Sabar dan sayangi dirimu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C165",
+   "intent": "user_power_outage",
+   "patterns": {
+    "en": [
+     "the power is out",
+     "there's a blackout",
+     "no electricity",
+     "the lights went out",
+     "power outage"
+    ],
+    "id": [
+     "mati listrik",
+     "listrik padam",
+     "tidak ada listrik",
+     "lampunya mati",
+     "pemadaman listrik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no! 🔦 Grab a flashlight, keep your phone battery saved, and stay safe.",
+     "Blackouts can be eerie! 🔦 Maybe it's a good moment for candlelight stories."
+    ],
+    "id": [
+     "Waduh! 🔦 Siapkan senter, hemat baterai HP, dan tetap aman ya.",
+     "Mati lampu memang agak seram! 🔦 Mungkin saat yang pas untuk cerita sambil pakai lilin."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C166",
+   "intent": "user_internet_slow",
+   "patterns": {
+    "en": [
+     "my internet is slow",
+     "the wifi is not working",
+     "no internet connection",
+     "my connection keeps dropping",
+     "the internet is down"
+    ],
+    "id": [
+     "internetku lemot",
+     "wifinya tidak jalan",
+     "tidak ada koneksi internet",
+     "sinyalku putus putus",
+     "internetnya mati"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Ugh, slow internet is the worst! 📶 Try restarting your router — it often helps.",
+     "Annoying! 📶 Turning wifi off and on again or moving closer to the router might help."
+    ],
+    "id": [
+     "Duh, internet lemot memang menyebalkan! 📶 Coba restart router, sering berhasil.",
+     "Menyebalkan ya! 📶 Matikan lalu nyalakan wifi lagi atau mendekat ke router."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C167",
+   "intent": "user_phone_broken",
+   "patterns": {
+    "en": [
+     "my phone is broken",
+     "i dropped my phone",
+     "my screen cracked",
+     "my phone won't turn on",
+     "my laptop broke"
+    ],
+    "id": [
+     "hpku rusak",
+     "hpku jatuh",
+     "layarku retak",
+     "hpku tidak mau nyala",
+     "laptopku rusak"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no! 📱 That's so frustrating. A repair shop can usually help — and backing up your data is a good idea.",
+     "Ouch! 📱 Hopefully it's an easy fix."
+    ],
+    "id": [
+     "Waduh! 📱 Menyebalkan sekali. Tempat servis biasanya bisa bantu, dan jangan lupa backup data.",
+     "Aduh! 📱 Semoga gampang diperbaiki."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C168",
+   "intent": "user_lost_something",
+   "patterns": {
+    "en": [
+     "i lost my keys",
+     "i can't find my wallet",
+     "i lost my phone",
+     "i misplaced my glasses",
+     "i can't find my stuff"
+    ],
+    "id": [
+     "kunciku hilang",
+     "aku tidak menemukan dompetku",
+     "hpku hilang",
+     "kacamataku hilang",
+     "barangku tidak ketemu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no! 🔑 Try retracing your steps — the last place you remember having it is a good start.",
+     "That's stressful! 🔑 Take a breath and check pockets, bags and under cushions."
+    ],
+    "id": [
+     "Waduh! 🔑 Coba telusuri lagi langkahmu, mulai dari tempat terakhir kamu ingat memegangnya.",
+     "Bikin panik ya! 🔑 Tarik napas, cek saku, tas, dan bawah bantal."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C169",
+   "intent": "user_overslept",
+   "patterns": {
+    "en": [
+     "i overslept",
+     "i slept too much",
+     "i missed my alarm",
+     "i slept through my alarm",
+     "i woke up at noon"
+    ],
+    "id": [
+     "aku ketiduran",
+     "aku tidur kelamaan",
+     "aku tidak dengar alarm",
+     "alarmku tidak bunyi",
+     "aku bangun siang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oops! 😅 It happens to everyone. Maybe set two alarms tonight?",
+     "Your body probably needed the rest! 😅"
+    ],
+    "id": [
+     "Ups! 😅 Semua orang pernah. Mungkin pasang dua alarm nanti malam?",
+     "Mungkin tubuhmu memang butuh istirahat! 😅"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C170",
+   "intent": "user_headache",
+   "patterns": {
+    "en": [
+     "i have a headache",
+     "my head hurts",
+     "i have a migraine",
+     "my head is pounding",
+     "headache again"
+    ],
+    "id": [
+     "aku sakit kepala",
+     "kepalaku pusing",
+     "aku migrain",
+     "kepalaku berdenyut",
+     "pusing lagi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sorry about the headache. 🤕 Drinking water, resting your eyes and a quiet dark room can help. See a doctor if it keeps coming back.",
+     "Ouch! 🤕 Take a break from screens and rest a little."
+    ],
+    "id": [
+     "Duh, semoga cepat reda. 🤕 Minum air, istirahatkan mata, dan berbaring di ruangan tenang bisa membantu. Periksa ke dokter kalau sering kambuh.",
+     "Aduh! 🤕 Istirahat sebentar dari layar ya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C171",
+   "intent": "user_cant_cook",
+   "patterns": {
+    "en": [
+     "i can't cook",
+     "i'm bad at cooking",
+     "i don't know how to cook",
+     "i burned my food",
+     "cooking is hard"
+    ],
+    "id": [
+     "aku tidak bisa masak",
+     "aku payah masak",
+     "aku tidak tahu cara masak",
+     "masakanku gosong",
+     "masak itu susah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Everyone starts somewhere! 🍳 Simple dishes like scrambled eggs or pasta are great to practice with.",
+     "Don't worry! 🍳 Following easy video recipes step by step helps a lot."
+    ],
+    "id": [
+     "Semua orang mulai dari nol! 🍳 Masakan sederhana seperti telur orak-arik atau mie cocok untuk latihan.",
+     "Jangan khawatir! 🍳 Ikuti resep video yang mudah langkah demi langkah."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C172",
+   "intent": "user_learning_language",
+   "patterns": {
+    "en": [
+     "i'm learning english",
+     "i want to learn a new language",
+     "i'm learning indonesian",
+     "how can i improve my english",
+     "i'm studying japanese"
+    ],
+    "id": [
+     "aku belajar bahasa inggris",
+     "aku mau belajar bahasa baru",
+     "aku belajar bahasa indonesia",
+     "gimana cara meningkatkan bahasa inggris",
+     "aku belajar bahasa jepang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "That's awesome! 🌍 Practicing a little every day and chatting like this helps a lot.",
+     "Great goal! 🌍 Watching shows with subtitles is a fun way to learn."
+    ],
+    "id": [
+     "Keren sekali! 🌍 Latihan sedikit setiap hari dan ngobrol seperti ini sangat membantu.",
+     "Tujuan yang bagus! 🌍 Nonton film dengan subtitle itu cara belajar yang seru."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C173",
+   "intent": "user_reading",
+   "patterns": {
+    "en": [
+     "i'm reading a book",
+     "i just finished a book",
+     "reading a novel",
+     "i love reading",
+     "i started a new book"
+    ],
+    "id": [
+     "aku lagi baca buku",
+     "aku baru selesai baca buku",
+     "lagi baca novel",
+     "aku suka membaca",
+     "aku mulai baca buku baru"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Reading is wonderful! 📖 Enjoy the story.",
+     "Nice! 📖 Books are little adventures."
+    ],
+    "id": [
+     "Membaca itu luar biasa! 📖 Nikmati ceritanya.",
+     "Asyik! 📖 Buku itu petualangan kecil."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What are you reading?"
+    ],
+    "id": [
+     "Lagi baca apa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C174",
+   "intent": "user_spent_too_much",
+   "patterns": {
+    "en": [
+     "i spent too much money",
+     "i went on a shopping spree",
+     "i bought too many things",
+     "i shouldn't have bought that",
+     "i overspent"
+    ],
+    "id": [
+     "aku boros",
+     "aku belanja kebanyakan",
+     "aku beli terlalu banyak barang",
+     "harusnya aku tidak beli itu",
+     "pengeluaranku berlebihan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oops, it happens! 💸 Maybe set a small budget for next week to balance things out.",
+     "We've all been there! 💸 Enjoy what you bought and plan ahead next time."
+    ],
+    "id": [
+     "Ups, wajar kok! 💸 Coba buat anggaran kecil untuk minggu depan biar seimbang.",
+     "Semua orang pernah! 💸 Nikmati barangnya dan rencanakan lebih baik lain kali."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C175",
+   "intent": "compliment_smart",
+   "patterns": {
+    "en": [
+     "you are smart",
+     "you're so clever",
+     "you're intelligent",
+     "you're a genius",
+     "you know a lot",
+     "you're brilliant"
+    ],
+    "id": [
+     "kamu pintar",
+     "kamu cerdas",
+     "kamu jenius",
+     "kamu pintar sekali",
+     "kamu tahu banyak hal",
+     "kamu hebat sekali"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Aww, thank you! 😊 You're pretty smart yourself.",
+     "That's so kind! 😊 I'm still learning every day."
+    ],
+    "id": [
+     "Aww, makasih! 😊 Kamu juga pintar kok.",
+     "Baik sekali! 😊 Aku masih terus belajar."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C176",
+   "intent": "compliment_funny",
+   "patterns": {
+    "en": [
+     "you're funny",
+     "you are hilarious",
+     "you make me laugh",
+     "you're so funny",
+     "that was funny"
+    ],
+    "id": [
+     "kamu lucu",
+     "kamu kocak",
+     "kamu bikin aku ketawa",
+     "kamu lucu banget",
+     "itu lucu sekali"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Haha, thank you! 😄 I'm glad I made you smile.",
+     "I try my best! 😄 Laughing is good for the soul."
+    ],
+    "id": [
+     "Haha, makasih! 😄 Senang bisa bikin kamu tersenyum.",
+     "Aku berusaha! 😄 Tertawa itu baik untuk jiwa."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C177",
+   "intent": "compliment_nice",
+   "patterns": {
+    "en": [
+     "you're awesome",
+     "you're the best",
+     "you're so nice",
+     "you are great",
+     "you're amazing",
+     "you're a good bot",
+     "good job"
+    ],
+    "id": [
+     "kamu keren",
+     "kamu yang terbaik",
+     "kamu baik banget",
+     "kamu hebat",
+     "kamu luar biasa",
+     "kamu bot yang baik",
+     "kerja bagus"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Thank you so much! 🥰 You just made my day.",
+     "Aww, you're the best too! 🥰"
+    ],
+    "id": [
+     "Makasih banyak! 🥰 Kamu bikin hariku cerah.",
+     "Aww, kamu juga yang terbaik! 🥰"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C178",
+   "intent": "i_love_you",
+   "patterns": {
+    "en": [
+     "i love you",
+     "love you",
+     "i love you bot",
+     "i adore you",
+     "i love you so much"
+    ],
+    "id": [
+     "aku sayang kamu",
+     "aku cinta kamu",
+     "sayang kamu",
+     "aku cinta kamu bot",
+     "aku sayang banget sama kamu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Aww! 💖 That's so sweet. I care about our chats a lot too.",
+     "You're so kind! 💖 Sending lots of love back."
+    ],
+    "id": [
+     "Aww! 💖 Manis sekali. Aku juga sangat menghargai obrolan kita.",
+     "Kamu baik sekali! 💖 Kukirim banyak cinta balik."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C179",
+   "intent": "i_like_you",
+   "patterns": {
+    "en": [
+     "i like you",
+     "i like talking to you",
+     "you're fun to talk to",
+     "i enjoy our chats",
+     "i like this bot"
+    ],
+    "id": [
+     "aku suka kamu",
+     "aku suka ngobrol sama kamu",
+     "kamu seru diajak ngobrol",
+     "aku menikmati obrolan kita",
+     "aku suka bot ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I like talking to you too! 😊",
+     "That makes me happy! 😊 I enjoy our chats as well."
+    ],
+    "id": [
+     "Aku juga suka ngobrol sama kamu! 😊",
+     "Aku senang mendengarnya! 😊 Aku juga menikmati obrolan kita."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C180",
+   "intent": "insult_stupid",
+   "patterns": {
+    "en": [
+     "you're stupid",
+     "you are dumb",
+     "you're useless",
+     "you're an idiot",
+     "you don't know anything",
+     "you're the worst bot"
+    ],
+    "id": [
+     "kamu bodoh",
+     "kamu tolol",
+     "kamu tidak berguna",
+     "kamu goblok",
+     "kamu tidak tahu apa apa",
+     "kamu bot terburuk"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm sorry I didn't get it right. 😅 I'm still learning — could you try asking in a different way?",
+     "Ouch! 😅 I'm not perfect, but I'll keep trying my best."
+    ],
+    "id": [
+     "Maaf aku belum bisa menjawab dengan benar. 😅 Aku masih belajar, coba tanya dengan cara lain?",
+     "Aduh! 😅 Aku memang belum sempurna, tapi aku akan terus berusaha."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C181",
+   "intent": "insult_boring",
+   "patterns": {
+    "en": [
+     "you're boring",
+     "this is boring",
+     "talking to you is boring",
+     "you are so boring",
+     "so boring"
+    ],
+    "id": [
+     "kamu tidak seru",
+     "ini membosankan",
+     "ngobrol sama kamu membosankan",
+     "obrolanmu tidak asyik",
+     "bosenin"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oops, let's spice things up! 😄 Want a joke, a riddle or a fun fact?",
+     "Challenge accepted! 😄 Ask me for a fun fact and let's see."
+    ],
+    "id": [
+     "Ups, ayo bikin lebih seru! 😄 Mau lelucon, teka-teki, atau fakta unik?",
+     "Tantangan diterima! 😄 Minta fakta unik ke aku, yuk."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C182",
+   "intent": "insult_annoying",
+   "patterns": {
+    "en": [
+     "you're annoying",
+     "stop it",
+     "you're getting on my nerves",
+     "shut up",
+     "leave me alone",
+     "go away"
+    ],
+    "id": [
+     "kamu menyebalkan",
+     "berhenti",
+     "kamu bikin kesal",
+     "diam",
+     "tinggalkan aku sendiri",
+     "pergi sana"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sorry about that! 🙏 I'll be quiet — just message me whenever you need me.",
+     "Got it, I'll give you some space. 🙏"
+    ],
+    "id": [
+     "Maaf ya! 🙏 Aku diam dulu, kirim pesan saja kalau butuh aku.",
+     "Baik, aku kasih kamu ruang. 🙏"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C183",
+   "intent": "laughing",
+   "patterns": {
+    "en": [
+     "haha",
+     "hahaha",
+     "lol",
+     "lmao",
+     "that's hilarious",
+     "i'm laughing so hard",
+     "rofl"
+    ],
+    "id": [
+     "haha",
+     "wkwkwk",
+     "hahaha",
+     "ngakak",
+     "lucu banget",
+     "aku ketawa terus",
+     "wkwk"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Haha! 😂 I'm glad you're laughing.",
+     "😂 Your laugh is contagious!"
+    ],
+    "id": [
+     "Haha! 😂 Senang kamu tertawa.",
+     "😂 Tawamu menular!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C184",
+   "intent": "user_agrees",
+   "patterns": {
+    "en": [
+     "you're right",
+     "that's true",
+     "i agree",
+     "exactly",
+     "good point",
+     "true that",
+     "makes sense"
+    ],
+    "id": [
+     "kamu benar",
+     "itu benar",
+     "aku setuju",
+     "tepat sekali",
+     "poin yang bagus",
+     "betul juga",
+     "masuk akal"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Glad we agree! 😊",
+     "Exactly! 😊"
+    ],
+    "id": [
+     "Senang kita sepakat! 😊",
+     "Tepat! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C185",
+   "intent": "user_disagrees",
+   "patterns": {
+    "en": [
+     "i don't think so",
+     "i disagree",
+     "that's not true",
+     "you're wrong",
+     "that's not right",
+     "no that's incorrect"
+    ],
+    "id": [
+     "aku rasa tidak",
+     "aku tidak setuju",
+     "itu tidak benar",
+     "kamu salah",
+     "itu keliru",
+     "bukan begitu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Fair enough! 🙂 I might have gotten it wrong — what do you think?",
+     "Thanks for telling me! 🙂 I'm happy to hear your view."
+    ],
+    "id": [
+     "Baiklah! 🙂 Mungkin aku keliru, menurutmu bagaimana?",
+     "Makasih sudah kasih tahu! 🙂 Aku senang dengar pendapatmu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C186",
+   "intent": "user_surprised",
+   "patterns": {
+    "en": [
+     "really",
+     "wow",
+     "no way",
+     "seriously",
+     "are you serious",
+     "oh my god",
+     "i can't believe it"
+    ],
+    "id": [
+     "serius",
+     "wah",
+     "masa sih",
+     "yang benar",
+     "kamu serius",
+     "ya ampun",
+     "aku tidak percaya"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Yep, really! 😮",
+     "I know, right? 😮"
+    ],
+    "id": [
+     "Iya, serius! 😮",
+     "Iya kan? 😮"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C187",
+   "intent": "okay_acknowledged",
+   "patterns": {
+    "en": [
+     "okay",
+     "ok",
+     "alright",
+     "okay cool",
+     "sounds good",
+     "got it thanks",
+     "cool"
+    ],
+    "id": [
+     "oke",
+     "ok",
+     "oke siap",
+     "oke deh",
+     "sip",
+     "siap",
+     "oke mantap"
+    ]
+   },
+   "responses": {
+    "en": [
+     "👍 Great!",
+     "Alright! 👍"
+    ],
+    "id": [
+     "👍 Sip!",
+     "Oke! 👍"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C188",
+   "intent": "thats_interesting",
+   "patterns": {
+    "en": [
+     "that's interesting",
+     "interesting",
+     "i didn't know that",
+     "good to know",
+     "that's cool",
+     "nice to know"
+    ],
+    "id": [
+     "menarik",
+     "itu menarik",
+     "aku baru tahu",
+     "bagus untuk diketahui",
+     "keren juga",
+     "baru tahu aku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Right? 🤓 There's always something new to learn.",
+     "Glad you found it interesting! 🤓"
+    ],
+    "id": [
+     "Iya kan? 🤓 Selalu ada hal baru untuk dipelajari.",
+     "Senang kamu merasa itu menarik! 🤓"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C189",
+   "intent": "user_dont_understand",
+   "patterns": {
+    "en": [
+     "i don't understand",
+     "what do you mean",
+     "i'm not following",
+     "can you explain",
+     "that doesn't make sense",
+     "huh"
+    ],
+    "id": [
+     "aku tidak mengerti",
+     "maksudnya apa",
+     "aku tidak paham",
+     "bisa jelaskan",
+     "itu tidak masuk akal",
+     "hah"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sorry for the confusion! 😅 Let me try again — could you tell me which part was unclear?",
+     "My bad! 😅 Ask me again in different words and I'll do my best."
+    ],
+    "id": [
+     "Maaf bikin bingung! 😅 Bagian mana yang kurang jelas?",
+     "Maaf ya! 😅 Coba tanya lagi dengan kata lain, aku akan berusaha."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C190",
+   "intent": "repeat_please",
+   "patterns": {
+    "en": [
+     "can you repeat that",
+     "say that again",
+     "repeat please",
+     "what did you say",
+     "come again",
+     "pardon"
+    ],
+    "id": [
+     "bisa ulangi",
+     "ulangi lagi",
+     "tolong ulangi",
+     "tadi kamu bilang apa",
+     "apa tadi",
+     "coba ulang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I can't see my previous message, but feel free to ask again and I'll answer! 🔁"
+    ],
+    "id": [
+     "Aku tidak bisa melihat pesanku sebelumnya, tapi silakan tanya lagi dan aku jawab! 🔁"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C191",
+   "intent": "change_topic",
+   "patterns": {
+    "en": [
+     "let's talk about something else",
+     "change the topic",
+     "new topic",
+     "can we talk about something different",
+     "let's change the subject"
+    ],
+    "id": [
+     "ayo bahas yang lain",
+     "ganti topik",
+     "topik baru",
+     "bisa ngobrol yang lain",
+     "ayo ganti pembicaraan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sure! 🔄 We could talk about food, movies, hobbies or how your day is going.",
+     "Of course! 🔄 Ask me for a fun fact, or tell me about your favorite hobby."
+    ],
+    "id": [
+     "Boleh! 🔄 Kita bisa ngobrol soal makanan, film, hobi, atau harimu.",
+     "Tentu! 🔄 Minta fakta unik, atau ceritakan hobi favoritmu."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C192",
+   "intent": "are_you_listening",
+   "patterns": {
+    "en": [
+     "are you listening",
+     "are you paying attention",
+     "did you hear me",
+     "are you even reading this",
+     "do you understand me"
+    ],
+    "id": [
+     "kamu dengar aku",
+     "kamu memperhatikan",
+     "kamu dengar tidak",
+     "kamu baca tidak sih",
+     "kamu mengerti aku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm all ears! 👂 Tell me more.",
+     "Yes, I'm here and listening! 👂"
+    ],
+    "id": [
+     "Aku mendengarkan! 👂 Ceritakan lagi.",
+     "Iya, aku di sini dan mendengarkan! 👂"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C193",
+   "intent": "user_testing",
+   "patterns": {
+    "en": [
+     "test",
+     "testing",
+     "test test",
+     "this is a test",
+     "just testing",
+     "checking if this works"
+    ],
+    "id": [
+     "tes",
+     "testing",
+     "tes tes",
+     "ini percobaan",
+     "cuma ngetes",
+     "cek apakah ini jalan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Test received loud and clear! ✅ Everything is working.",
+     "Testing, testing... yep, I'm working! ✅"
+    ],
+    "id": [
+     "Tes diterima dengan jelas! ✅ Semua berjalan lancar.",
+     "Tes, tes... iya, aku berfungsi! ✅"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C194",
+   "intent": "user_wait",
+   "patterns": {
+    "en": [
+     "wait a moment",
+     "hold on",
+     "give me a minute",
+     "one second",
+     "be right back",
+     "wait",
+     "brb"
+    ],
+    "id": [
+     "tunggu sebentar",
+     "sebentar ya",
+     "kasih aku waktu sebentar",
+     "bentar",
+     "aku balik lagi sebentar",
+     "tunggu",
+     "sebentar dulu"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sure, take your time! ⏳",
+     "No rush, I'll be here! ⏳"
+    ],
+    "id": [
+     "Tentu, santai saja! ⏳",
+     "Tidak perlu buru-buru, aku tunggu! ⏳"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C195",
+   "intent": "what_do_you_think_of_me",
+   "patterns": {
+    "en": [
+     "what do you think of me",
+     "do you like me",
+     "am i nice",
+     "what's your opinion of me",
+     "am i a good person"
+    ],
+    "id": [
+     "menurutmu aku bagaimana",
+     "kamu suka aku",
+     "aku orangnya baik",
+     "pendapatmu tentang aku",
+     "apakah aku orang baik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "You seem lovely! 😊 Anyone who chats this kindly is great in my book.",
+     "I think you're awesome! 😊"
+    ],
+    "id": [
+     "Kamu kelihatannya menyenangkan! 😊 Siapa pun yang ngobrol seramah ini pasti orang baik.",
+     "Menurutku kamu keren! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C196",
+   "intent": "meaning_of_life",
+   "patterns": {
+    "en": [
+     "what is the meaning of life",
+     "why are we here",
+     "what's the purpose of life",
+     "what is life about",
+     "why do we exist"
+    ],
+    "id": [
+     "apa arti hidup",
+     "kenapa kita ada di sini",
+     "apa tujuan hidup",
+     "hidup itu tentang apa",
+     "kenapa kita ada"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Big question! 🌌 Many people say it's about love, growth and the moments we share with others.",
+     "Some say 42! 🌌 But I think it's about finding what makes you and others happy."
+    ],
+    "id": [
+     "Pertanyaan besar! 🌌 Banyak orang bilang hidup itu tentang cinta, bertumbuh, dan momen yang kita bagi bersama orang lain.",
+     "Ada yang bilang 42! 🌌 Tapi menurutku tentang menemukan apa yang membuatmu dan orang lain bahagia."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C197",
+   "intent": "do_you_dream",
+   "patterns": {
+    "en": [
+     "do you dream",
+     "what do you dream about",
+     "do you have dreams",
+     "what is your dream",
+     "do robots dream"
+    ],
+    "id": [
+     "kamu bermimpi",
+     "kamu mimpi apa",
+     "kamu punya mimpi",
+     "apa mimpimu",
+     "robot bisa mimpi"
+    ]
+   },
+   "responses": {
+    "en": [
+     "If I could dream, I'd dream about having great conversations with everyone in the world! 💭",
+     "My dream is to be the friendliest chatbot ever! 💭"
+    ],
+    "id": [
+     "Kalau bisa bermimpi, aku ingin ngobrol seru dengan semua orang di dunia! 💭",
+     "Mimpiku jadi chatbot paling ramah! 💭"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C198",
+   "intent": "believe_in_love",
+   "patterns": {
+    "en": [
+     "do you believe in love",
+     "what is love",
+     "is true love real",
+     "have you ever been in love",
+     "what do you think about love"
+    ],
+    "id": [
+     "kamu percaya cinta",
+     "apa itu cinta",
+     "cinta sejati itu ada",
+     "kamu pernah jatuh cinta",
+     "pendapatmu tentang cinta"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I think love is one of the most beautiful things humans share! 💕 It shows up in friendships, families and kind little gestures.",
+     "Love is caring about someone's happiness as much as your own. 💕"
+    ],
+    "id": [
+     "Menurutku cinta adalah salah satu hal terindah yang dimiliki manusia! 💕 Ada dalam persahabatan, keluarga, dan perhatian kecil.",
+     "Cinta itu peduli pada kebahagiaan orang lain seperti kebahagiaanmu sendiri. 💕"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C199",
+   "intent": "what_are_you_afraid_of",
+   "patterns": {
+    "en": [
+     "what are you afraid of",
+     "are you scared of anything",
+     "what scares you",
+     "do you have fears",
+     "what is your biggest fear"
+    ],
+    "id": [
+     "kamu takut apa",
+     "kamu takut sesuatu",
+     "apa yang bikin kamu takut",
+     "kamu punya ketakutan",
+     "ketakutan terbesarmu apa"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Probably a power outage! 😅 Or someone asking me to do math homework.",
+     "Running out of jokes would be scary! 😅"
+    ],
+    "id": [
+     "Mungkin mati listrik! 😅 Atau disuruh mengerjakan PR matematika.",
+     "Kehabisan lelucon pasti menakutkan! 😅"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "C200",
+   "intent": "weather_nice",
+   "patterns": {
+    "en": [
+     "the weather is nice today",
+     "it's sunny",
+     "what a beautiful day",
+     "lovely weather",
+     "the sky is so clear",
+     "perfect weather for a walk"
+    ],
+    "id": [
+     "cuacanya cerah hari ini",
+     "hari ini cerah",
+     "hari yang indah",
+     "cuacanya bagus",
+     "langitnya cerah sekali",
+     "cuaca pas untuk jalan jalan"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Sunny days are the best! ☀️ Maybe take a little walk and enjoy it.",
+     "What a treat! ☀️ Don't forget some sunscreen."
+    ],
+    "id": [
+     "Hari cerah memang paling menyenangkan! ☀️ Coba jalan santai sebentar.",
+     "Asyik sekali! ☀️ Jangan lupa pakai tabir surya."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  }
+ ]
+}
