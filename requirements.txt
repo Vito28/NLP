@@ -1,0 +1,10 @@
+scikit-learn
+nltk
+Sastrawi
+rouge-score
+sacrebleu
+flask
+pytest
+nbformat
+nbconvert
+ipykernel
