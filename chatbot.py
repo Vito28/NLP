@@ -40,12 +40,26 @@ class Config:
     use_stemming: bool = True
     use_stopwords: bool = True
     use_normalization: bool = True    # slang + typo + synonym
-    matcher: str = "hybrid"           # "ir" | "lr" | "nb" | "hybrid"
+    matcher: str = "hybrid"           # "ir" (cosine) | "lr" | "nb" (classifier) | "hybrid"
+    classifier: str = "lr"            # classifier yang dipakai matcher "hybrid": "lr" | "nb"
     alpha: float = 0.6                # bobot cosine pada hybrid
     threshold: float = 0.35           # di bawah ini → Fallback Response
     context_boost: float = 0.15
     use_context: bool = True
     context_lifespan: int = 2
+
+    def __post_init__(self):
+        allowed = {"representation": ("binary", "count", "tfidf"),
+                   "matcher": ("ir", "lr", "nb", "hybrid"),
+                   "classifier": ("lr", "nb")}
+        for name, options in allowed.items():
+            if getattr(self, name) not in options:
+                raise ValueError(f"Config.{name} must be one of {options}, got {getattr(self, name)!r}")
+
+    @property
+    def classifier_used(self) -> str | None:
+        """Classifier yang perlu dilatih untuk konfigurasi ini (None untuk IR murni)."""
+        return {"ir": None, "lr": "lr", "nb": "nb", "hybrid": self.classifier}[self.matcher]
 
 
 @dataclass
@@ -146,6 +160,7 @@ class _LanguageIndex:
     vectorizer: object
     patterns: object              # sparse matrix (jumlah Pattern × vocabulary)
     starts: np.ndarray            # baris pertama milik setiap Intent
+    classifier: object | None     # model klasik yang dilatih dari Pattern (None untuk IR murni)
 
 
 def _make_vectorizer(representation: str):
@@ -153,6 +168,15 @@ def _make_vectorizer(representation: str):
     if representation == "tfidf":
         return TfidfVectorizer(analyzer=identity)
     return CountVectorizer(analyzer=identity, binary=representation == "binary")
+
+
+def _train_classifier(kind: str, matrix, labels: list[int]):
+    """Latih classifier dari Pattern KB sendiri — tidak ada bobot pretrained."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.naive_bayes import MultinomialNB
+
+    model = LogisticRegression(max_iter=2000, C=10) if kind == "lr" else MultinomialNB(alpha=0.1)
+    return model.fit(matrix, labels)
 
 
 # ======================================================================= the chatbot
@@ -226,18 +250,30 @@ class Chatbot:
 
     def _rank_in(self, lang: str, query: str) -> list[tuple[str, float]]:
         index = self._index[lang]
-        scores = self._cosine_scores(index, self._features(self.preprocess(query, lang)["stems"]))
+        query_vector = index.vectorizer.transform([self._features(self.preprocess(query, lang)["stems"])])
+        scores = self._combine(*self._signal_scores(index, query_vector))
         order = np.argsort(-scores, kind="stable")[:TOP_K]
         return [(index.intents[i], float(scores[i])) for i in order]
 
     @staticmethod
-    def _cosine_scores(index: _LanguageIndex, features: list[str]) -> np.ndarray:
-        """Skor Intent = cosine similarity tertinggi antara Query dan Pattern milik Intent itu."""
-        query_vector = index.vectorizer.transform([features])
+    def _signal_scores(index: _LanguageIndex, query_vector) -> tuple[np.ndarray, np.ndarray | None]:
+        """(cosine per Intent, probabilitas classifier per Intent). Query tanpa kata dikenal → nol."""
         if query_vector.nnz == 0:
-            return np.zeros(len(index.intents))
+            zeros = np.zeros(len(index.intents))
+            return zeros, (zeros if index.classifier is not None else None)
+        # Skor IR = cosine similarity tertinggi antara Query dan Pattern milik Intent itu.
         similarities = cosine_similarity(query_vector, index.patterns).ravel()
-        return np.maximum.reduceat(similarities, index.starts)
+        cosine = np.maximum.reduceat(similarities, index.starts)
+        probabilities = index.classifier.predict_proba(query_vector)[0] if index.classifier is not None else None
+        return cosine, probabilities
+
+    def _combine(self, cosine: np.ndarray, probabilities: np.ndarray | None) -> np.ndarray:
+        matcher, alpha = self.config.matcher, self.config.alpha
+        if matcher == "ir":
+            return cosine
+        if matcher in ("lr", "nb"):
+            return probabilities
+        return alpha * cosine + (1 - alpha) * probabilities
 
     def _features(self, stems: list[str]) -> list[str]:
         """Unigram + n-gram kata berurutan (mis. "not good")."""
@@ -247,17 +283,20 @@ class Chatbot:
         return features
 
     def _build_index(self, lang: str) -> _LanguageIndex:
-        intents, starts, documents = [], [], []
+        intents, starts, documents, labels = [], [], [], []
         for intent in self.kb["intents"]:
             patterns = intent["patterns"].get(lang, [])
             if not patterns:
                 continue
-            intents.append(intent["intent"])
             starts.append(len(documents))
             documents += [self._features(self.preprocess(p, lang)["stems"]) for p in patterns]
+            labels += [len(intents)] * len(patterns)
+            intents.append(intent["intent"])
         vectorizer = _make_vectorizer(self.config.representation)
         matrix = vectorizer.fit_transform(documents)
-        return _LanguageIndex(intents, vectorizer, matrix, np.array(starts))
+        kind = self.config.classifier_used
+        classifier = _train_classifier(kind, matrix, labels) if kind else None
+        return _LanguageIndex(intents, vectorizer, matrix, np.array(starts), classifier)
 
     # ------------------------------------------------------------------- reply composition
 

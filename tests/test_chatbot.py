@@ -145,3 +145,35 @@ def test_bigrams_reward_word_order(mini_kb, norm):
 def test_rng_picks_variant(bot_ir):
     texts = {bot_ir.reply("how are you", rng=random.Random(seed)).text for seed in range(20)}
     assert len(texts) > 1
+
+
+# ---------------------------------------------------------------- Task 3: self-trained classifiers + hybrid
+
+@pytest.mark.parametrize("matcher", ["lr", "nb", "hybrid"])
+def test_matchers_find_greeting(mini_kb, norm, matcher):
+    assert Chatbot(mini_kb, norm, Config(matcher=matcher)).reply("hello there").intent == "greeting"
+
+
+@pytest.mark.parametrize("classifier", ["lr", "nb"])
+def test_hybrid_alpha_one_equals_cosine(mini_kb, norm, classifier):
+    ir = Chatbot(mini_kb, norm, Config(matcher="ir")).reply("hello").score
+    hybrid = Chatbot(mini_kb, norm, Config(matcher="hybrid", classifier=classifier, alpha=1.0)).reply("hello").score
+    assert hybrid == pytest.approx(ir)
+
+
+def test_hybrid_blends_classifier(mini_kb, norm):
+    ir = Chatbot(mini_kb, norm, Config(matcher="ir")).reply("hello").score
+    lr = Chatbot(mini_kb, norm, Config(matcher="lr")).reply("hello").score
+    hybrid = Chatbot(mini_kb, norm, Config(matcher="hybrid", alpha=0.5)).reply("hello").score
+    assert lr != pytest.approx(ir)                      # classifier is a genuinely different signal
+    assert hybrid == pytest.approx(0.5 * ir + 0.5 * lr)
+
+
+@pytest.mark.parametrize("bad", [{"matcher": "magic"}, {"representation": "word2vec"}, {"classifier": "bert"}])
+def test_invalid_config_rejected(bad):
+    with pytest.raises(ValueError):
+        Config(**bad)
+
+
+def test_classifier_gives_zero_for_unknown_words(mini_kb, norm):
+    assert Chatbot(mini_kb, norm, Config(matcher="lr")).reply("xqzv").intent is None
