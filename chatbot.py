@@ -223,15 +223,33 @@ class Chatbot:
     # ------------------------------------------------------------------- reply
 
     def reply(self, query: str, session: Session | None = None, rng: random.Random | None = None) -> Turn:
-        """Jawab satu Query. `rng=None` → varian pertama (deterministik, untuk evaluasi)."""
-        lang, ranking = self._rank(query)
+        """Jawab satu Query.
+
+        `session` diperbarui di tempat (Context yang aktif/kedaluwarsa); tanpa session tidak ada Context.
+        `rng=None` → varian pertama Response/Acknowledgment/Follow-up (deterministik, untuk evaluasi).
+        """
+        session = session if session is not None else Session()
+        active = session.contexts if self.config.use_context else {}
+        lang, ranking = self._rank(query, active)
         best_intent, best_score = ranking[0] if ranking else (None, 0.0)
 
         if best_intent is None or best_score < self.config.threshold:
+            self._advance_contexts(session, None)
             return Turn(self._pick(self.kb["fallback"][lang], rng), None, lang, best_score, ranking)
-        return Turn(self._compose(self._intents[best_intent], lang, rng), best_intent, lang, best_score, ranking)
+        intent = self._intents[best_intent]
+        self._advance_contexts(session, intent)
+        return Turn(self._compose(intent, lang, rng), best_intent, lang, best_score, ranking)
 
-    def _rank(self, query: str) -> tuple[str, list[tuple[str, float]]]:
+    def _advance_contexts(self, session: Session, chosen: dict | None) -> None:
+        """Satu giliran berlalu: Context berkurang, yang terjawab dihapus, Follow-up baru diaktifkan."""
+        session.contexts = {name: left - 1 for name, left in session.contexts.items() if left > 1}
+        if chosen is None:
+            return
+        session.contexts.pop(chosen.get("context_required"), None)
+        if chosen.get("context_set"):
+            session.contexts[chosen["context_set"]] = self.config.context_lifespan
+
+    def _rank(self, query: str, contexts: dict[str, int]) -> tuple[str, list[tuple[str, float]]]:
         """Pilih bahasa & urutkan Intent berdasarkan skor. Query campuran dicari di kedua index."""
         tokens = self._tokenize(self._clean(query))
         if not tokens:
@@ -243,15 +261,19 @@ class Chatbot:
 
         best_lang, best_ranking = detected, []
         for lang in candidates:
-            ranking = self._rank_in(lang, query)
+            ranking = self._rank_in(lang, query, contexts)
             if ranking and (not best_ranking or ranking[0][1] > best_ranking[0][1]):
                 best_lang, best_ranking = lang, ranking
         return best_lang, best_ranking
 
-    def _rank_in(self, lang: str, query: str) -> list[tuple[str, float]]:
+    def _rank_in(self, lang: str, query: str, contexts: dict[str, int]) -> list[tuple[str, float]]:
         index = self._index[lang]
         query_vector = index.vectorizer.transform([self._features(self.preprocess(query, lang)["stems"])])
         scores = self._combine(*self._signal_scores(index, query_vector))
+        if contexts:
+            # Intent yang menjawab Follow-up yang sedang aktif mendapat tambahan skor.
+            boosted = [self._intents[name].get("context_required") in contexts for name in index.intents]
+            scores = scores + self.config.context_boost * np.array(boosted)
         order = np.argsort(-scores, kind="stable")[:TOP_K]
         return [(index.intents[i], float(scores[i])) for i in order]
 

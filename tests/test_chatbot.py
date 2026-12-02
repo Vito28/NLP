@@ -177,3 +177,59 @@ def test_invalid_config_rejected(bad):
 
 def test_classifier_gives_zero_for_unknown_words(mini_kb, norm):
     assert Chatbot(mini_kb, norm, Config(matcher="lr")).reply("xqzv").intent is None
+
+
+# ---------------------------------------------------------------- Task 4: Session + Context
+
+def test_follow_up_answer_resolved_by_context(bot):
+    session = Session()
+    bot.reply("how are you?", session)
+    assert session.contexts == {"awaiting_user_condition": 2}
+    assert bot.reply("good too", session).intent == "user_condition_good"
+
+
+def test_answer_without_context_still_works(bot):
+    assert bot.reply("I'm good", Session()).intent == "user_condition_good"
+
+
+def test_context_consumed_when_answered(bot):
+    session = Session()
+    bot.reply("how are you?", session)
+    bot.reply("i am good", session)
+    assert "awaiting_user_condition" not in session.contexts
+
+
+def test_context_expires_after_lifespan(bot):
+    session = Session()
+    bot.reply("how are you?", session)
+    bot.reply("hello", session)
+    assert "awaiting_user_condition" in session.contexts
+    bot.reply("thank you", session)
+    assert "awaiting_user_condition" not in session.contexts
+
+
+def test_boost_raises_score(mini_kb, norm):
+    on = Chatbot(mini_kb, norm, Config())
+    off = Chatbot(mini_kb, norm, Config(use_context=False))
+    s_on, s_off = Session(), Session()
+    on.reply("how are you", s_on)
+    off.reply("how are you", s_off)
+    assert on.reply("good too", s_on).score == pytest.approx(off.reply("good too", s_off).score + 0.15)
+
+
+def test_short_answer_needs_context(bot):
+    # "yes" alone is ambiguous; after "do you like pizza?" the yes/no context resolves it
+    session = Session()
+    bot.reply("do you like pizza?", session)
+    assert bot.reply("yes", session).intent == "affirm_yes"
+
+
+def test_no_session_means_no_context(bot):
+    bot.reply("how are you")                       # must not crash or keep hidden state
+    assert bot.reply("good too").intent == "user_condition_good"
+
+
+def test_session_roundtrip():
+    session = Session({"x": 2})
+    assert Session.from_dict(session.to_dict()) == session
+    assert Session.from_dict(None) == Session()
