@@ -16,12 +16,18 @@ from __future__ import annotations
 
 import json
 import re
+import random
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
 LANGS = ("en", "id")
+TOP_K = 5
 
 
 # ======================================================================= config & state
@@ -131,6 +137,24 @@ class TypoCorrector:
         return best
 
 
+# ======================================================================= retrieval index
+
+@dataclass
+class _LanguageIndex:
+    """Matriks BoW semua Pattern satu bahasa. Baris diurutkan per Intent."""
+    intents: list[str]            # nama Intent, urutan sama dengan `starts`
+    vectorizer: object
+    patterns: object              # sparse matrix (jumlah Pattern × vocabulary)
+    starts: np.ndarray            # baris pertama milik setiap Intent
+
+
+def _make_vectorizer(representation: str):
+    identity = lambda features: features      # fitur sudah dihasilkan pipeline kita sendiri
+    if representation == "tfidf":
+        return TfidfVectorizer(analyzer=identity)
+    return CountVectorizer(analyzer=identity, binary=representation == "binary")
+
+
 # ======================================================================= the chatbot
 
 class Chatbot:
@@ -159,6 +183,10 @@ class Chatbot:
             self._typo[lang] = TypoCorrector(vocab)
             self._synonyms[lang] = self._build_synonyms(normalization["synonyms"][lang], lang)
 
+        # "Training": bangun index BoW per bahasa dari Pattern Knowledge Base.
+        self._intents = {intent["intent"]: intent for intent in kb["intents"]}
+        self._index = {lang: self._build_index(lang) for lang in LANGS}
+
     @classmethod
     def load(cls, data_dir: str | Path = "data", config: Config | None = None) -> "Chatbot":
         data_dir = Path(data_dir)
@@ -167,6 +195,82 @@ class Chatbot:
             params = data_dir / "params.json"
             config = Config(**read("params.json")) if params.exists() else Config()
         return cls(read("knowledge_base.json"), read("normalization.json"), config)
+
+    # ------------------------------------------------------------------- reply
+
+    def reply(self, query: str, session: Session | None = None, rng: random.Random | None = None) -> Turn:
+        """Jawab satu Query. `rng=None` → varian pertama (deterministik, untuk evaluasi)."""
+        lang, ranking = self._rank(query)
+        best_intent, best_score = ranking[0] if ranking else (None, 0.0)
+
+        if best_intent is None or best_score < self.config.threshold:
+            return Turn(self._pick(self.kb["fallback"][lang], rng), None, lang, best_score, ranking)
+        return Turn(self._compose(self._intents[best_intent], lang, rng), best_intent, lang, best_score, ranking)
+
+    def _rank(self, query: str) -> tuple[str, list[tuple[str, float]]]:
+        """Pilih bahasa & urutkan Intent berdasarkan skor. Query campuran dicari di kedua index."""
+        tokens = self._tokenize(self._clean(query))
+        if not tokens:
+            return "en", []
+        votes = _language_votes(tokens, self._markers)
+        detected = "id" if votes["id"] > votes["en"] else "en"
+        mixed = (votes["en"] > 0) == (votes["id"] > 0)          # keduanya ada, atau keduanya nol
+        candidates = [detected] + ([l for l in LANGS if l != detected] if mixed else [])
+
+        best_lang, best_ranking = detected, []
+        for lang in candidates:
+            ranking = self._rank_in(lang, query)
+            if ranking and (not best_ranking or ranking[0][1] > best_ranking[0][1]):
+                best_lang, best_ranking = lang, ranking
+        return best_lang, best_ranking
+
+    def _rank_in(self, lang: str, query: str) -> list[tuple[str, float]]:
+        index = self._index[lang]
+        scores = self._cosine_scores(index, self._features(self.preprocess(query, lang)["stems"]))
+        order = np.argsort(-scores, kind="stable")[:TOP_K]
+        return [(index.intents[i], float(scores[i])) for i in order]
+
+    @staticmethod
+    def _cosine_scores(index: _LanguageIndex, features: list[str]) -> np.ndarray:
+        """Skor Intent = cosine similarity tertinggi antara Query dan Pattern milik Intent itu."""
+        query_vector = index.vectorizer.transform([features])
+        if query_vector.nnz == 0:
+            return np.zeros(len(index.intents))
+        similarities = cosine_similarity(query_vector, index.patterns).ravel()
+        return np.maximum.reduceat(similarities, index.starts)
+
+    def _features(self, stems: list[str]) -> list[str]:
+        """Unigram + n-gram kata berurutan (mis. "not good")."""
+        features = list(stems)
+        for n in range(2, self.config.ngram_max + 1):
+            features += [" ".join(stems[i:i + n]) for i in range(len(stems) - n + 1)]
+        return features
+
+    def _build_index(self, lang: str) -> _LanguageIndex:
+        intents, starts, documents = [], [], []
+        for intent in self.kb["intents"]:
+            patterns = intent["patterns"].get(lang, [])
+            if not patterns:
+                continue
+            intents.append(intent["intent"])
+            starts.append(len(documents))
+            documents += [self._features(self.preprocess(p, lang)["stems"]) for p in patterns]
+        vectorizer = _make_vectorizer(self.config.representation)
+        matrix = vectorizer.fit_transform(documents)
+        return _LanguageIndex(intents, vectorizer, matrix, np.array(starts))
+
+    # ------------------------------------------------------------------- reply composition
+
+    @staticmethod
+    def _pick(options: list[str], rng: random.Random | None) -> str:
+        return rng.choice(options) if rng else options[0]
+
+    def _compose(self, intent: dict, lang: str, rng: random.Random | None) -> str:
+        """Reply = Response + Acknowledgment (opsional) + Follow-up (opsional)."""
+        parts = [intent["responses"][lang],
+                 intent.get("acknowledgments", {}).get(lang),
+                 intent.get("follow_up", {}).get(lang)]
+        return " ".join(self._pick(options, rng) for options in parts if options)
 
     # ------------------------------------------------------------------- preprocessing
 

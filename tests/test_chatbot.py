@@ -89,3 +89,59 @@ def test_detect_language():
     assert detect_language(["apa", "kabar"], m) == "id"
     assert detect_language(["how", "are", "you"], m) == "en"
     assert detect_language([], m) == "en"
+
+
+# ---------------------------------------------------------------- Task 2: BoW + cosine retrieval, Reply
+
+def test_example_from_spec(bot_ir):
+    turn = bot_ir.reply("Hello how are you?")
+    assert turn.intent == "asking_condition"
+    assert turn.text == "I'm doing well! Thanks for asking! 😊 How are you doing today?"
+
+
+def test_reply_in_query_language(bot_ir):
+    turn = bot_ir.reply("apa kabar kamu?")
+    assert turn.intent == "asking_condition" and turn.lang == "id"
+    assert turn.text.startswith("Aku baik-baik saja!")
+
+
+def test_mixed_language_uses_best_index(bot_ir):
+    turn = bot_ir.reply("hai bro, how are you?")
+    assert turn.intent == "asking_condition" and turn.lang == "en"
+
+
+@pytest.mark.parametrize("query", ["", "   ", "!!!", "🍕🍕"])
+def test_empty_like_queries_fallback(bot_ir, query):
+    turn = bot_ir.reply(query)
+    assert turn.intent is None and turn.lang == "en" and turn.text in MINI_KB["fallback"]["en"]
+
+
+def test_out_of_domain_fallback(bot_ir):
+    turn = bot_ir.reply("explain quantum chromodynamics")
+    assert turn.intent is None and turn.score < bot_ir.config.threshold
+
+
+def test_ranking_is_sorted_top5(bot_ir):
+    ranking = bot_ir.reply("thank you").ranking
+    assert ranking[0][0] == "thanks" and len(ranking) == 5
+    assert [s for _, s in ranking] == sorted((s for _, s in ranking), reverse=True)
+
+
+@pytest.mark.parametrize("representation", ["binary", "count", "tfidf"])
+@pytest.mark.parametrize("ngram_max", [1, 2])
+def test_all_representations_work(mini_kb, norm, representation, ngram_max):
+    bot = Chatbot(mini_kb, norm, Config(matcher="ir", representation=representation, ngram_max=ngram_max))
+    assert bot.reply("hello").intent == "greeting"
+
+
+def test_bigrams_reward_word_order(mini_kb, norm):
+    # pattern "good too": unigrams ignore order, bigrams ("good too") reward it
+    uni = Chatbot(mini_kb, norm, Config(matcher="ir", ngram_max=1))
+    bi = Chatbot(mini_kb, norm, Config(matcher="ir", ngram_max=2))
+    assert uni.reply("too good").score == pytest.approx(uni.reply("good too").score)
+    assert bi.reply("too good").score < bi.reply("good too").score
+
+
+def test_rng_picks_variant(bot_ir):
+    texts = {bot_ir.reply("how are you", rng=random.Random(seed)).text for seed in range(20)}
+    assert len(texts) > 1
