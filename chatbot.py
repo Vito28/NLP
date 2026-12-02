@@ -14,9 +14,11 @@ Interface publik:
 """
 from __future__ import annotations
 
+import copy
+import dataclasses
 import json
-import re
 import random
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -28,6 +30,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 LANGS = ("en", "id")
 TOP_K = 5
+# Parameter yang bisa diubah tanpa training ulang (dipakai saat tuning).
+SCORING_PARAMS = {"matcher", "alpha", "threshold", "context_boost", "use_context", "context_lifespan"}
 
 
 # ======================================================================= config & state
@@ -210,6 +214,19 @@ class Chatbot:
         # "Training": bangun index BoW per bahasa dari Pattern Knowledge Base.
         self._intents = {intent["intent"]: intent for intent in kb["intents"]}
         self._index = {lang: self._build_index(lang) for lang in LANGS}
+        self._signal_cache: dict[tuple[str, str], tuple] = {}   # (lang, query) → skor mentah
+
+    def with_params(self, **changes) -> "Chatbot":
+        """Salinan bot dengan parameter skoring lain; index & classifier hasil training dipakai bersama."""
+        unknown = set(changes) - SCORING_PARAMS
+        if unknown:
+            raise ValueError(f"{sorted(unknown)} need retraining; build a new Chatbot instead")
+        config = dataclasses.replace(self.config, **changes)
+        if config.classifier_used not in (None, self.config.classifier_used):
+            raise ValueError(f"classifier {config.classifier_used!r} was not trained for this bot")
+        clone = copy.copy(self)
+        clone.config = config
+        return clone
 
     @classmethod
     def load(cls, data_dir: str | Path = "data", config: Config | None = None) -> "Chatbot":
@@ -268,8 +285,14 @@ class Chatbot:
 
     def _rank_in(self, lang: str, query: str, contexts: dict[str, int]) -> list[tuple[str, float]]:
         index = self._index[lang]
-        query_vector = index.vectorizer.transform([self._features(self.preprocess(query, lang)["stems"])])
-        scores = self._combine(*self._signal_scores(index, query_vector))
+        key = (lang, query)
+        signals = self._signal_cache.get(key)
+        if signals is None:
+            query_vector = index.vectorizer.transform([self._features(self.preprocess(query, lang)["stems"])])
+            signals = self._signal_scores(index, query_vector)
+            if len(self._signal_cache) < 50_000:
+                self._signal_cache[key] = signals
+        scores = self._combine(*signals)
         if contexts:
             # Intent yang menjawab Follow-up yang sedang aktif mendapat tambahan skor.
             boosted = [self._intents[name].get("context_required") in contexts for name in index.intents]
