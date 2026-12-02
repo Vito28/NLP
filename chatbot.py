@@ -1,0 +1,256 @@
+"""Everyday Chatbot — NLP + Information Retrieval, tanpa model pretrained.
+
+Alur satu Query:
+
+    clean → tokenize → normalize (slang, typo, synonym) → filter stopword → stem
+          → BoW (unigram + bigram) → cosine similarity ke setiap Pattern
+          → skor per Intent (+ classifier buatan sendiri, + boost Context)
+          → Reply = Response + Acknowledgment + Follow-up   (atau Fallback Response)
+
+Interface publik:
+    Chatbot(kb, normalization, config).reply(query, session) -> Turn
+    Chatbot.load(data_dir)                 membaca data/*.json (+ params.json hasil tuning)
+    Chatbot.preprocess(text, lang)         hasil tiap tahap pipeline, untuk notebook/debug
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+LANGS = ("en", "id")
+
+
+# ======================================================================= config & state
+
+@dataclass(frozen=True)
+class Config:
+    """Semua pilihan pipeline & skoring. Hasil tuning disimpan di data/params.json."""
+    representation: str = "count"     # "binary" | "count" | "tfidf"
+    ngram_max: int = 2                # 1 = unigram, 2 = unigram + bigram kata
+    use_stemming: bool = True
+    use_stopwords: bool = True
+    use_normalization: bool = True    # slang + typo + synonym
+    matcher: str = "hybrid"           # "ir" | "lr" | "nb" | "hybrid"
+    alpha: float = 0.6                # bobot cosine pada hybrid
+    threshold: float = 0.35           # di bawah ini → Fallback Response
+    context_boost: float = 0.15
+    use_context: bool = True
+    context_lifespan: int = 2
+
+
+@dataclass
+class Session:
+    """Context aktif satu pengguna: nama Context → sisa giliran."""
+    contexts: dict[str, int] = field(default_factory=dict)
+
+    def to_dict(self) -> dict:
+        return {"contexts": dict(self.contexts)}
+
+    @classmethod
+    def from_dict(cls, data: dict | None) -> "Session":
+        return cls(dict((data or {}).get("contexts", {})))
+
+
+@dataclass
+class Turn:
+    """Hasil satu giliran. intent None berarti Fallback Response."""
+    text: str
+    intent: str | None
+    lang: str
+    score: float
+    ranking: list[tuple[str, float]]
+
+
+# ======================================================================= text utilities
+
+def levenshtein(a: str, b: str) -> int:
+    """Levenshtein distance: jumlah minimum sisip/hapus/ganti karakter dari a ke b.
+
+    Ditambah tukar dua huruf bersebelahan sebagai 1 langkah (varian Damerau/OSA),
+    karena itu typo ketik paling umum: "tahnk" → "thank" = 1.
+    """
+    rows = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1):
+        rows[i][0] = i
+    for j in range(len(b) + 1):
+        rows[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            cost = a[i - 1] != b[j - 1]
+            rows[i][j] = min(rows[i - 1][j] + 1,          # hapus
+                             rows[i][j - 1] + 1,          # sisip
+                             rows[i - 1][j - 1] + cost)   # ganti
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                rows[i][j] = min(rows[i][j], rows[i - 2][j - 2] + 1)  # tukar
+    return rows[-1][-1]
+
+
+def char_ngrams(word: str, n: int = 3) -> set[str]:
+    padded = f"#{word}#"
+    return {padded[i:i + n] for i in range(len(padded) - n + 1)}
+
+
+def _language_votes(tokens: list[str], markers: dict[str, set[str]]) -> dict[str, int]:
+    return {lang: sum(t in markers[lang] for t in tokens) for lang in LANGS}
+
+
+def detect_language(tokens: list[str], markers: dict[str, set[str]]) -> str:
+    """Bahasa dengan kata penanda terbanyak; seri atau kosong → "en"."""
+    votes = _language_votes(tokens, markers)
+    return "id" if votes["id"] > votes["en"] else "en"
+
+
+class TypoCorrector:
+    """Koreksi typo: kandidat dicari lewat character trigram, dipilih dengan Levenshtein."""
+
+    def __init__(self, vocabulary: set[str]):
+        self.vocabulary = vocabulary
+        self._by_ngram: dict[str, set[str]] = defaultdict(set)
+        for word in vocabulary:
+            for gram in char_ngrams(word):
+                self._by_ngram[gram].add(word)
+
+    def correct(self, token: str) -> str:
+        if token in self.vocabulary or len(token) < 4 or not token.isalpha():
+            return token
+        max_distance = 1 if len(token) <= 4 else 2
+        grams = char_ngrams(token)
+        shared = Counter(w for g in grams for w in self._by_ngram.get(g, ()))
+        best, best_key = token, None
+        for word, overlap in shared.items():
+            if abs(len(word) - len(token)) > max_distance:
+                continue
+            distance = levenshtein(token, word)
+            key = (distance, -overlap, word)
+            if distance <= max_distance and (best_key is None or key < best_key):
+                best, best_key = word, key
+        return best
+
+
+# ======================================================================= the chatbot
+
+class Chatbot:
+    def __init__(self, kb: dict, normalization: dict, config: Config = Config()):
+        self.config = config
+        self.kb = kb
+        self._slang = normalization["slang"]
+        self._stopwords = {lang: set(normalization["stopwords"][lang]) for lang in LANGS}
+        self._emoji = normalization["emoji"]
+        self._markers = {lang: set(normalization["lang_markers"][lang]) | set(self._slang[lang]) for lang in LANGS}
+        self._stem_word = _make_stemmers()
+
+        # Vocabulary untuk koreksi typo: semua kata Pattern + kamus normalisasi, per bahasa.
+        self._synonyms: dict[str, dict[tuple, tuple]] = {lang: {} for lang in LANGS}
+        self._typo: dict[str, TypoCorrector] = {}
+        for lang in LANGS:
+            vocab = set()
+            for intent in kb["intents"]:
+                for pattern in intent["patterns"].get(lang, []):
+                    vocab.update(self._expand_slang(self._tokenize(self._clean(pattern)), lang))
+            for canonical, variants in normalization["synonyms"][lang].items():
+                for phrase in [canonical, *variants]:
+                    vocab.update(self._expand_slang(phrase.split(), lang))
+            for value in self._slang[lang].values():
+                vocab.update(value.split())
+            self._typo[lang] = TypoCorrector(vocab)
+            self._synonyms[lang] = self._build_synonyms(normalization["synonyms"][lang], lang)
+
+    @classmethod
+    def load(cls, data_dir: str | Path = "data", config: Config | None = None) -> "Chatbot":
+        data_dir = Path(data_dir)
+        read = lambda name: json.loads((data_dir / name).read_text(encoding="utf-8"))
+        if config is None:
+            params = data_dir / "params.json"
+            config = Config(**read("params.json")) if params.exists() else Config()
+        return cls(read("knowledge_base.json"), read("normalization.json"), config)
+
+    # ------------------------------------------------------------------- preprocessing
+
+    def preprocess(self, text: str, lang: str | None = None) -> dict:
+        """Jalankan pipeline NLP dan kembalikan hasil setiap tahap."""
+        cleaned = self._clean(text)
+        tokens = self._tokenize(cleaned)
+        lang = lang or detect_language(tokens, self._markers)
+        normalized = self._normalize(tokens, lang) if self.config.use_normalization else tokens
+        filtered = [t for t in normalized if t not in self._stopwords[lang]] if self.config.use_stopwords else normalized
+        stems = [self._stem_word(lang, t) for t in filtered] if self.config.use_stemming else filtered
+        return {"cleaned": cleaned, "tokens": tokens, "normalized": normalized,
+                "filtered": filtered, "stems": stems, "lang": lang}
+
+    def _clean(self, text: str) -> str:
+        text = text.lower().replace("’", "'").replace("`", "'")
+        for emoji, token in self._emoji.items():
+            text = text.replace(emoji, f" {token} ")
+        text = re.sub(r"https?://\S+|www\.\S+", " ", text)
+        text = re.sub(r"(.)\1{2,}", r"\1\1", text)          # "hiiiii" → "hii"
+        text = re.sub(r"[^a-z0-9_' ]+", " ", text)
+        return re.sub(r"\s+", " ", text).strip()
+
+    @staticmethod
+    def _tokenize(cleaned: str) -> list[str]:
+        return re.findall(r"[a-z0-9_]+(?:'[a-z]+)?", cleaned)
+
+    def _expand_slang(self, tokens: list[str], lang: str) -> list[str]:
+        out = []
+        for token in tokens:
+            out.extend(self._slang[lang].get(token, token).split())
+        return out
+
+    def _normalize(self, tokens: list[str], lang: str) -> list[str]:
+        """Query Normalization: slang → huruf berulang → typo → Synonym Mapping."""
+        slang, typo = self._slang[lang], self._typo[lang]
+        words = []
+        for token in tokens:
+            if token not in slang and token not in typo.vocabulary:
+                squashed = re.sub(r"(.)\1+", r"\1", token)  # "hii" → "hi" (dipakai hanya jika dikenal)
+                if squashed in slang or squashed in typo.vocabulary:
+                    token = squashed
+                else:
+                    token = typo.correct(token)
+            words.extend(slang.get(token, token).split())
+        return self._apply_synonyms(words, lang)
+
+    def _build_synonyms(self, table: dict[str, list[str]], lang: str) -> dict[tuple, tuple]:
+        mapping = {}
+        for canonical, variants in table.items():
+            target = tuple(self._expand_slang(canonical.split(), lang))
+            for variant in variants:
+                mapping[tuple(self._expand_slang(variant.split(), lang))] = target
+        return mapping
+
+    def _apply_synonyms(self, words: list[str], lang: str) -> list[str]:
+        """Ganti frasa variasi dengan bentuk kanonik; frasa terpanjang dicocokkan lebih dulu."""
+        mapping = self._synonyms[lang]
+        longest = max((len(k) for k in mapping), default=0)
+        out, i = [], 0
+        while i < len(words):
+            for size in range(min(longest, len(words) - i), 0, -1):
+                phrase = tuple(words[i:i + size])
+                if phrase in mapping:
+                    out.extend(mapping[phrase])
+                    i += size
+                    break
+            else:
+                out.append(words[i])
+                i += 1
+        return out
+
+
+def _make_stemmers():
+    from nltk.stem.snowball import SnowballStemmer
+    from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
+
+    english = SnowballStemmer("english")
+    indonesian = StemmerFactory().create_stemmer()
+
+    @lru_cache(maxsize=None)
+    def stem(lang: str, word: str) -> str:
+        if word.startswith("emo_") or not word.isalpha():
+            return word
+        return english.stem(word) if lang == "en" else (indonesian.stem(word) or word)
+
+    return stem
