@@ -1,0 +1,468 @@
+[
+ {
+  "id": "D001",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "hey how are you?",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "pretty good actually",
+    "intent": "user_condition_good"
+   }
+  ]
+ },
+ {
+  "id": "D002",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "how r u",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "kinda tired tbh",
+    "intent": "user_condition_tired"
+   }
+  ]
+ },
+ {
+  "id": "D003",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "how was your day",
+    "intent": "how_was_your_day"
+   },
+   {
+    "query": "not so good",
+    "intent": "user_condition_bad"
+   },
+   {
+    "query": "yes please",
+    "intent": "talk_yes"
+   }
+  ]
+ },
+ {
+  "id": "D004",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "tell me a joke",
+    "intent": "tell_joke"
+   },
+   {
+    "query": "another one!",
+    "intent": "joke_more"
+   }
+  ]
+ },
+ {
+  "id": "D005",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "what's your name?",
+    "intent": "bot_name"
+   },
+   {
+    "query": "my name is rina",
+    "intent": "user_tells_name"
+   }
+  ]
+ },
+ {
+  "id": "D006",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "have you eaten?",
+    "intent": "have_you_eaten"
+   },
+   {
+    "query": "not yet",
+    "intent": "user_not_eaten"
+   }
+  ]
+ },
+ {
+  "id": "D007",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "what are you doing",
+    "intent": "what_are_you_doing"
+   },
+   {
+    "query": "just chilling at home",
+    "intent": "user_plans_relax"
+   }
+  ]
+ },
+ {
+  "id": "D008",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "how are you doing",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "i'm so sad today",
+    "intent": "user_condition_sad"
+   },
+   {
+    "query": "no not now",
+    "intent": "talk_no"
+   }
+  ]
+ },
+ {
+  "id": "D009",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "any plans for the weekend?",
+    "intent": "weekend_plans_question"
+   },
+   {
+    "query": "meeting some friends",
+    "intent": "user_plans_going_out"
+   }
+  ]
+ },
+ {
+  "id": "D010",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "joke please",
+    "intent": "tell_joke"
+   },
+   {
+    "query": "that's enough",
+    "intent": "joke_enough"
+   }
+  ]
+ },
+ {
+  "id": "D011",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "how are things",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "i'm excited",
+    "intent": "user_condition_excited"
+   }
+  ]
+ },
+ {
+  "id": "D012",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "did you have lunch?",
+    "intent": "have_you_eaten"
+   },
+   {
+    "query": "yeah i already ate",
+    "intent": "user_has_eaten"
+   }
+  ]
+ },
+ {
+  "id": "D013",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "hows it going",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "i feel sick",
+    "intent": "user_condition_sick"
+   }
+  ]
+ },
+ {
+  "id": "D014",
+  "lang": "en",
+  "split": "test",
+  "turns": [
+   {
+    "query": "what r u up to",
+    "intent": "what_are_you_doing"
+   },
+   {
+    "query": "doing my homework",
+    "intent": "user_plans_working"
+   }
+  ]
+ },
+ {
+  "id": "D015",
+  "lang": "en",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "how have you been",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "meh so so",
+    "intent": "user_condition_okay"
+   }
+  ]
+ },
+ {
+  "id": "D016",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "apa kabar?",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "baik juga dong",
+    "intent": "user_condition_good"
+   }
+  ]
+ },
+ {
+  "id": "D017",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "gimana kabarnya",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "capek banget nih",
+    "intent": "user_condition_tired"
+   }
+  ]
+ },
+ {
+  "id": "D018",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "harimu gimana",
+    "intent": "how_was_your_day"
+   },
+   {
+    "query": "lagi jelek hariku",
+    "intent": "user_condition_bad"
+   },
+   {
+    "query": "iya aku mau cerita",
+    "intent": "talk_yes"
+   }
+  ]
+ },
+ {
+  "id": "D019",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "kasih lelucon dong",
+    "intent": "tell_joke"
+   },
+   {
+    "query": "lagi dong",
+    "intent": "joke_more"
+   }
+  ]
+ },
+ {
+  "id": "D020",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "nama kamu siapa",
+    "intent": "bot_name"
+   },
+   {
+    "query": "namaku andi",
+    "intent": "user_tells_name"
+   }
+  ]
+ },
+ {
+  "id": "D021",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "udah makan belum",
+    "intent": "have_you_eaten"
+   },
+   {
+    "query": "belum nih",
+    "intent": "user_not_eaten"
+   }
+  ]
+ },
+ {
+  "id": "D022",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "lagi ngapain",
+    "intent": "what_are_you_doing"
+   },
+   {
+    "query": "lagi rebahan aja",
+    "intent": "user_plans_relax"
+   }
+  ]
+ },
+ {
+  "id": "D023",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "kabarmu gimana",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "aku lagi sedih",
+    "intent": "user_condition_sad"
+   },
+   {
+    "query": "nanti aja",
+    "intent": "talk_no"
+   }
+  ]
+ },
+ {
+  "id": "D024",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "weekend mau ngapain",
+    "intent": "weekend_plans_question"
+   },
+   {
+    "query": "mau nongkrong sama temen",
+    "intent": "user_plans_going_out"
+   }
+  ]
+ },
+ {
+  "id": "D025",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "ceritain lelucon",
+    "intent": "tell_joke"
+   },
+   {
+    "query": "udah cukup",
+    "intent": "joke_enough"
+   }
+  ]
+ },
+ {
+  "id": "D026",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "apa kabarmu",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "aku semangat banget",
+    "intent": "user_condition_excited"
+   }
+  ]
+ },
+ {
+  "id": "D027",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "sudah makan siang?",
+    "intent": "have_you_eaten"
+   },
+   {
+    "query": "udah kok",
+    "intent": "user_has_eaten"
+   }
+  ]
+ },
+ {
+  "id": "D028",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "gmn kabar kamu",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "aku lagi demam",
+    "intent": "user_condition_sick"
+   }
+  ]
+ },
+ {
+  "id": "D029",
+  "lang": "id",
+  "split": "test",
+  "turns": [
+   {
+    "query": "lagi sibuk apa",
+    "intent": "what_are_you_doing"
+   },
+   {
+    "query": "lagi ngerjain tugas",
+    "intent": "user_plans_working"
+   }
+  ]
+ },
+ {
+  "id": "D030",
+  "lang": "id",
+  "split": "dev",
+  "turns": [
+   {
+    "query": "apa kabar hari ini",
+    "intent": "asking_condition"
+   },
+   {
+    "query": "ya biasa aja sih",
+    "intent": "user_condition_okay"
+   }
+  ]
+ }
+]

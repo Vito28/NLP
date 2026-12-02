@@ -107,3 +107,42 @@ def test_full_kb_valid():
 
 def test_full_kb_patterns_do_not_collide_after_preprocessing():
     assert pattern_collisions(build_kb(CORE, FAMILIES)) == []
+
+
+# ---------------------------------------------------------------- Task 7: test set + dialog test set
+
+def _load(name):
+    return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+
+
+def test_test_set_composition():
+    items = _load("test_set.json")
+    assert len(items) >= 180
+    for lang in ("en", "id"):
+        assert sum(1 for i in items if i["lang"] == lang and i["intent"] is None) >= 15
+        for split in ("dev", "test"):
+            assert any(i["lang"] == lang and i["split"] == split for i in items)
+    assert all(i["reference"] for i in items)
+
+
+def test_test_set_intents_exist_and_are_disjoint_from_kb():
+    kb = build_kb(CORE, FAMILIES)
+    names = {i["intent"] for i in kb["intents"]}
+    bot = Chatbot(kb, NORM, Config(matcher="ir"))
+    pattern_stems = {(lang, tuple(bot.preprocess(p, lang)["stems"]))
+                     for i in kb["intents"] for lang in ("en", "id") for p in i["patterns"][lang]}
+    for item in _load("test_set.json"):
+        assert item["intent"] is None or item["intent"] in names, item
+        stems = tuple(bot.preprocess(item["query"], item["lang"])["stems"])
+        assert (item["lang"], stems) not in pattern_stems, f"test query copies a KB pattern: {item['query']!r}"
+
+
+def test_dialog_set():
+    kb_names = {i["intent"] for i in build_kb(CORE, FAMILIES)["intents"]}
+    dialogs = _load("dialog_test_set.json")
+    for lang in ("en", "id"):
+        assert sum(1 for d in dialogs if d["lang"] == lang) >= 15
+    assert {d["split"] for d in dialogs} == {"dev", "test"}
+    for d in dialogs:
+        assert 2 <= len(d["turns"]) <= 4
+        assert all(t["intent"] in kb_names for t in d["turns"])

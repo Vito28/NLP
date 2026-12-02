@@ -1,0 +1,1442 @@
+[
+ {
+  "id": "T0001",
+  "lang": "en",
+  "query": "hellooo there my friend, nice day huh",
+  "intent": "greeting",
+  "reference": "Hey there! 👋 Great to hear from you. What can I do for you today?",
+  "split": "dev"
+ },
+ {
+  "id": "T0002",
+  "lang": "en",
+  "query": "heyy how r u doing??",
+  "intent": "asking_condition",
+  "reference": "Hi! I'm doing great, thank you for asking! 😊 How has your day been?",
+  "split": "test"
+ },
+ {
+  "id": "T0003",
+  "lang": "en",
+  "query": "gud morning to u my bot friend",
+  "intent": "greeting_morning",
+  "reference": "Good morning! ☀️ I hope you had a restful night. What's on your agenda today?",
+  "split": "dev"
+ },
+ {
+  "id": "T0004",
+  "lang": "en",
+  "query": "evening! hope ur well",
+  "intent": "greeting_evening",
+  "reference": "Good evening! 🌙 I hope your day treated you well. How did it go?",
+  "split": "test"
+ },
+ {
+  "id": "T0005",
+  "lang": "en",
+  "query": "wow its been ages since we talked",
+  "intent": "greeting_long_time",
+  "reference": "It really has been a while! 😄 I'm so glad you're back. What's new with you?",
+  "split": "dev"
+ },
+ {
+  "id": "T0006",
+  "lang": "en",
+  "query": "so nice meeting u",
+  "intent": "nice_to_meet_you",
+  "reference": "It's lovely to meet you too! 😊 What would you like to chat about?",
+  "split": "test"
+ },
+ {
+  "id": "T0007",
+  "lang": "en",
+  "query": "yo are u still there?",
+  "intent": "are_you_there",
+  "reference": "Yep, still here! 🙋 What can I help you with?",
+  "split": "dev"
+ },
+ {
+  "id": "T0008",
+  "lang": "en",
+  "query": "happy new year bot!!",
+  "intent": "happy_new_year",
+  "reference": "Happy New Year! 🎆 Wishing you a year full of joy and new opportunities.",
+  "split": "test"
+ },
+ {
+  "id": "T0009",
+  "lang": "en",
+  "query": "guess what today is my bday",
+  "intent": "user_birthday",
+  "reference": "Happy birthday! 🎂 I hope your day is filled with love, laughter and cake!",
+  "split": "dev"
+ },
+ {
+  "id": "T0010",
+  "lang": "en",
+  "query": "finally friday yay",
+  "intent": "happy_weekend",
+  "reference": "Yay, the weekend is almost here! 🥳 Do you have anything fun planned?",
+  "split": "test"
+ },
+ {
+  "id": "T0011",
+  "lang": "en",
+  "query": "how was ur day today",
+  "intent": "how_was_your_day",
+  "reference": "My day has been great, thanks for asking! 😊 How about yours?",
+  "split": "dev"
+ },
+ {
+  "id": "T0012",
+  "lang": "en",
+  "query": "watcha up to rn",
+  "intent": "what_are_you_doing",
+  "reference": "Not much, just here chatting with you! 😄 What are you up to?",
+  "split": "test"
+ },
+ {
+  "id": "T0013",
+  "lang": "en",
+  "query": "r u happy being a bot",
+  "intent": "are_you_happy",
+  "reference": "I'd say so! 😊 I really enjoy chatting with people like you.",
+  "split": "dev"
+ },
+ {
+  "id": "T0014",
+  "lang": "en",
+  "query": "dont you ever get tired",
+  "intent": "are_you_tired",
+  "reference": "Nope, I never get tired! ⚡ I'm always ready to chat.",
+  "split": "test"
+ },
+ {
+  "id": "T0015",
+  "lang": "en",
+  "query": "what's ur name bot",
+  "intent": "bot_name",
+  "reference": "I'm Vito, your friendly chatbot! 🤖 What's your name?",
+  "split": "dev"
+ },
+ {
+  "id": "T0016",
+  "lang": "en",
+  "query": "how old are u exactly",
+  "intent": "bot_age",
+  "reference": "I'm quite a young chatbot, created recently! 🤖",
+  "split": "test"
+ },
+ {
+  "id": "T0017",
+  "lang": "en",
+  "query": "who built this bot",
+  "intent": "bot_creator",
+  "reference": "I was created by a developer as an NLP project using classic text-matching techniques. 🛠️",
+  "split": "dev"
+ },
+ {
+  "id": "T0018",
+  "lang": "en",
+  "query": "am i chatting with a real human",
+  "intent": "are_you_human",
+  "reference": "No, I'm a chatbot, not a human! 🤖 But I'm happy to talk with you.",
+  "split": "test"
+ },
+ {
+  "id": "T0019",
+  "lang": "en",
+  "query": "what kinds of things can you do",
+  "intent": "bot_capabilities",
+  "reference": "I can chat about everyday topics, share fun facts and jokes, and offer simple tips! 😊",
+  "split": "dev"
+ },
+ {
+  "id": "T0020",
+  "lang": "en",
+  "query": "which languages do u understand",
+  "intent": "bot_languages",
+  "reference": "I understand English and Indonesian! 🌏",
+  "split": "test"
+ },
+ {
+  "id": "T0021",
+  "lang": "en",
+  "query": "do u have real feelings",
+  "intent": "bot_feelings",
+  "reference": "I don't have real emotions, but I try my best to be kind and understanding. 💙",
+  "split": "dev"
+ },
+ {
+  "id": "T0022",
+  "lang": "en",
+  "query": "thx so much for that",
+  "intent": "thanks",
+  "reference": "You're very welcome! 😊 Let me know if you need anything else.",
+  "split": "test"
+ },
+ {
+  "id": "T0023",
+  "lang": "en",
+  "query": "sorry i was rude",
+  "intent": "apology",
+  "reference": "No worries at all! 😊 It's completely fine.",
+  "split": "dev"
+ },
+ {
+  "id": "T0024",
+  "lang": "en",
+  "query": "could u help me with something",
+  "intent": "help_request",
+  "reference": "Of course! 🙌 What do you need help with?",
+  "split": "test"
+ },
+ {
+  "id": "T0025",
+  "lang": "en",
+  "query": "ok bye for now",
+  "intent": "goodbye",
+  "reference": "Goodbye! 👋 It was nice chatting with you. Take care!",
+  "split": "dev"
+ },
+ {
+  "id": "T0026",
+  "lang": "en",
+  "query": "nite nite, off to sleep",
+  "intent": "good_night",
+  "reference": "Good night! 🌙 Sleep well and have sweet dreams.",
+  "split": "test"
+ },
+ {
+  "id": "T0027",
+  "lang": "en",
+  "query": "ok catch u again tomorrow then",
+  "intent": "see_you_tomorrow",
+  "reference": "See you tomorrow! 👋 Have a great rest of your day.",
+  "split": "dev"
+ },
+ {
+  "id": "T0028",
+  "lang": "en",
+  "query": "im heading to the office now",
+  "intent": "off_to_work",
+  "reference": "Have a great day at work! 💼",
+  "split": "test"
+ },
+ {
+  "id": "T0029",
+  "lang": "en",
+  "query": "can u tell me something funny pls",
+  "intent": "tell_joke",
+  "reference": "Sure! Why did the math book look sad? Because it had too many problems! 😄",
+  "split": "dev"
+ },
+ {
+  "id": "T0030",
+  "lang": "en",
+  "query": "give me an interesting fact",
+  "intent": "fun_fact",
+  "reference": "Here's a fun fact: a group of flamingos is called a flamboyance! 🦩",
+  "split": "test"
+ },
+ {
+  "id": "T0031",
+  "lang": "en",
+  "query": "got a riddle for me?",
+  "intent": "riddle",
+  "reference": "Here's a riddle: what has hands but can't clap? A clock! ⏰",
+  "split": "dev"
+ },
+ {
+  "id": "T0032",
+  "lang": "en",
+  "query": "any movie suggestions for tonight",
+  "intent": "recommend_movie",
+  "reference": "You might enjoy 'Spirited Away' — it's magical and beautifully animated! 🎬",
+  "split": "test"
+ },
+ {
+  "id": "T0033",
+  "lang": "en",
+  "query": "whats a good song to listen to",
+  "intent": "recommend_music",
+  "reference": "Try 'Lovely Day' by Bill Withers — it's an instant mood lifter! 🎵",
+  "split": "dev"
+ },
+ {
+  "id": "T0034",
+  "lang": "en",
+  "query": "its pouring rain outside",
+  "intent": "its_raining",
+  "reference": "Rainy days are perfect for staying cozy indoors with a warm drink! ☔",
+  "split": "test"
+ },
+ {
+  "id": "T0035",
+  "lang": "en",
+  "query": "ugh its so hot today",
+  "intent": "its_hot",
+  "reference": "Stay cool and hydrated! 🥵 Drink lots of water and find some shade.",
+  "split": "dev"
+ },
+ {
+  "id": "T0036",
+  "lang": "en",
+  "query": "what time is it now?",
+  "intent": "ask_time",
+  "reference": "I can't access the current time, but your device's clock can tell you! ⏰",
+  "split": "test"
+ },
+ {
+  "id": "T0037",
+  "lang": "en",
+  "query": "stuck in traffic again ugh",
+  "intent": "traffic_jam",
+  "reference": "Traffic can be so frustrating! 🚗 Maybe put on a podcast while you wait.",
+  "split": "dev"
+ },
+ {
+  "id": "T0038",
+  "lang": "en",
+  "query": "i cant fall asleep at all",
+  "intent": "user_cant_sleep",
+  "reference": "Sorry you can't sleep. 🌙 Try avoiding screens and taking slow, deep breaths.",
+  "split": "test"
+ },
+ {
+  "id": "T0039",
+  "lang": "en",
+  "query": "just got back home",
+  "intent": "user_got_home",
+  "reference": "Welcome home! 🏠 Time to relax.",
+  "split": "dev"
+ },
+ {
+  "id": "T0040",
+  "lang": "en",
+  "query": "i'm studying for my exams",
+  "intent": "user_studying",
+  "reference": "Good luck with your studying! 📚 Remember to take short breaks.",
+  "split": "test"
+ },
+ {
+  "id": "T0041",
+  "lang": "en",
+  "query": "im feeling really anxious",
+  "intent": "user_anxious",
+  "reference": "I'm sorry you're feeling anxious. 💙 Try taking a few slow, deep breaths.",
+  "split": "dev"
+ },
+ {
+  "id": "T0042",
+  "lang": "en",
+  "query": "i am so angry right now",
+  "intent": "user_angry",
+  "reference": "It's okay to feel angry. 😤 Do you want to tell me what happened?",
+  "split": "test"
+ },
+ {
+  "id": "T0043",
+  "lang": "en",
+  "query": "my gf dumped me",
+  "intent": "user_heartbroken",
+  "reference": "I'm really sorry. 💔 Breakups are painful, so be gentle with yourself.",
+  "split": "dev"
+ },
+ {
+  "id": "T0044",
+  "lang": "en",
+  "query": "i really miss my mom",
+  "intent": "user_missing_someone",
+  "reference": "Missing someone shows how much you love them. 💙 Maybe give her a call?",
+  "split": "test"
+ },
+ {
+  "id": "T0045",
+  "lang": "en",
+  "query": "i just passed my driving test!",
+  "intent": "user_good_news",
+  "reference": "Congratulations! 🎉 That's fantastic news!",
+  "split": "dev"
+ },
+ {
+  "id": "T0046",
+  "lang": "en",
+  "query": "i need some motivation today",
+  "intent": "user_need_motivation",
+  "reference": "You're stronger than you think! 💪 Take it one small step at a time.",
+  "split": "test"
+ },
+ {
+  "id": "T0047",
+  "lang": "en",
+  "query": "i cant concentrate on anything",
+  "intent": "user_cant_focus",
+  "reference": "Try focusing for 25 minutes and then taking a short break. 🎯",
+  "split": "dev"
+ },
+ {
+  "id": "T0048",
+  "lang": "en",
+  "query": "i keep overthinking stuff",
+  "intent": "user_overthinking",
+  "reference": "Overthinking can be exhausting. 💙 Writing your thoughts down might help.",
+  "split": "test"
+ },
+ {
+  "id": "T0049",
+  "lang": "en",
+  "query": "can i get a hug",
+  "intent": "user_need_hug",
+  "reference": "Of course! Here's a big virtual hug for you! 🤗",
+  "split": "dev"
+ },
+ {
+  "id": "T0050",
+  "lang": "en",
+  "query": "what should i eat for dinner tonight",
+  "intent": "what_should_i_eat",
+  "reference": "How about a warm bowl of noodle soup or some fried rice? 🍜",
+  "split": "test"
+ },
+ {
+  "id": "T0051",
+  "lang": "en",
+  "query": "i got a big exam tmrw morning",
+  "intent": "user_exam_tomorrow",
+  "reference": "Good luck on your exam! 📝 Get a good night's sleep.",
+  "split": "dev"
+ },
+ {
+  "id": "T0052",
+  "lang": "en",
+  "query": "my phone screen cracked",
+  "intent": "user_phone_broken",
+  "reference": "Oh no! 📱 A repair shop should be able to fix it.",
+  "split": "test"
+ },
+ {
+  "id": "T0053",
+  "lang": "en",
+  "query": "i lost my wallet",
+  "intent": "user_lost_something",
+  "reference": "Oh no! 🔑 Try retracing your steps to find it.",
+  "split": "dev"
+ },
+ {
+  "id": "T0054",
+  "lang": "en",
+  "query": "you are really smart",
+  "intent": "compliment_smart",
+  "reference": "Thank you so much! 😊 That's very kind of you.",
+  "split": "test"
+ },
+ {
+  "id": "T0055",
+  "lang": "en",
+  "query": "you're hilarious lol",
+  "intent": "compliment_funny",
+  "reference": "Haha, thanks! 😄 I'm glad I made you laugh.",
+  "split": "dev"
+ },
+ {
+  "id": "T0056",
+  "lang": "en",
+  "query": "you're so dumb",
+  "intent": "insult_stupid",
+  "reference": "I'm sorry I didn't get that right. 😅 Could you try rephrasing?",
+  "split": "test"
+ },
+ {
+  "id": "T0057",
+  "lang": "en",
+  "query": "hahahaha that cracked me up",
+  "intent": "laughing",
+  "reference": "Haha! 😂 Glad you're having fun!",
+  "split": "dev"
+ },
+ {
+  "id": "T0058",
+  "lang": "en",
+  "query": "i agree with u",
+  "intent": "user_agrees",
+  "reference": "Great, we're on the same page! 😊",
+  "split": "test"
+ },
+ {
+  "id": "T0059",
+  "lang": "en",
+  "query": "what's the point of life",
+  "intent": "meaning_of_life",
+  "reference": "That's a deep question! 🌌 Many find meaning in love, growth and connection.",
+  "split": "dev"
+ },
+ {
+  "id": "T0060",
+  "lang": "en",
+  "query": "do robots have dreams",
+  "intent": "do_you_dream",
+  "reference": "If I could dream, I'd dream about great conversations! 💭",
+  "split": "test"
+ },
+ {
+  "id": "T0061",
+  "lang": "id",
+  "query": "haloo kak selamat datang ya",
+  "intent": "greeting",
+  "reference": "Halo! 👋 Senang kamu menyapa. Ada yang bisa aku bantu?",
+  "split": "dev"
+ },
+ {
+  "id": "T0062",
+  "lang": "id",
+  "query": "gmn kabarmu, sehat sehat aja kan?",
+  "intent": "asking_condition",
+  "reference": "Halo! Aku baik-baik saja, terima kasih sudah bertanya! 😊 Kamu sendiri bagaimana?",
+  "split": "test"
+ },
+ {
+  "id": "T0063",
+  "lang": "id",
+  "query": "met pagi bot, udah bangun?",
+  "intent": "greeting_morning",
+  "reference": "Selamat pagi! ☀️ Semoga harimu menyenangkan. Ada rencana apa hari ini?",
+  "split": "dev"
+ },
+ {
+  "id": "T0064",
+  "lang": "id",
+  "query": "malam kak, lagi apa",
+  "intent": "greeting_evening",
+  "reference": "Selamat malam! 🌙 Semoga harimu menyenangkan. Gimana harimu?",
+  "split": "test"
+ },
+ {
+  "id": "T0065",
+  "lang": "id",
+  "query": "udah lama banget kita ga ngobrol",
+  "intent": "greeting_long_time",
+  "reference": "Iya, sudah lama sekali! 😄 Senang kamu kembali. Ada cerita apa?",
+  "split": "dev"
+ },
+ {
+  "id": "T0066",
+  "lang": "id",
+  "query": "salam kenal ya bot",
+  "intent": "nice_to_meet_you",
+  "reference": "Salam kenal juga! 😊 Mau ngobrol tentang apa?",
+  "split": "test"
+ },
+ {
+  "id": "T0067",
+  "lang": "id",
+  "query": "halo kamu masih ada?",
+  "intent": "are_you_there",
+  "reference": "Iya, aku masih di sini! 🙋 Ada yang bisa dibantu?",
+  "split": "dev"
+ },
+ {
+  "id": "T0068",
+  "lang": "id",
+  "query": "selamat tahun baru yaa semoga sukses",
+  "intent": "happy_new_year",
+  "reference": "Selamat Tahun Baru! 🎆 Semoga tahun ini penuh kebahagiaan.",
+  "split": "test"
+ },
+ {
+  "id": "T0069",
+  "lang": "id",
+  "query": "hari ini aku ultah lho",
+  "intent": "user_birthday",
+  "reference": "Selamat ulang tahun! 🎂 Semoga harimu penuh kebahagiaan dan kejutan manis!",
+  "split": "dev"
+ },
+ {
+  "id": "T0070",
+  "lang": "id",
+  "query": "yeay akhirnya weekend juga",
+  "intent": "happy_weekend",
+  "reference": "Hore, akhir pekan! 🥳 Ada rencana seru?",
+  "split": "test"
+ },
+ {
+  "id": "T0071",
+  "lang": "id",
+  "query": "hari mu gimana tadi",
+  "intent": "how_was_your_day",
+  "reference": "Hariku menyenangkan, terima kasih! 😊 Bagaimana denganmu?",
+  "split": "dev"
+ },
+ {
+  "id": "T0072",
+  "lang": "id",
+  "query": "km lg ngapain skrg",
+  "intent": "what_are_you_doing",
+  "reference": "Lagi santai sambil ngobrol sama kamu! 😄 Kamu sendiri?",
+  "split": "test"
+ },
+ {
+  "id": "T0073",
+  "lang": "id",
+  "query": "km bahagia ga jadi bot",
+  "intent": "are_you_happy",
+  "reference": "Bisa dibilang iya! 😊 Aku senang ngobrol dengan kamu.",
+  "split": "dev"
+ },
+ {
+  "id": "T0074",
+  "lang": "id",
+  "query": "emang kamu gak pernah capek",
+  "intent": "are_you_tired",
+  "reference": "Tidak, aku tidak pernah lelah! ⚡ Selalu siap menemanimu.",
+  "split": "test"
+ },
+ {
+  "id": "T0075",
+  "lang": "id",
+  "query": "boleh kenalan, nama km siapa sih",
+  "intent": "bot_name",
+  "reference": "Namaku Vito, chatbot yang siap menemanimu! 🤖 Nama kamu siapa?",
+  "split": "dev"
+ },
+ {
+  "id": "T0076",
+  "lang": "id",
+  "query": "km umurnya brp",
+  "intent": "bot_age",
+  "reference": "Aku chatbot yang masih baru dibuat! 🤖",
+  "split": "test"
+ },
+ {
+  "id": "T0077",
+  "lang": "id",
+  "query": "yg bikin kamu siapa",
+  "intent": "bot_creator",
+  "reference": "Aku dibuat oleh seorang developer sebagai proyek NLP. 🛠️",
+  "split": "dev"
+ },
+ {
+  "id": "T0078",
+  "lang": "id",
+  "query": "kamu ini manusia atau bukan",
+  "intent": "are_you_human",
+  "reference": "Aku bukan manusia, aku chatbot! 🤖 Tapi aku senang ngobrol denganmu.",
+  "split": "test"
+ },
+ {
+  "id": "T0079",
+  "lang": "id",
+  "query": "kamu bisa ngapain aja",
+  "intent": "bot_capabilities",
+  "reference": "Aku bisa ngobrol tentang hal sehari-hari, berbagi fakta unik, lelucon, dan tips sederhana! 😊",
+  "split": "dev"
+ },
+ {
+  "id": "T0080",
+  "lang": "id",
+  "query": "km ngerti bahasa apa aja",
+  "intent": "bot_languages",
+  "reference": "Aku mengerti bahasa Indonesia dan Inggris! 🌏",
+  "split": "test"
+ },
+ {
+  "id": "T0081",
+  "lang": "id",
+  "query": "emang kamu bisa ngerasain perasaan",
+  "intent": "bot_feelings",
+  "reference": "Aku tidak punya perasaan sungguhan, tapi aku berusaha memahami perasaanmu. 💙",
+  "split": "dev"
+ },
+ {
+  "id": "T0082",
+  "lang": "id",
+  "query": "makasih banyak yaa",
+  "intent": "thanks",
+  "reference": "Sama-sama! 😊 Kabari aku kalau butuh bantuan lagi.",
+  "split": "test"
+ },
+ {
+  "id": "T0083",
+  "lang": "id",
+  "query": "maaf ya tadi aku kasar",
+  "intent": "apology",
+  "reference": "Tidak apa-apa kok! 😊 Santai saja.",
+  "split": "dev"
+ },
+ {
+  "id": "T0084",
+  "lang": "id",
+  "query": "bisa tolongin aku gak",
+  "intent": "help_request",
+  "reference": "Tentu saja! 🙌 Kamu butuh bantuan apa?",
+  "split": "test"
+ },
+ {
+  "id": "T0085",
+  "lang": "id",
+  "query": "oke aku pamit dulu ya",
+  "intent": "goodbye",
+  "reference": "Sampai jumpa! 👋 Senang ngobrol denganmu. Jaga diri ya!",
+  "split": "dev"
+ },
+ {
+  "id": "T0086",
+  "lang": "id",
+  "query": "aku mau bobo dulu",
+  "intent": "good_night",
+  "reference": "Selamat tidur! 🌙 Semoga mimpi indah.",
+  "split": "test"
+ },
+ {
+  "id": "T0087",
+  "lang": "id",
+  "query": "besok kita ngobrol lagi ya",
+  "intent": "see_you_tomorrow",
+  "reference": "Sampai jumpa besok! 👋 Semoga sisa harimu menyenangkan.",
+  "split": "dev"
+ },
+ {
+  "id": "T0088",
+  "lang": "id",
+  "query": "aku otw ke kantor",
+  "intent": "off_to_work",
+  "reference": "Semangat bekerja hari ini! 💼",
+  "split": "test"
+ },
+ {
+  "id": "T0089",
+  "lang": "id",
+  "query": "ceritain jokes dong",
+  "intent": "tell_joke",
+  "reference": "Boleh! Kenapa buku matematika sedih? Karena banyak masalahnya! 😄",
+  "split": "dev"
+ },
+ {
+  "id": "T0090",
+  "lang": "id",
+  "query": "kasih aku fakta menarik dong",
+  "intent": "fun_fact",
+  "reference": "Fakta unik: sekelompok flamingo disebut flamboyance! 🦩",
+  "split": "test"
+ },
+ {
+  "id": "T0091",
+  "lang": "id",
+  "query": "ayo tebak tebakan",
+  "intent": "riddle",
+  "reference": "Teka-teki: apa yang punya jarum tapi tidak bisa menjahit? Jam! ⏰",
+  "split": "dev"
+ },
+ {
+  "id": "T0092",
+  "lang": "id",
+  "query": "film bagus buat ditonton malam ini apa",
+  "intent": "recommend_movie",
+  "reference": "Coba tonton 'Spirited Away', filmnya ajaib dan indah! 🎬",
+  "split": "test"
+ },
+ {
+  "id": "T0093",
+  "lang": "id",
+  "query": "lagu yg enak buat didengerin apa ya",
+  "intent": "recommend_music",
+  "reference": "Coba dengarkan 'Lovely Day' dari Bill Withers, dijamin mood naik! 🎵",
+  "split": "dev"
+ },
+ {
+  "id": "T0094",
+  "lang": "id",
+  "query": "di luar hujan deres banget",
+  "intent": "its_raining",
+  "reference": "Hujan cocok untuk bersantai di dalam rumah dengan minuman hangat! ☔",
+  "split": "test"
+ },
+ {
+  "id": "T0095",
+  "lang": "id",
+  "query": "gerah banget hari ini",
+  "intent": "its_hot",
+  "reference": "Jaga tubuh tetap sejuk dan banyak minum air ya! 🥵",
+  "split": "dev"
+ },
+ {
+  "id": "T0096",
+  "lang": "id",
+  "query": "skrg jam brp ya",
+  "intent": "ask_time",
+  "reference": "Aku tidak bisa melihat jam, tapi coba cek jam di perangkatmu! ⏰",
+  "split": "test"
+ },
+ {
+  "id": "T0097",
+  "lang": "id",
+  "query": "jalanan macet parah nih",
+  "intent": "traffic_jam",
+  "reference": "Macet memang menyebalkan! 🚗 Coba dengarkan podcast sambil menunggu.",
+  "split": "dev"
+ },
+ {
+  "id": "T0098",
+  "lang": "id",
+  "query": "aku susah banget tidur malam ini",
+  "intent": "user_cant_sleep",
+  "reference": "Semoga cepat bisa tidur. 🌙 Coba jauhkan HP dan tarik napas pelan-pelan.",
+  "split": "test"
+ },
+ {
+  "id": "T0099",
+  "lang": "id",
+  "query": "aku baru nyampe rumah",
+  "intent": "user_got_home",
+  "reference": "Selamat datang di rumah! 🏠 Saatnya istirahat.",
+  "split": "dev"
+ },
+ {
+  "id": "T0100",
+  "lang": "id",
+  "query": "lagi belajar buat ujian nih",
+  "intent": "user_studying",
+  "reference": "Semangat belajarnya! 📚 Jangan lupa istirahat sebentar.",
+  "split": "test"
+ },
+ {
+  "id": "T0101",
+  "lang": "id",
+  "query": "aku lagi cemas banget",
+  "intent": "user_anxious",
+  "reference": "Aku turut prihatin kamu merasa cemas. 💙 Coba tarik napas dalam pelan-pelan.",
+  "split": "dev"
+ },
+ {
+  "id": "T0102",
+  "lang": "id",
+  "query": "aku lagi kesel banget",
+  "intent": "user_angry",
+  "reference": "Wajar kok merasa marah. 😤 Mau cerita apa yang terjadi?",
+  "split": "test"
+ },
+ {
+  "id": "T0103",
+  "lang": "id",
+  "query": "aku baru diputusin pacar",
+  "intent": "user_heartbroken",
+  "reference": "Aku turut sedih. 💔 Putus cinta memang menyakitkan, sayangi dirimu ya.",
+  "split": "dev"
+ },
+ {
+  "id": "T0104",
+  "lang": "id",
+  "query": "aku kangen banget sama ibu",
+  "intent": "user_missing_someone",
+  "reference": "Rindu menunjukkan betapa kamu menyayanginya. 💙 Coba telepon beliau?",
+  "split": "test"
+ },
+ {
+  "id": "T0105",
+  "lang": "id",
+  "query": "aku lulus ujian masuk kampus",
+  "intent": "user_good_news",
+  "reference": "Selamat! 🎉 Kabar yang luar biasa!",
+  "split": "dev"
+ },
+ {
+  "id": "T0106",
+  "lang": "id",
+  "query": "semangatin aku dong biar kuat",
+  "intent": "user_need_motivation",
+  "reference": "Kamu lebih kuat dari yang kamu kira! 💪 Satu langkah kecil dulu.",
+  "split": "test"
+ },
+ {
+  "id": "T0107",
+  "lang": "id",
+  "query": "aku gak bisa konsen",
+  "intent": "user_cant_focus",
+  "reference": "Coba fokus 25 menit lalu istirahat sebentar. 🎯",
+  "split": "dev"
+ },
+ {
+  "id": "T0108",
+  "lang": "id",
+  "query": "aku kebanyakan mikir nih",
+  "intent": "user_overthinking",
+  "reference": "Overthinking memang melelahkan. 💙 Coba tuliskan pikiranmu.",
+  "split": "test"
+ },
+ {
+  "id": "T0109",
+  "lang": "id",
+  "query": "peluk dong",
+  "intent": "user_need_hug",
+  "reference": "Tentu! Ini pelukan virtual untukmu! 🤗",
+  "split": "dev"
+ },
+ {
+  "id": "T0110",
+  "lang": "id",
+  "query": "enaknya makan malam apa ya",
+  "intent": "what_should_i_eat",
+  "reference": "Bagaimana kalau mie kuah hangat atau nasi goreng? 🍜",
+  "split": "test"
+ },
+ {
+  "id": "T0111",
+  "lang": "id",
+  "query": "besok aku ada ujian",
+  "intent": "user_exam_tomorrow",
+  "reference": "Semoga sukses ujiannya! 📝 Tidur yang cukup ya.",
+  "split": "dev"
+ },
+ {
+  "id": "T0112",
+  "lang": "id",
+  "query": "layar hp ku pecah",
+  "intent": "user_phone_broken",
+  "reference": "Waduh! 📱 Coba bawa ke tempat servis.",
+  "split": "test"
+ },
+ {
+  "id": "T0113",
+  "lang": "id",
+  "query": "dompetku ilang",
+  "intent": "user_lost_something",
+  "reference": "Waduh! 🔑 Coba telusuri lagi tempat terakhir kamu membawanya.",
+  "split": "dev"
+ },
+ {
+  "id": "T0114",
+  "lang": "id",
+  "query": "kamu pinter banget",
+  "intent": "compliment_smart",
+  "reference": "Terima kasih banyak! 😊 Kamu baik sekali.",
+  "split": "test"
+ },
+ {
+  "id": "T0115",
+  "lang": "id",
+  "query": "kamu kocak banget wkwk",
+  "intent": "compliment_funny",
+  "reference": "Haha, makasih! 😄 Senang bisa bikin kamu tertawa.",
+  "split": "dev"
+ },
+ {
+  "id": "T0116",
+  "lang": "id",
+  "query": "kamu bodoh banget",
+  "intent": "insult_stupid",
+  "reference": "Maaf kalau jawabanku kurang tepat. 😅 Coba tanyakan dengan cara lain?",
+  "split": "test"
+ },
+ {
+  "id": "T0117",
+  "lang": "id",
+  "query": "wkwkwkwk ngakak aku",
+  "intent": "laughing",
+  "reference": "Haha! 😂 Senang kamu terhibur!",
+  "split": "dev"
+ },
+ {
+  "id": "T0118",
+  "lang": "id",
+  "query": "aku setuju sama kamu",
+  "intent": "user_agrees",
+  "reference": "Asyik, kita sepakat! 😊",
+  "split": "test"
+ },
+ {
+  "id": "T0119",
+  "lang": "id",
+  "query": "sebenernya tujuan hidup itu apa",
+  "intent": "meaning_of_life",
+  "reference": "Pertanyaan yang dalam! 🌌 Banyak orang menemukan makna dalam cinta dan kebersamaan.",
+  "split": "dev"
+ },
+ {
+  "id": "T0120",
+  "lang": "id",
+  "query": "robot bisa bermimpi gak",
+  "intent": "do_you_dream",
+  "reference": "Kalau aku bisa bermimpi, aku ingin bermimpi tentang obrolan seru! 💭",
+  "split": "test"
+ },
+ {
+  "id": "T0121",
+  "lang": "en",
+  "query": "what exactly is an umbrella",
+  "intent": "what_is_umbrella",
+  "reference": "An umbrella is a portable canopy that protects you from rain or sun. ☂️",
+  "split": "dev"
+ },
+ {
+  "id": "T0122",
+  "lang": "en",
+  "query": "explain what a refrigerator is",
+  "intent": "what_is_refrigerator",
+  "reference": "A refrigerator is a kitchen appliance that keeps food cold so it stays fresh longer. 🧊",
+  "split": "test"
+ },
+ {
+  "id": "T0123",
+  "lang": "en",
+  "query": "whats wifi exactly",
+  "intent": "what_is_wifi",
+  "reference": "Wi-Fi is a wireless technology that lets your devices connect to the internet without cables. 📶",
+  "split": "dev"
+ },
+ {
+  "id": "T0124",
+  "lang": "en",
+  "query": "what's the meaning of passport",
+  "intent": "what_is_passport",
+  "reference": "A passport is an official ID document that allows you to travel internationally. 🛂",
+  "split": "test"
+ },
+ {
+  "id": "T0125",
+  "lang": "en",
+  "query": "tell me what a volcano is",
+  "intent": "what_is_volcano",
+  "reference": "A volcano is an opening in the Earth's surface where lava, ash and gas can erupt. 🌋",
+  "split": "dev"
+ },
+ {
+  "id": "T0126",
+  "lang": "en",
+  "query": "define the word rainbow pls",
+  "intent": "what_is_rainbow",
+  "reference": "A rainbow is a colorful arc that forms when sunlight is refracted through raindrops. 🌈",
+  "split": "test"
+ },
+ {
+  "id": "T0127",
+  "lang": "en",
+  "query": "what is a library for",
+  "intent": "what_is_library",
+  "reference": "A library is a place where you can borrow books and study for free. 📚",
+  "split": "dev"
+ },
+ {
+  "id": "T0128",
+  "lang": "en",
+  "query": "what does the word password mean",
+  "intent": "what_is_password",
+  "reference": "A password is a secret combination of characters that protects your accounts. 🔐",
+  "split": "test"
+ },
+ {
+  "id": "T0129",
+  "lang": "en",
+  "query": "what's a backpack used for",
+  "intent": "what_is_backpack",
+  "reference": "A backpack is a bag with shoulder straps that you wear on your back. 🎒",
+  "split": "dev"
+ },
+ {
+  "id": "T0130",
+  "lang": "en",
+  "query": "what is an earthquake exactly",
+  "intent": "what_is_earthquake",
+  "reference": "An earthquake is a sudden shaking of the ground caused by movement beneath the Earth's surface. 🌍",
+  "split": "test"
+ },
+ {
+  "id": "T0131",
+  "lang": "en",
+  "query": "explain what a chatbot is",
+  "intent": "what_is_chatbot",
+  "reference": "A chatbot is a program designed to have conversations with people through text. 🤖",
+  "split": "dev"
+ },
+ {
+  "id": "T0132",
+  "lang": "en",
+  "query": "whats a vaccine and how does it work",
+  "intent": "what_is_vaccine",
+  "reference": "A vaccine is a medicine that helps your immune system learn to fight a disease. 💉",
+  "split": "test"
+ },
+ {
+  "id": "T0133",
+  "lang": "en",
+  "query": "what's the definition of kindness",
+  "intent": "what_is_kindness",
+  "reference": "Kindness means being caring, generous and considerate toward others. 💛",
+  "split": "dev"
+ },
+ {
+  "id": "T0134",
+  "lang": "en",
+  "query": "what does a deadline actually mean",
+  "intent": "what_is_deadline",
+  "reference": "A deadline is the final time by which a task must be completed. ⏰",
+  "split": "test"
+ },
+ {
+  "id": "T0135",
+  "lang": "en",
+  "query": "what is a sunset exactly",
+  "intent": "what_is_sunset",
+  "reference": "A sunset is when the sun disappears below the horizon in the evening. 🌇",
+  "split": "dev"
+ },
+ {
+  "id": "T0136",
+  "lang": "id",
+  "query": "payung itu apa sih sebenarnya",
+  "intent": "what_is_umbrella",
+  "reference": "Payung adalah alat pelindung dari hujan atau panas yang bisa dilipat. ☂️",
+  "split": "dev"
+ },
+ {
+  "id": "T0137",
+  "lang": "id",
+  "query": "jelasin kulkas itu apa",
+  "intent": "what_is_refrigerator",
+  "reference": "Kulkas adalah alat dapur yang menjaga makanan tetap dingin dan awet. 🧊",
+  "split": "test"
+ },
+ {
+  "id": "T0138",
+  "lang": "id",
+  "query": "wifi tuh apa",
+  "intent": "what_is_wifi",
+  "reference": "Wi-Fi adalah teknologi nirkabel untuk menghubungkan perangkat ke internet tanpa kabel. 📶",
+  "split": "dev"
+ },
+ {
+  "id": "T0139",
+  "lang": "id",
+  "query": "paspor artinya apa",
+  "intent": "what_is_passport",
+  "reference": "Paspor adalah dokumen identitas resmi untuk bepergian ke luar negeri. 🛂",
+  "split": "test"
+ },
+ {
+  "id": "T0140",
+  "lang": "id",
+  "query": "gunung berapi tuh apa",
+  "intent": "what_is_volcano",
+  "reference": "Gunung berapi adalah gunung yang bisa mengeluarkan lava, abu, dan gas. 🌋",
+  "split": "dev"
+ },
+ {
+  "id": "T0141",
+  "lang": "id",
+  "query": "pelangi itu apa ya",
+  "intent": "what_is_rainbow",
+  "reference": "Pelangi adalah busur warna-warni yang muncul saat cahaya matahari dibiaskan oleh titik hujan. 🌈",
+  "split": "test"
+ },
+ {
+  "id": "T0142",
+  "lang": "id",
+  "query": "perpustakaan itu tempat apa",
+  "intent": "what_is_library",
+  "reference": "Perpustakaan adalah tempat untuk meminjam buku dan belajar. 📚",
+  "split": "dev"
+ },
+ {
+  "id": "T0143",
+  "lang": "id",
+  "query": "kata sandi maksudnya apa",
+  "intent": "what_is_password",
+  "reference": "Kata sandi adalah kode rahasia untuk melindungi akunmu. 🔐",
+  "split": "test"
+ },
+ {
+  "id": "T0144",
+  "lang": "id",
+  "query": "ransel itu barang apaan",
+  "intent": "what_is_backpack",
+  "reference": "Ransel adalah tas dengan dua tali yang dipakai di punggung. 🎒",
+  "split": "dev"
+ },
+ {
+  "id": "T0145",
+  "lang": "id",
+  "query": "gempa bumi itu kejadian apa",
+  "intent": "what_is_earthquake",
+  "reference": "Gempa bumi adalah getaran tanah yang terjadi tiba-tiba karena pergerakan di bawah permukaan bumi. 🌍",
+  "split": "test"
+ },
+ {
+  "id": "T0146",
+  "lang": "id",
+  "query": "chatbot itu sebenarnya apaan sih",
+  "intent": "what_is_chatbot",
+  "reference": "Chatbot adalah program yang dirancang untuk bercakap-cakap dengan manusia lewat teks. 🤖",
+  "split": "dev"
+ },
+ {
+  "id": "T0147",
+  "lang": "id",
+  "query": "vaksin itu apa dan gunanya buat apa",
+  "intent": "what_is_vaccine",
+  "reference": "Vaksin adalah obat yang membantu tubuh belajar melawan penyakit. 💉",
+  "split": "test"
+ },
+ {
+  "id": "T0148",
+  "lang": "id",
+  "query": "arti kebaikan apa",
+  "intent": "what_is_kindness",
+  "reference": "Kebaikan berarti bersikap peduli, murah hati, dan perhatian kepada orang lain. 💛",
+  "split": "dev"
+ },
+ {
+  "id": "T0149",
+  "lang": "id",
+  "query": "tenggat waktu itu maksudnya apa",
+  "intent": "what_is_deadline",
+  "reference": "Tenggat waktu adalah batas akhir untuk menyelesaikan suatu tugas. ⏰",
+  "split": "test"
+ },
+ {
+  "id": "T0150",
+  "lang": "id",
+  "query": "matahari terbenam itu peristiwa apa",
+  "intent": "what_is_sunset",
+  "reference": "Matahari terbenam adalah saat matahari menghilang di cakrawala pada sore hari. 🌇",
+  "split": "dev"
+ },
+ {
+  "id": "T0151",
+  "lang": "en",
+  "query": "solve the integral of x squared",
+  "intent": null,
+  "reference": "The integral of x² is x³/3 + C.",
+  "split": "dev"
+ },
+ {
+  "id": "T0152",
+  "lang": "en",
+  "query": "what is the derivative of sin x",
+  "intent": null,
+  "reference": "The derivative of sin x is cos x.",
+  "split": "test"
+ },
+ {
+  "id": "T0153",
+  "lang": "en",
+  "query": "explain quantum entanglement",
+  "intent": null,
+  "reference": "Quantum entanglement is a phenomenon where two particles share a linked state regardless of distance.",
+  "split": "dev"
+ },
+ {
+  "id": "T0154",
+  "lang": "en",
+  "query": "write a python function to sort a list",
+  "intent": null,
+  "reference": "You can use sorted(my_list) or my_list.sort() in Python.",
+  "split": "test"
+ },
+ {
+  "id": "T0155",
+  "lang": "en",
+  "query": "who won the 2018 world cup",
+  "intent": null,
+  "reference": "France won the 2018 FIFA World Cup.",
+  "split": "dev"
+ },
+ {
+  "id": "T0156",
+  "lang": "en",
+  "query": "what is the capital of australia",
+  "intent": null,
+  "reference": "The capital of Australia is Canberra.",
+  "split": "test"
+ },
+ {
+  "id": "T0157",
+  "lang": "en",
+  "query": "calculate log base 2 of 1024",
+  "intent": null,
+  "reference": "log₂(1024) = 10.",
+  "split": "dev"
+ },
+ {
+  "id": "T0158",
+  "lang": "en",
+  "query": "how does a neural network backpropagate",
+  "intent": null,
+  "reference": "Backpropagation computes gradients of the loss with respect to weights using the chain rule.",
+  "split": "test"
+ },
+ {
+  "id": "T0159",
+  "lang": "en",
+  "query": "translate this contract clause into french",
+  "intent": null,
+  "reference": "I'd need the clause text to translate it into French.",
+  "split": "dev"
+ },
+ {
+  "id": "T0160",
+  "lang": "en",
+  "query": "what is the current bitcoin price",
+  "intent": null,
+  "reference": "I don't have real-time data, so please check a financial website for the current price.",
+  "split": "test"
+ },
+ {
+  "id": "T0161",
+  "lang": "en",
+  "query": "explain dijkstra shortest path algorithm",
+  "intent": null,
+  "reference": "Dijkstra's algorithm finds the shortest path by repeatedly expanding the closest unvisited node.",
+  "split": "dev"
+ },
+ {
+  "id": "T0162",
+  "lang": "en",
+  "query": "give me the sql to join three tables",
+  "intent": null,
+  "reference": "Use SELECT ... FROM a JOIN b ON ... JOIN c ON ... to join three tables.",
+  "split": "test"
+ },
+ {
+  "id": "T0163",
+  "lang": "en",
+  "query": "what is the boiling point of mercury",
+  "intent": null,
+  "reference": "Mercury boils at about 356.7 °C.",
+  "split": "dev"
+ },
+ {
+  "id": "T0164",
+  "lang": "en",
+  "query": "summarize the french revolution",
+  "intent": null,
+  "reference": "The French Revolution (1789–1799) overthrew the monarchy and reshaped French society.",
+  "split": "test"
+ },
+ {
+  "id": "T0165",
+  "lang": "en",
+  "query": "configure nginx reverse proxy",
+  "intent": null,
+  "reference": "Add a server block with proxy_pass pointing to your backend.",
+  "split": "dev"
+ },
+ {
+  "id": "T0166",
+  "lang": "id",
+  "query": "hitung integral dari x kuadrat",
+  "intent": null,
+  "reference": "Integral dari x² adalah x³/3 + C.",
+  "split": "dev"
+ },
+ {
+  "id": "T0167",
+  "lang": "id",
+  "query": "turunan dari sin x berapa",
+  "intent": null,
+  "reference": "Turunan dari sin x adalah cos x.",
+  "split": "test"
+ },
+ {
+  "id": "T0168",
+  "lang": "id",
+  "query": "jelaskan algoritma dijkstra",
+  "intent": null,
+  "reference": "Algoritma Dijkstra mencari jalur terpendek dengan memperluas simpul terdekat secara bertahap.",
+  "split": "dev"
+ },
+ {
+  "id": "T0169",
+  "lang": "id",
+  "query": "buatkan kode python untuk sorting",
+  "intent": null,
+  "reference": "Kamu bisa memakai sorted(list) atau list.sort() di Python.",
+  "split": "test"
+ },
+ {
+  "id": "T0170",
+  "lang": "id",
+  "query": "siapa juara piala dunia 2018",
+  "intent": null,
+  "reference": "Prancis menjuarai Piala Dunia FIFA 2018.",
+  "split": "dev"
+ },
+ {
+  "id": "T0171",
+  "lang": "id",
+  "query": "ibu kota australia apa",
+  "intent": null,
+  "reference": "Ibu kota Australia adalah Canberra.",
+  "split": "test"
+ },
+ {
+  "id": "T0172",
+  "lang": "id",
+  "query": "berapa logaritma basis 2 dari 1024",
+  "intent": null,
+  "reference": "log₂(1024) = 10.",
+  "split": "dev"
+ },
+ {
+  "id": "T0173",
+  "lang": "id",
+  "query": "jelaskan cara kerja backpropagation",
+  "intent": null,
+  "reference": "Backpropagation menghitung gradien loss terhadap bobot dengan aturan rantai.",
+  "split": "test"
+ },
+ {
+  "id": "T0174",
+  "lang": "id",
+  "query": "terjemahkan pasal kontrak ini ke bahasa prancis",
+  "intent": null,
+  "reference": "Aku perlu teks pasalnya untuk menerjemahkannya.",
+  "split": "dev"
+ },
+ {
+  "id": "T0175",
+  "lang": "id",
+  "query": "harga bitcoin sekarang berapa",
+  "intent": null,
+  "reference": "Aku tidak punya data real-time, silakan cek situs keuangan.",
+  "split": "test"
+ },
+ {
+  "id": "T0176",
+  "lang": "id",
+  "query": "query sql untuk join tiga tabel",
+  "intent": null,
+  "reference": "Gunakan SELECT ... FROM a JOIN b ON ... JOIN c ON ... untuk menggabungkan tiga tabel.",
+  "split": "dev"
+ },
+ {
+  "id": "T0177",
+  "lang": "id",
+  "query": "titik didih raksa berapa derajat",
+  "intent": null,
+  "reference": "Raksa mendidih pada sekitar 356,7 °C.",
+  "split": "test"
+ },
+ {
+  "id": "T0178",
+  "lang": "id",
+  "query": "rangkum sejarah revolusi prancis",
+  "intent": null,
+  "reference": "Revolusi Prancis (1789–1799) menggulingkan monarki dan mengubah masyarakat Prancis.",
+  "split": "dev"
+ },
+ {
+  "id": "T0179",
+  "lang": "id",
+  "query": "konfigurasi reverse proxy nginx",
+  "intent": null,
+  "reference": "Tambahkan blok server dengan proxy_pass ke backend kamu.",
+  "split": "test"
+ },
+ {
+  "id": "T0180",
+  "lang": "id",
+  "query": "rumus fisika kuantum schrodinger",
+  "intent": null,
+  "reference": "Persamaan Schrödinger menggambarkan bagaimana fungsi gelombang sistem kuantum berubah terhadap waktu.",
+  "split": "dev"
+ }
+]
