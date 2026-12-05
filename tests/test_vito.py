@@ -174,3 +174,64 @@ def test_kb_question_with_filler_word_stays_in_kb(vito, state):
 
 def test_corpus_title_words_are_known_to_the_bot(vito):
     assert vito.bot.is_word("soekarno", "id") and vito.bot.is_word("kelelahan", "en")
+
+
+@pytest.fixture(scope="module")
+def topic_vito(tmp_path_factory):
+    """KB with a definition Intent and a chit-chat Intent whose patterns share words with factual questions."""
+    import copy
+
+    kb = copy.deepcopy(MINI_KB)
+    kb["intents"] += [
+        {**kb["intents"][0], "intent": "what_is_volcano",
+         "patterns": {"en": ["what is a volcano", "define volcano", "what's a volcano"],
+                      "id": ["apa itu gunung berapi", "gunung berapi itu apa"]},
+         "responses": {"en": ["A volcano is a mountain that can erupt."], "id": ["Gunung berapi bisa meletus."]}},
+        {**kb["intents"][0], "intent": "bot_location",
+         "patterns": {"en": ["where do you live", "where are you from", "where do you live now",
+                             "do you live in the mountains"],
+                      "id": ["kamu tinggal di mana", "kamu dari mana"]},
+         "responses": {"en": ["I live on a server."], "id": ["Aku tinggal di server."]}},
+        {**kb["intents"][0], "intent": "user_headache",
+         "patterns": {"en": ["my brain hurts", "my head hurts"], "id": ["kepalaku sakit", "otakku sakit"]},
+         "responses": {"en": ["Take a rest."], "id": ["Istirahat dulu ya."]}},
+    ]
+    for intent in kb["intents"][-3:]:
+        intent.update(context_set=None, context_required=None, follow_up={}, acknowledgments={}, responses_casual={})
+    directory = tmp_path_factory.mktemp("topic_corpus")
+    write_artifacts([
+        Passage(0, "Volcano", "u1", "en", "wikipedia",
+                "A volcano is a rupture in the crust of a planet. Volcanoes erupt when magma and gases escape "
+                "from the magma chamber below the surface."),
+        Passage(0, "Tiger", "u2", "en", "wikipedia",
+                "The tiger is the largest living cat species. Tigers live in forests and grasslands of Asia."),
+        Passage(0, "Pizza", "u3", "en", "wikipedia", "Pizza is an Italian dish of flattened dough with tomato."),
+        Passage(0, "Mountain", "u4", "en", "wikipedia",
+                "A mountain is an elevated portion of the crust, generally with steep sides; a volcano is one kind."),
+        Passage(0, "Brain", "u5", "en", "wikipedia",
+                "The brain is the organ that controls the nervous system and processes what the senses report."),
+    ], directory)
+    lexicon = LexiconGraph.from_seed(SEED)
+    bot = Chatbot(kb, NORM, Config(), lexicon=lexicon)
+    return Vito(bot, lexicon, Corpus.load(directory), FakeWiki(), RouterConfig(corpus_threshold=0.1))
+
+
+def test_entity_named_in_query_beats_unrelated_intent(topic_vito):
+    assert topic_vito.route("where do tigers live", ConversationState()) == "corpus"
+    assert topic_vito.route("where do you live", ConversationState()) == "kb"
+
+
+def test_how_question_about_defined_topic_goes_to_corpus(topic_vito):
+    assert topic_vito.route("why is a volcano dangerous", ConversationState()) == "corpus"
+    assert topic_vito.route("how big is a volcano", ConversationState()) == "corpus"
+    assert topic_vito.route("what is a volcano", ConversationState()) == "kb"
+    assert topic_vito.route("do you like pizza", ConversationState()) == "kb"   # chit-chat about a Corpus topic
+
+
+def test_generic_title_word_does_not_steal_a_definition_question(topic_vito):
+    """'Mountain' names only a generic word next to the Intent's own topic (volcano): the definition Intent stays."""
+    assert topic_vito.route("what kind of mountain is a volcano", ConversationState()) == "kb"
+
+
+def test_question_without_kb_match_uses_corpus_title_over_fallback(topic_vito):
+    assert topic_vito.route("what does the brain do", ConversationState()) == "corpus"

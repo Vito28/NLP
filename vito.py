@@ -31,6 +31,9 @@ QUESTION_WORDS = {
            "berapa", "jelaskan", "ceritakan", "sebutkan", "rangkum", "rangkumkan"},
     "en": {"what", "who", "whom", "whose", "when", "where", "why", "how", "which", "explain", "tell", "describe", "summarize", "summarise"},
 }
+# Kata tanya yang meminta lebih dari definisi; Intent what_is_* hanya menjawab "apa itu X".
+DEEP_QUESTION = {"id": {"siapa", "siapakah", "kapan", "dimana", "mana", "mengapa", "kenapa", "bagaimana", "berapa"},
+                 "en": {"who", "whom", "when", "where", "why", "how"}}
 FILLER = {"id": {"itu", "adalah", "ialah", "yang", "dong", "sih", "ya", "kah", "tentang", "dari", "di", "ke", "si", "sang"},
           "en": {"is", "are", "was", "were", "the", "a", "an", "of", "about", "me", "did", "does", "do", "to", "in"}}
 NO_BREAKDOWN = {"lexical": 0.0, "semantic": 0.0, "classifier": 0.0}
@@ -150,9 +153,9 @@ class Vito:
             replies = self.lexicon.opener_reply(opener, turn.lang)
             prefix = _with_name(self.bot._pick(replies, rng), state.user_name) + " " if replies else ""
         resolved = resolve_pronouns(self.bot.expand_slang(tokens, lang), state.last_topic)
-        resolved_text = " ".join(resolved)
-        unknown = self.bot.unknown_words(resolved_text, lang)
-        content = self.bot.preprocess(resolved_text, lang)["stems"]
+        content_text = " ".join(_topic(resolved))     # tanpa kata tanya/filler: "does" → "doe" bukan kata isi
+        unknown = self.bot.unknown_words(content_text, lang) if content_text else []
+        content = self.bot.preprocess(content_text, lang)["stems"] if content_text else []
         kb_is_weak = turn.intent is None or turn.score < self.router.kb_trust
         mostly_unknown = len(unknown) > len(content) / 2
         if is_factual(resolved, lang, unknown) and (kb_is_weak or mostly_unknown):
@@ -163,6 +166,13 @@ class Vito:
             factual.text = prefix + factual.text
             factual.candidates = turn.ranking
             return factual
+
+        if self._topic_overrides(turn, resolved, lang):
+            factual = self._factual(resolved, lang, state, dry_run)
+            if factual:
+                factual.text = prefix + factual.text
+                factual.candidates = turn.ranking
+                return factual
 
         if turn.intent:
             intent = self.bot.intent(turn.intent)
@@ -176,6 +186,31 @@ class Vito:
         if lexical:
             return lexical
         return self._fallback(query, state, rng, turn)
+
+    def _topic_overrides(self, turn, tokens: list[str], lang: str) -> bool:
+        """Pertanyaan yang menyebut judul Passage Corpus secara utuh dijawab dari Corpus bila:
+        tidak ada Intent yang cocok (lebih baik dari Fallback); Intent yang cocok tidak membahas judul itu
+        (A: "where do tigers live" → bot_location) — untuk Intent definisi what_is_* judul harus mencakup lebih
+        banyak kata Query daripada Intent-nya; atau pertanyaan siapa/kapan/mengapa/bagaimana tentang topik
+        Intent what_is_* (B). Hanya bila Corpus punya Passage di atas `corpus_threshold`."""
+        questions = QUESTION_WORDS["id"] | QUESTION_WORDS["en"]
+        if not any(t in questions for t in tokens):
+            return False
+        hits = self.corpus.search(" ".join(tokens), lang, k=1)
+        if not hits or hits[0][1] < self.router.corpus_threshold:
+            return False
+        title = set(self.bot.preprocess(hits[0][0].title, lang)["stems"])
+        content = set(self.bot.preprocess(" ".join(_topic(tokens)), lang)["stems"])
+        if not title or not title <= content:
+            return False
+        if turn.intent is None:
+            return True
+        covered = self.bot.intent_terms(turn.intent, turn.lang) & content
+        definition = turn.intent.startswith("what_is_")
+        if not title <= covered and (not definition or len(title) > len(covered)):
+            return True
+        deep = DEEP_QUESTION["id"] | DEEP_QUESTION["en"]
+        return definition and any(t in deep for t in tokens)
 
     def _fallback(self, query: str, state: ConversationState, rng, turn=None) -> Answer:
         turn = turn or self.bot.reply(query, state.session, rng)

@@ -297,6 +297,18 @@ class Chatbot:
         """Kata yang muncul di Pattern Knowledge Base (setelah ekspansi slang)."""
         return self._typo[lang].vocabulary
 
+    def intent_terms(self, intent: str, lang: str) -> set[str]:
+        """Stem (unigram) yang muncul di Pattern satu Intent: topik yang memang dijawab Intent itu."""
+        cache = self.__dict__.setdefault("_intent_terms", {})
+        if (intent, lang) not in cache:
+            index = self._index[lang]
+            i = index.intents.index(intent)
+            end = index.starts[i + 1] if i + 1 < len(index.starts) else index.patterns.shape[0]
+            columns = set(index.patterns[index.starts[i]:end].nonzero()[1])
+            cache[intent, lang] = {term for term, column in index.vectorizer.vocabulary_.items()
+                                   if column in columns and " " not in term}
+        return cache[intent, lang]
+
     def add_known_words(self, words) -> None:
         """Tambah kata nyata (mis. kata judul Corpus) yang tidak boleh diubah oleh koreksi typo."""
         self._known_words.update(w.lower() for w in words)
