@@ -228,6 +228,7 @@ class Chatbot:
             self._typo[lang] = TypoCorrector(vocab)
             self._synonyms[lang] = self._build_synonyms(synonym_tables[lang], lang)
         self._negations = {lang: self.lexicon.negations(lang) for lang in LANGS}
+        self._known_words: set[str] = set()   # kata nyata di luar KB (judul Corpus); tidak dikoreksi typo
 
         # "Training": bangun index BoW per bahasa dari Pattern Knowledge Base.
         self._intents = {intent["intent"]: intent for intent in kb["intents"]}
@@ -295,6 +296,19 @@ class Chatbot:
     def vocabulary(self, lang: str) -> set[str]:
         """Kata yang muncul di Pattern Knowledge Base (setelah ekspansi slang)."""
         return self._typo[lang].vocabulary
+
+    def add_known_words(self, words) -> None:
+        """Tambah kata nyata (mis. kata judul Corpus) yang tidak boleh diubah oleh koreksi typo."""
+        self._known_words.update(w.lower() for w in words)
+
+    def is_word(self, token: str, lang: str) -> bool:
+        """Kata nyata menurut Lexicon Graph (bahasa `lang`) atau kata yang didaftarkan (semua bahasa); bentuk jamak EN dicek lewat bentuk tunggalnya."""
+        forms = [token]
+        if lang == "en" and token.endswith("s") and len(token) > 3:
+            forms += [token[:-3] + "y"] if token.endswith("ies") else []
+            forms += [token[:-2]] if token.endswith("es") else []
+            forms.append(token[:-1])
+        return any(f in self._known_words or self.lexicon.has_word(f, lang) for f in forms)
 
     def expand_slang(self, tokens: list[str], lang: str) -> list[str]:
         return self._expand_slang(tokens, lang)
@@ -522,7 +536,7 @@ class Chatbot:
                 squashed = re.sub(r"(.)\1+", r"\1", token)  # "hii" → "hi" (dipakai hanya jika dikenal)
                 if squashed in slang or squashed in typo.vocabulary:
                     token = squashed
-                else:
+                elif not self.is_word(token, lang):   # nama/kata nyata ("paris", "darah") bukan typo
                     token = typo.correct(token)
             words.extend(slang.get(token, token).split())
         return self._apply_synonyms(words, lang)

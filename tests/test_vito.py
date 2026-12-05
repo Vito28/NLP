@@ -170,3 +170,7 @@ def test_is_factual():
 
 def test_kb_question_with_filler_word_stays_in_kb(vito, state):
     assert vito.route("apa kabar sebenarnya?", state) == "kb"
+
+
+def test_corpus_title_words_are_known_to_the_bot(vito):
+    assert vito.bot.is_word("soekarno", "id") and vito.bot.is_word("kelelahan", "en")

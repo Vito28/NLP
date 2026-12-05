@@ -84,6 +84,22 @@ def test_known_words_are_not_typo_corrected(bot):
     assert bot.preprocess("good", "en")["normalized"] == ["good"]
 
 
+def test_dictionary_words_are_not_typo_corrected():
+    """A real word (Lexicon form or Corpus title word) is kept, also in plural; only non-words get corrected."""
+    from lexicon import LexiconGraph
+
+    seed = json.loads((ROOT / "data/lexicon_seed.json").read_text(encoding="utf-8"))
+    fresh = Chatbot(MINI_KB, NORM, Config(), lexicon=LexiconGraph.from_seed(seed))
+    assert fresh.preprocess("plaza", "en")["normalized"] == ["pizza"]
+    fresh.add_known_words({"plaza"})
+    assert fresh.preprocess("plaza", "en")["normalized"] == ["plaza"]
+    assert fresh.preprocess("plazas", "en")["normalized"] == ["plazas"]
+    assert fresh.preprocess("piza", "en")["normalized"] == ["pizza"]
+    fresh.lexicon.has_word = lambda word, lang: word == "thane" and lang == "en"
+    assert fresh.preprocess("thane", "en")["normalized"] == ["thane"]
+    assert fresh.is_word("plaza", "en") and not fresh.is_word("piza", "en")
+
+
 def test_stems_are_produced_per_language(bot):
     assert bot.preprocess("i am doing great", "en")["stems"][-1] == "great"
     assert bot.preprocess("makanan", "id")["stems"] == ["makan"]

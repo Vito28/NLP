@@ -297,6 +297,13 @@ class LexiconGraph:
         """"santai" bila ada token ber-register slang/singkatan/santai, selain itu "formal"."""
         return "santai" if any(t in self._casual[lang] for t in tokens) else "formal"
 
+    def has_word(self, text: str, lang: str) -> bool:
+        """Apakah `text` adalah form yang dikenal (seed, WordNet, Wordnet Bahasa, KBBI) dalam bahasa `lang`."""
+        cache = self.__dict__.setdefault("_has_word_cache", {})
+        if (text, lang) not in cache:
+            cache[text, lang] = bool(self._query("SELECT 1 FROM form WHERE text=? AND lang=? LIMIT 1", (text, lang)))
+        return cache[text, lang]
+
     def seed_forms(self) -> set[str]:
         """Semua teks form seed (slang, singkatan, sinonim) — kata yang pasti bukan nama orang."""
         if not hasattr(self, "_seed_form_set"):

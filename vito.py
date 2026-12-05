@@ -87,6 +87,7 @@ class Vito:
     def __init__(self, bot: Chatbot, lexicon: LexiconGraph, corpus: Corpus, wiki: WikipediaClient | None,
                  router: RouterConfig = RouterConfig()):
         self.bot, self.lexicon, self.corpus, self.wiki, self.router = bot, lexicon, corpus, wiki, router
+        bot.add_known_words(corpus.title_words())
 
     @classmethod
     def load(cls, data_dir: Path = DATA, wiki: WikipediaClient | None = None) -> "Vito":

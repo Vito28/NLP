@@ -98,3 +98,8 @@ def test_opener_reply(seed_lex):
 def test_register(seed_lex):
     assert seed_lex.register(["gw", "cape", "bgt"], "id") == "santai"
     assert seed_lex.register(["saya", "lelah"], "id") == "formal"
+
+
+def test_has_word(seed_lex):
+    assert seed_lex.has_word("aja", "id") and seed_lex.has_word("btw", "en")
+    assert not seed_lex.has_word("aja", "en") and not seed_lex.has_word("xqzvw", "id")

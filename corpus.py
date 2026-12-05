@@ -168,6 +168,14 @@ class Corpus:
             rows = self._db.execute("SELECT * FROM passage WHERE lang=? ORDER BY id", (lang,)).fetchall()
         return [Passage(*row) for row in rows]
 
+    def title_words(self) -> set[str]:
+        """Kata (huruf kecil) dari semua judul Passage, untuk melindungi nama dari koreksi typo."""
+        if self._db is None:
+            return set()
+        with self._lock:
+            titles = self._db.execute("SELECT DISTINCT title FROM passage").fetchall()
+        return {word for (title,) in titles for word in re.findall(r"[^\W\d_]+", title.lower())}
+
     def kbbi(self, lemma: str) -> Passage | None:
         if self._db is None:
             return None
