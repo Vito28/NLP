@@ -98,6 +98,23 @@ def best_sentences(passage: Passage, query: str, n: int = 2, skip: int = 0) -> t
     return [sentences[i] for i in chosen], float(max((scores[i] for i in chosen), default=0.0))
 
 
+TITLE_WEIGHT = 1.0   # bobot kecocokan topik Query dengan judul Passage (char_wb 3–5), dipilih di Dev Set
+
+
+def _title_index(connection: sqlite3.Connection, lang: str, rows: np.ndarray) -> tuple:
+    """TF-IDF char_wb 3–5 atas judul unik satu bahasa + peta baris matriks → judul (-1 = tanpa judul)."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+
+    title_of = dict(connection.execute("SELECT id, title FROM passage WHERE lang=?", (lang,)).fetchall())
+    titles = sorted(set(title_of.values()))
+    if not titles:
+        return ()
+    position = {title: i for i, title in enumerate(titles)}
+    row_title = np.array([position.get(title_of.get(int(r)), -1) for r in rows], dtype=np.int64)
+    vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, dtype=np.float32)
+    return vectorizer, vectorizer.fit_transform(titles), row_title
+
+
 class Corpus:
     """Artefak corpus_build.py yang dimuat ke memori; Corpus kosong bila artefak belum ada."""
 
@@ -129,6 +146,9 @@ class Corpus:
                 index[lang] = (joblib.load(files[0]), scipy.sparse.load_npz(files[1]).tocsr(), np.load(files[2]))
         database = self.directory / "passages.sqlite"
         connection = sqlite3.connect(database, check_same_thread=False) if database.exists() else None
+        if connection is not None:
+            for lang, (vectorizer, matrix, rows) in index.items():
+                index[lang] = (vectorizer, matrix, rows, *_title_index(connection, lang, rows))
         with self._lock:
             if self._db is not None:
                 self._db.close()
@@ -151,11 +171,15 @@ class Corpus:
     def search(self, query: str, lang: str, k: int = 5) -> list[tuple[Passage, float]]:
         if lang not in self._index:
             return []
-        vectorizer, matrix, rows = self._index[lang]
-        query_vector = vectorizer.transform([query])
-        if query_vector.nnz == 0:
-            return []
-        scores = (matrix @ query_vector.T).toarray().ravel()
+        vectorizer, matrix, rows, *titles = self._index[lang]
+        scores = (matrix @ vectorizer.transform([query]).T).toarray().ravel()
+        if titles:
+            title_vectorizer, title_matrix, row_title = titles
+            topic = " ".join(w for w in re.findall(r"[^\W\d_]+", query.lower()) if w not in _skip_words()[lang])
+            if topic:
+                title_scores = np.append((title_matrix @ title_vectorizer.transform([topic]).T).toarray().ravel(), 0.0)
+                # Judul hanya menguatkan Passage yang teksnya sudah cocok: kemiripan huruf judul saja bukan bukti topik.
+                scores = np.where(scores > 0, (scores + TITLE_WEIGHT * title_scores[row_title]) / (1 + TITLE_WEIGHT), 0.0)
         top = [i for i in np.argsort(-scores, kind="stable")[:k] if scores[i] > 0]
         passages = self._passages([int(rows[i]) for i in top])
         return [(passages[int(rows[i])], float(min(scores[i], 1.0))) for i in top if int(rows[i]) in passages]

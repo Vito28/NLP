@@ -155,3 +155,23 @@ def test_get_json_backs_off_on_429(monkeypatch):
     monkeypatch.setattr(corpus_build.time, "sleep", sleeps.append)
     assert corpus_build.get_json("https://x", {}) == {"ok": True}      # 8 × 429 is not fatal
     assert corpus_build._pace["pause"] > corpus_build.PAUSE             # pacing slowed down
+
+
+def test_search_prefers_passage_whose_title_is_the_topic(tmp_path):
+    """'what is a cat' → the 'Cat' article, not an article that merely repeats the word more often."""
+    passages = [
+        Passage(0, "Felidae", "u1", "en", "wikipedia",
+                "Felidae is the family of cats. Every cat in the cat family, from the domestic cat to the lion, "
+                "is a carnivore; a cat hunts."),
+        Passage(0, "Cat", "u2", "en", "wikipedia",
+                "The cat is a small domesticated carnivorous mammal kept as a pet in many homes around the world."),
+        Passage(0, "Dog", "u3", "en", "wikipedia",
+                "The dog is a domesticated descendant of the wolf, kept as a pet and for work."),
+    ]
+    write_artifacts(passages, tmp_path)
+    corpus = Corpus.load(tmp_path)
+    hits = corpus.search("what is a cat", "en")
+    assert hits[0][0].title == "Cat"
+    assert 0 < hits[0][1] <= 1
+    assert corpus.search("tell me about cats", "en")[0][0].title == "Cat"     # plural still matches the title
+    assert corpus.search("who invented the catapult", "en") == []             # a title that only looks alike is no hit
