@@ -2088,12 +2088,12 @@
    },
    "responses": {
     "en": [
-     "What a lovely name! 😊 Nice to meet you.",
-     "Great name! 😊 It's a pleasure to meet you."
+     "Hi {user_name}, nice to meet you! 😊 I'm Vito.",
+     "What a lovely name! 😊 Nice to meet you, I'm Vito."
     ],
     "id": [
-     "Nama yang bagus! 😊 Senang berkenalan denganmu.",
-     "Nama yang keren! 😊 Senang kenal kamu."
+     "Hai {user_name}, salam kenal! 😊 Perkenalkan, aku Vito.",
+     "Nama yang bagus! 😊 Salam kenal, aku Vito."
     ]
    },
    "acknowledgments": {
@@ -2136,12 +2136,12 @@
    },
    "responses": {
     "en": [
-     "I don't keep memories between chats, so every conversation is a fresh start! 😊",
-     "I can't remember past chats, but I'm happy to get to know you again! 😊"
+     "Of course! Your name is {user_name} 😊",
+     "I don't think you've told me your name yet 😊"
     ],
     "id": [
-     "Aku tidak menyimpan ingatan antar obrolan, jadi setiap obrolan adalah awal baru! 😊",
-     "Aku tidak bisa mengingat obrolan sebelumnya, tapi aku senang berkenalan lagi! 😊"
+     "Tentu! Nama kamu {user_name} 😊",
+     "Kamu belum kasih tahu namamu 😊"
     ]
    },
    "acknowledgments": {
@@ -2150,10 +2150,12 @@
    },
    "follow_up": {
     "en": [
+     "Anything I can help you with, {user_name}?",
      "What's your name?"
     ],
     "id": [
-     "Nama kamu siapa?"
+     "Ada yang bisa aku bantu, {user_name}?",
+     "Siapa namamu?"
     ]
    },
    "context_set": "awaiting_user_name",
