@@ -297,6 +297,12 @@ class LexiconGraph:
         """"santai" bila ada token ber-register slang/singkatan/santai, selain itu "formal"."""
         return "santai" if any(t in self._casual[lang] for t in tokens) else "formal"
 
+    def seed_forms(self) -> set[str]:
+        """Semua teks form seed (slang, singkatan, sinonim) — kata yang pasti bukan nama orang."""
+        if not hasattr(self, "_seed_form_set"):
+            self._seed_form_set = {t for (t,) in self._query("SELECT text FROM form WHERE source='seed'")}
+        return self._seed_form_set
+
     def negations(self, lang: str) -> set[str]:
         return set(self._meta.get(f"negations_{lang}", []))
 

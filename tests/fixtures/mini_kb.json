@@ -398,11 +398,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info about beating tiredness?"
+    ],
+    "id": [
+     "Mau aku carikan info soal mengatasi kelelahan?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Fatigue",
+    "id": "Kelelahan"
+   }
   },
   {
    "id": "M_KNOWME",

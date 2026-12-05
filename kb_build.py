@@ -92,6 +92,10 @@ def validate_kb(kb: dict) -> list[str]:
                 if not intent.get(key, {}).get(lang):
                     errors.append(f"{name}: missing {key}.{lang}")
 
+        query = intent.get("search_query")
+        if query is not None and not all(query.get(lang) for lang in LANGS):
+            errors.append(f"{name}: search_query needs en and id")
+
         required = intent.get("context_required")
         if required and required not in context_sets:
             errors.append(f"{name}: unknown context {required!r}")

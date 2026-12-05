@@ -280,6 +280,28 @@ class Chatbot:
         text = self._compose(intent, lang, rng, register, slots or {})
         return Turn(text, best_intent, lang, best_score, ranking, breakdown)
 
+    def tokens(self, text: str) -> list[str]:
+        """Token Query setelah dibersihkan (huruf kecil, emoji sapaan → token), sebelum normalisasi."""
+        return self._tokenize(self._clean(text))
+
+    def fallback_text(self, lang: str, rng: random.Random | None = None) -> str:
+        return self._pick(self.kb["fallback"][lang], rng)
+
+    def vocabulary(self, lang: str) -> set[str]:
+        """Kata yang muncul di Pattern Knowledge Base (setelah ekspansi slang)."""
+        return self._typo[lang].vocabulary
+
+    def expand_slang(self, tokens: list[str], lang: str) -> list[str]:
+        return self._expand_slang(tokens, lang)
+
+    def respond(self, intent_name: str, lang: str, rng: random.Random | None = None,
+                register: str = "formal", slots: dict[str, str] | None = None) -> str:
+        """Reply sebuah Intent tanpa pencocokan (dipakai saat nama ditangkap dari jawaban satu kata)."""
+        return self._compose(self._intents[intent_name], lang, rng, register, slots or {})
+
+    def intent(self, name: str) -> dict:
+        return self._intents[name]
+
     def _advance_contexts(self, session: Session, chosen: dict | None) -> None:
         """Satu giliran berlalu: Context berkurang, yang terjawab dihapus, Follow-up baru diaktifkan."""
         session.contexts = {name: left - 1 for name, left in session.contexts.items() if left > 1}

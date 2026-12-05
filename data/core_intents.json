@@ -1464,10 +1464,10 @@
    },
    "follow_up": {
     "en": [
-     "Can you take a break soon?"
+     "Want me to look up some info about beating tiredness?"
     ],
     "id": [
-     "Bisa istirahat sebentar?"
+     "Mau aku carikan info soal mengatasi kelelahan?"
     ]
    },
    "context_set": null,
@@ -1481,6 +1481,10 @@
      "Wah capek bgt ya 😅 Rebahan dulu gih.",
      "Duh, kayaknya butuh rebahan nih 😅 Istirahat dulu ya."
     ]
+   },
+   "search_query": {
+    "en": "Fatigue",
+    "id": "Kelelahan"
    }
   },
   {
@@ -1523,8 +1527,12 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info that might help you feel better?"
+    ],
+    "id": [
+     "Mau aku carikan info yang bisa bantu kamu cepat pulih?"
+    ]
    },
    "context_set": null,
    "context_required": "awaiting_user_condition",
@@ -1537,6 +1545,10 @@
      "Yah sakit 🤒 Gws ya, banyakin minum air.",
      "Duh, cepet sembuh ya 🤒 Jangan lupa istirahat."
     ]
+   },
+   "search_query": {
+    "en": "Common cold",
+    "id": "Selesma"
    }
   },
   {
@@ -4738,11 +4750,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info about sleeping better?"
+    ],
+    "id": [
+     "Mau aku carikan info soal susah tidur?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Insomnia",
+    "id": "Insomnia"
+   }
   },
   {
    "id": "C098",
@@ -5674,11 +5694,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up something about motivation?"
+    ],
+    "id": [
+     "Mau aku carikan info soal motivasi?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Motivation",
+    "id": "Motivasi"
+   }
   },
   {
    "id": "C119",
@@ -5716,11 +5744,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info about focus?"
+    ],
+    "id": [
+     "Mau aku carikan info soal konsentrasi?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Attention",
+    "id": "Konsentrasi"
+   }
   },
   {
    "id": "C120",
@@ -6066,11 +6102,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info about procrastination?"
+    ],
+    "id": [
+     "Mau aku carikan info soal menunda-nunda pekerjaan?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Procrastination",
+    "id": "Prokrastinasi"
+   }
   },
   {
    "id": "C128",
@@ -7634,11 +7678,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info about healthy eating?"
+    ],
+    "id": [
+     "Mau aku carikan info soal pola makan sehat?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Healthy diet",
+    "id": "Diet sehat"
+   }
   },
   {
    "id": "C165",
@@ -7874,11 +7926,19 @@
     "id": []
    },
    "follow_up": {
-    "en": [],
-    "id": []
+    "en": [
+     "Want me to look up some info about headaches?"
+    ],
+    "id": [
+     "Mau aku carikan info soal sakit kepala?"
+    ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "search_query": {
+    "en": "Headache",
+    "id": "Sakit kepala"
+   }
   },
   {
    "id": "C171",
