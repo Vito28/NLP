@@ -13,6 +13,7 @@ from __future__ import annotations
 import copy
 import json
 import random
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -34,6 +35,12 @@ QUESTION_WORDS = {
 # Kata tanya yang meminta lebih dari definisi; Intent what_is_* hanya menjawab "apa itu X".
 DEEP_QUESTION = {"id": {"siapa", "siapakah", "kapan", "dimana", "mana", "mengapa", "kenapa", "bagaimana", "berapa"},
                  "en": {"who", "whom", "when", "where", "why", "how"}}
+# Query tentang pengguna/bot sendiri ("how is your family", "bagaimana keluargamu") tetap urusan KB.
+PERSONAL = {"id": {"aku", "saya", "gue", "gw", "gua"},
+            "en": {"your", "yours", "yourself", "my", "mine", "myself", "i", "me", "im", "i'm"}}
+NAME_INTENTS = {"user_tells_name", "do_you_know_me"}
+STRONG_KB = 0.7      # Intent sekuat ini menang atas Lexical Query ("apa arti hidup"); Lexical Query asli di Dev ≤ 0.66
+WEB_BUDGET = 8.0     # detik untuk seluruh pencarian Wikipedia live dalam satu Reply
 FILLER = {"id": {"itu", "adalah", "ialah", "yang", "dong", "sih", "ya", "kah", "tentang", "dari", "di", "ke", "si", "sang"},
           "en": {"is", "are", "was", "were", "the", "a", "an", "of", "about", "me", "did", "does", "do", "to", "in"}}
 NO_BREAKDOWN = {"lexical": 0.0, "semantic": 0.0, "classifier": 0.0}
@@ -128,9 +135,9 @@ class Vito:
             if answer:
                 return answer
 
-        name = extract_name(query, self.lexicon.seed_forms())
+        name = extract_name(query, self.lexicon.seed_forms(), is_word=self._is_ordinary_word)
         if not name and state.user_name is None and "awaiting_user_name" in state.session.contexts:
-            name = self._bare_name(tokens)
+            name = self._bare_name(query, tokens, state)
             if name:
                 state.user_name = name
                 state.session.contexts.pop("awaiting_user_name", None)
@@ -140,26 +147,31 @@ class Vito:
             state.user_name = name
 
         lexical = self._lexical(query, lang, state, before_kb=True)
-        if lexical:
+        if lexical and not self._kb_is_strong(query, state):
             return lexical
 
         opener, rest = self.lexicon.split_opener(tokens, lang)
         state.register = self.lexicon.register(tokens, lang)
         slots = {"user_name": state.user_name} if state.user_name else {}
+        # Salinan Session: bila jawaban KB tidak dipakai, Context dari Intent itu tidak boleh ikut aktif.
+        untouched = copy.deepcopy(state.session)
         turn = self.bot.reply(" ".join(rest) if opener else query, state.session, rng,
                               register=state.register, slots=slots)
         prefix = ""
         if opener and not (turn.intent or "").startswith("greeting"):
             replies = self.lexicon.opener_reply(opener, turn.lang)
             prefix = _with_name(self.bot._pick(replies, rng), state.user_name) + " " if replies else ""
-        resolved = resolve_pronouns(self.bot.expand_slang(tokens, lang), state.last_topic)
-        content_text = " ".join(_topic(resolved))     # tanpa kata tanya/filler: "does" → "doe" bukan kata isi
-        unknown = self.bot.unknown_words(content_text, lang) if content_text else []
-        content = self.bot.preprocess(content_text, lang)["stems"] if content_text else []
+        # Kata ganti → topik terakhir hanya untuk Query yang sudah faktual ("kapan dia lahir"); keputusan
+        # "apakah KB dilewati" memakai Query apa adanya, supaya "how is it going" tetap obrolan.
+        plain = self.bot.expand_slang(tokens, lang)
+        resolved = resolve_pronouns(plain, state.last_topic)
+        unknown = self._unknown(resolved, lang)
+        plain_unknown, plain_content = self._unknown(plain, lang), self._content(plain, lang)
         kb_is_weak = turn.intent is None or turn.score < self.router.kb_trust
-        mostly_unknown = len(unknown) > len(content) / 2
+        mostly_unknown = len(plain_unknown) > len(plain_content) / 2
         if is_factual(resolved, lang, unknown) and (kb_is_weak or mostly_unknown):
             # Kecocokan KB pada Query faktual hanya bertumpu pada kata tanya ("siapa …" → bot_name): jangan dipakai.
+            state.session = untouched
             factual = self._factual(resolved, lang, state, dry_run)
             if not factual:
                 return self._fallback(query, state, rng, turn)
@@ -167,9 +179,10 @@ class Vito:
             factual.candidates = turn.ranking
             return factual
 
-        if self._topic_overrides(turn, resolved, lang):
-            factual = self._factual(resolved, lang, state, dry_run)
+        if self._topic_overrides(turn, plain, lang):
+            factual = self._factual(plain, lang, state, dry_run)
             if factual:
+                state.session = untouched
                 factual.text = prefix + factual.text
                 factual.candidates = turn.ranking
                 return factual
@@ -194,7 +207,7 @@ class Vito:
         banyak kata Query daripada Intent-nya; atau pertanyaan siapa/kapan/mengapa/bagaimana tentang topik
         Intent what_is_* (B). Hanya bila Corpus punya Passage di atas `corpus_threshold`."""
         questions = QUESTION_WORDS["id"] | QUESTION_WORDS["en"]
-        if not any(t in questions for t in tokens):
+        if not any(t in questions for t in tokens) or self._is_personal(tokens):
             return False
         hits = self.corpus.search(" ".join(tokens), lang, k=1)
         if not hits or hits[0][1] < self.router.corpus_threshold:
@@ -222,13 +235,42 @@ class Vito:
         words = self.lexicon.yes_words("id") | self.lexicon.yes_words("en")
         return len(tokens) <= 4 and (" ".join(tokens) in words or all(t in words for t in tokens))
 
-    def _bare_name(self, tokens: list[str]) -> str | None:
+    def _bare_name(self, query: str, tokens: list[str], state: ConversationState) -> str | None:
+        """Jawaban satu-dua kata atas "siapa namamu?": bukan kata tanya/seed/ya/tidak, dan KB tidak yakin
+        bahwa itu Intent lain ("haha", "good morning", "apa kabar")."""
         if not 1 <= len(tokens) <= 2 or not all(t.isalpha() for t in tokens):
             return None
-        forms = self.lexicon.seed_forms() | self.lexicon.yes_words("id") | self.lexicon.yes_words("en")
-        if any(t in forms or t in self.lexicon.negations("id") | self.lexicon.negations("en") for t in tokens):
+        forms = (self.lexicon.seed_forms() | self.lexicon.yes_words("id") | self.lexicon.yes_words("en")
+                 | self.lexicon.negations("id") | self.lexicon.negations("en")
+                 | QUESTION_WORDS["id"] | QUESTION_WORDS["en"])
+        if any(t in forms for t in tokens):
+            return None
+        probe = self.bot.reply(query, copy.deepcopy(state.session), None)
+        if probe.intent and probe.intent not in NAME_INTENTS and probe.score >= self.router.kb_trust:
             return None
         return " ".join(t.capitalize() for t in tokens)
+
+    def _is_ordinary_word(self, word: str) -> bool:
+        word = word.lower()
+        return any(word in self.bot.vocabulary(lang) or self.lexicon.has_word(word, lang) for lang in LANGS)
+
+    def _is_personal(self, tokens: list[str]) -> bool:
+        """Menyebut pengguna/bot: "your", "my", "aku", atau akhiran -mu/-ku pada kata yang dikenal ("keluargamu")."""
+        if any(t in PERSONAL["id"] | PERSONAL["en"] for t in tokens):
+            return True
+        return any(len(t) > 4 and t[-2:] in ("mu", "ku") and self.lexicon.has_word(t[:-2], "id") for t in tokens)
+
+    def _kb_is_strong(self, query: str, state: ConversationState) -> bool:
+        probe = self.bot.reply(query, copy.deepcopy(state.session), None)
+        return bool(probe.intent) and probe.score >= STRONG_KB
+
+    def _unknown(self, tokens: list[str], lang: str) -> list[str]:
+        text = " ".join(_topic(tokens))           # tanpa kata tanya/filler: "does" → "doe" bukan kata isi
+        return self.bot.unknown_words(text, lang) if text else []
+
+    def _content(self, tokens: list[str], lang: str) -> list[str]:
+        text = " ".join(_topic(tokens))
+        return self.bot.preprocess(text, lang)["stems"] if text else []
 
     def _lexical(self, query: str, lang: str, state: ConversationState, before_kb: bool) -> Answer | None:
         for query_lang in (lang, "en" if lang == "id" else "id"):
@@ -246,12 +288,17 @@ class Vito:
 
     # ------------------------------------------------------------------- factual
 
-    def _factual(self, tokens: list[str], lang: str, state: ConversationState, dry_run: bool) -> Answer | None:
+    def _factual(self, tokens: list[str], lang: str, state: ConversationState, dry_run: bool,
+                 exact_title: str | None = None) -> Answer | None:
+        """KBBI → Corpus → web. `exact_title` (topik yang ditawarkan KB): Corpus hanya dipakai bila ada Passage
+        berjudul persis itu; "Fatigue (material)" bukan "Fatigue" yang ditawarkan."""
         topic = _topic(tokens)
         query = " ".join(tokens)
         if len(topic) == 1 and (entry := self.corpus.kbbi(topic[0])):
             return self._extractive(entry, query, lang, state, kind="kbbi", score=1.0)
         hits = self.corpus.search(query, lang)
+        if exact_title:
+            hits = [hit for hit in hits if hit[0].title.lower() == exact_title.lower()]
         if hits and hits[0][1] >= self.router.corpus_threshold:
             return self._extractive(hits[0][0], query, lang, state, kind="corpus", score=hits[0][1])
         if dry_run:
@@ -263,7 +310,10 @@ class Vito:
             return None
         other = "en" if lang == "id" else "id"
         translated = " ".join(self.lexicon.translate(w, lang, other) or w for w in topic.split())
+        start = time.monotonic()
         for search_lang, search_text in ((lang, topic), (other, translated)):
+            if time.monotonic() - start >= WEB_BUDGET:    # Wikipedia lambat: jangan tunggu bahasa kedua
+                break
             passages = self.wiki.search(search_text, search_lang)
             ranked = sorted(((best_sentences(p, f"{search_text} {query}")[1], i, p) for i, p in enumerate(passages)),
                             key=lambda item: (-item[0], item[1]))
@@ -290,7 +340,7 @@ class Vito:
     def _resume(self, pending: dict, lang: str, state: ConversationState, dry_run: bool) -> Answer | None:
         if pending.get("kind") == "search":
             query = pending["query"].get(lang) or next(iter(pending["query"].values()))
-            return self._factual(query.lower().split(), lang, state, dry_run)
+            return self._factual(query.lower().split(), lang, state, dry_run, exact_title=query)
         if pending.get("kind") == "more":
             passage = Passage(**pending["passage"])
             used = int(pending.get("used", 0))

@@ -200,6 +200,7 @@ def _train_classifier(kind: str, matrix, labels: list[int]):
 # ======================================================================= the chatbot
 
 class Chatbot:
+    signal_cache_limit = 5_000    # skor mentah per (bahasa, Query); dikosongkan saat penuh
     def __init__(self, kb: dict, normalization: dict, config: Config = Config(), lexicon: LexiconGraph | None = None):
         self.config = config
         self.kb = kb
@@ -365,8 +366,9 @@ class Chatbot:
         signals = self._signal_cache.get(key)
         if signals is None:
             signals = self._signal_scores(index, self._vectors(index, self.preprocess(query, lang)))
-            if len(self._signal_cache) < 50_000:
-                self._signal_cache[key] = signals
+            if len(self._signal_cache) >= self.signal_cache_limit:
+                self._signal_cache.clear()
+            self._signal_cache[key] = signals
         scores, lexical, semantic, probabilities = self._combine(*signals)
         if contexts:
             # Intent yang menjawab Follow-up yang sedang aktif mendapat tambahan skor.
@@ -588,7 +590,7 @@ def _make_stemmers():
     dictionary = indonesian.dictionary if hasattr(indonesian, "dictionary") else indonesian.delegatedStemmer.dictionary
     dictionary.words = set(dictionary.words)      # Sastrawi menyimpan kamus sebagai list: `in` jadi O(n)
 
-    @lru_cache(maxsize=None)
+    @lru_cache(maxsize=200_000)
     def stem(lang: str, word: str) -> str:
         if word.startswith("emo_") or not word.isalpha():
             return word

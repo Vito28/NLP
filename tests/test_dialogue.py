@@ -64,3 +64,14 @@ def test_purge(tmp_path):
         db.execute("UPDATE conversation SET updated_at=? WHERE id=?", (time.time() - 31 * 86400, old))
     assert store.purge(30) == 1
     assert store.turns(old) == [] and store.load(fresh).user_name == fresh
+
+
+def test_extract_name_rejects_everyday_phrases():
+    words = {"maybe", "later", "tomorrow", "nanti", "very", "long", "susah"}.__contains__
+    for text in ("call me maybe", "call me later", "can you call me tomorrow", "i like the song call me maybe",
+                 "panggil aku nanti ya", "nama saya susah dieja", "my name is very long"):
+        assert extract_name(text, is_word=words) is None, text
+    assert extract_name("call me hope", is_word={"hope"}.__contains__) is None
+    assert extract_name("call me Hope", is_word={"hope"}.__contains__) == "Hope"   # capitalised: the user means it
+    assert extract_name("my name is delvin", is_word=words) == "Delvin"
+    assert extract_name("Nama saya Delvin", is_word=words) == "Delvin"

@@ -300,9 +300,13 @@
     addUser(text);
     var typing = addTyping();
     var isNew = !current;
+    // Batas tunggu: server yang macet (mis. Wikipedia lambat) tidak boleh membuat UI menunggu selamanya.
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
     fetch("/api/chat", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ conversation_id: current, message: text }),
+      signal: controller ? controller.signal : undefined,
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -313,6 +317,7 @@
     }).catch(function () {
       typing.querySelector(".reply").textContent = "Maaf, koneksi ke server terputus. Coba lagi ya.";
     }).finally(function () {
+      if (timer) clearTimeout(timer);
       busy = false;
       updateSend();
       els.input.focus();

@@ -22,6 +22,7 @@ WORD_RELATIONS = ("synonym", "antonym", "hyponym", "hypernym", "meronym")
 
 
 class LexiconGraph:
+    cache_limit = 100_000         # entri per cache kata; cache dikosongkan saat penuh (server jangka panjang)
     def __init__(self, connection: sqlite3.Connection):
         self._db = connection
         self._lock = threading.Lock()
@@ -101,6 +102,7 @@ class LexiconGraph:
             rows = self._query("SELECT concept, MIN(rank), MIN(source) FROM form WHERE text=? AND lang=? "
                                "AND concept IS NOT NULL GROUP BY concept ORDER BY MIN(source)='wordnet', "
                                "MIN(rank), MIN(rowid)", (word, lang))
+            _make_room(self._senses, self.cache_limit)
             self._senses[key] = rows
         return self._senses[key]
 
@@ -112,6 +114,7 @@ class LexiconGraph:
                 words.update(re.findall(r"[a-z]+", f"{gloss_en or ''} {gloss_id or ''}".lower()))
             for (text,) in self._query("SELECT text FROM form WHERE concept=?", (concept,)):
                 words.update(text.split())
+            _make_room(self._signatures, self.cache_limit)
             self._signatures[concept] = words
         return self._signatures[concept]
 
@@ -134,6 +137,7 @@ class LexiconGraph:
             seed = [c for c, _, source in self._sense_rows(word, lang) if source == "seed"]
             seed += [c for c in self._canonical[lang].get(word, []) if c not in seed]
             linked = [d for c in seed for d in self._neighbours_of(c, "synonym") if d.startswith("wn:")]
+            _make_room(self._links, self.cache_limit)
             self._links[key] = (seed, linked)
         return self._links[key]
 
@@ -250,12 +254,11 @@ class LexiconGraph:
             rows = self._query("SELECT definition FROM kbbi WHERE lemma=?", (word,))
             if rows:
                 return rows[0][0], "kbbi"
+        # Hanya makna utama: gloss dari makna lain ("makan" → "membuat film") lebih menyesatkan daripada tidak ada.
         column = "gloss_en" if lang == "en" else "gloss_id"
-        for concept in self._ordered_senses(word, lang):
-            rows = self._query(f"SELECT {column} FROM concept WHERE id=?", (concept,))
-            if rows and rows[0][0]:
-                return rows[0][0], "wordnet"
-        return None
+        senses = self._ordered_senses(word, lang)
+        rows = self._query(f"SELECT {column} FROM concept WHERE id=?", (senses[0],)) if senses else []
+        return (rows[0][0], "wordnet") if rows and rows[0][0] else None
 
     def translate(self, word: str, src: str, dst: str) -> str | None:
         for concept in self.concepts(word, src):
@@ -301,6 +304,7 @@ class LexiconGraph:
         """Apakah `text` adalah form yang dikenal (seed, WordNet, Wordnet Bahasa, KBBI) dalam bahasa `lang`."""
         cache = self.__dict__.setdefault("_has_word_cache", {})
         if (text, lang) not in cache:
+            _make_room(cache, self.cache_limit)
             cache[text, lang] = bool(self._query("SELECT 1 FROM form WHERE text=? AND lang=? LIMIT 1", (text, lang)))
         return cache[text, lang]
 
@@ -315,6 +319,12 @@ class LexiconGraph:
 
     def yes_words(self, lang: str) -> set[str]:
         return set(self._meta.get(f"yes_words_{lang}", []))
+
+
+
+def _make_room(cache: dict, limit: int) -> None:
+    if len(cache) >= limit:
+        cache.clear()
 
 
 @lru_cache(maxsize=1)

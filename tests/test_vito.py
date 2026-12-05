@@ -195,9 +195,18 @@ def topic_vito(tmp_path_factory):
         {**kb["intents"][0], "intent": "user_headache",
          "patterns": {"en": ["my brain hurts", "my head hurts"], "id": ["kepalaku sakit", "otakku sakit"]},
          "responses": {"en": ["Take a rest."], "id": ["Istirahat dulu ya."]}},
+        {**kb["intents"][0], "intent": "meaning_of_life",
+         "patterns": {"en": ["what is the meaning of life", "meaning of life", "the meaning of life",
+                             "what is the meaning of life really"],
+                      "id": ["apa arti hidup", "makna hidup", "arti hidup itu apa", "apa sih arti hidup"]},
+         "responses": {"en": ["42, some say."], "id": ["Kata orang, 42."]}},
+        {**kb["intents"][0], "intent": "user_tells_name",
+         "patterns": {"en": ["my name is delvin"], "id": ["nama saya delvin"]},
+         "responses": {"en": ["Hi {user_name}!"], "id": ["Hai {user_name}!"]}},
     ]
-    for intent in kb["intents"][-3:]:
+    for intent in kb["intents"][-5:]:
         intent.update(context_set=None, context_required=None, follow_up={}, acknowledgments={}, responses_casual={})
+    kb["intents"][-5]["context_set"] = "awaiting_yes_no"   # what_is_volcano: makes a leaked Context visible
     directory = tmp_path_factory.mktemp("topic_corpus")
     write_artifacts([
         Passage(0, "Volcano", "u1", "en", "wikipedia",
@@ -235,3 +244,65 @@ def test_generic_title_word_does_not_steal_a_definition_question(topic_vito):
 
 def test_question_without_kb_match_uses_corpus_title_over_fallback(topic_vito):
     assert topic_vito.route("what does the brain do", ConversationState()) == "corpus"
+
+
+def test_pronoun_topic_does_not_pull_chit_chat_to_corpus(topic_vito):
+    """After a factual answer about tigers, 'how is it going' is small talk, not 'how is tiger going'."""
+    state = ConversationState()
+    assert topic_vito.reply("where do tigers live", state).source.kind == "corpus"
+    assert topic_vito.route("how is it going", state) == "kb"
+
+
+def test_question_about_the_user_or_bot_stays_in_kb(topic_vito):
+    assert topic_vito.route("where do your tigers live", ConversationState()) == "kb"
+
+
+def test_unused_kb_turn_does_not_leak_contexts(topic_vito):
+    state = ConversationState()
+    assert topic_vito.reply("how big is a volcano", state).source.kind == "corpus"
+    assert not state.session.contexts
+
+
+def test_bare_name_rejects_ordinary_words(topic_vito):
+    for reply in ("kenapa?", "hello", "thanks", "Delvin"):
+        state = ConversationState()
+        state.session.contexts["awaiting_user_name"] = 2
+        topic_vito.reply(reply, state)
+        assert state.user_name == ("Delvin" if reply == "Delvin" else None), reply
+
+
+def test_strong_kb_match_beats_lexical_query(topic_vito, monkeypatch):
+    monkeypatch.setattr(topic_vito.lexicon, "definition", lambda word, lang: ("a gloss", "wordnet"))
+    monkeypatch.setattr(topic_vito.lexicon, "related_words", lambda word, lang, relation, limit=4: ["x"])
+    assert topic_vito.route("what is the meaning of life", ConversationState()) == "kb"
+
+
+def test_web_search_has_one_time_budget(parts, monkeypatch):
+    import vito as vito_module
+
+    clock = {"now": 0.0}
+    monkeypatch.setattr(vito_module.time, "monotonic", lambda: clock["now"])
+
+    class SlowWiki(FakeWiki):
+        def search(self, query, lang, limit=3):
+            clock["now"] += vito_module.WEB_BUDGET   # a slow first language uses up the whole budget
+            return super().search(query, lang, limit)
+
+    wiki = SlowWiki()
+    answer = make(parts, wiki).reply("who invented the mechanical calculator?", ConversationState())
+    assert wiki.calls == 1 and answer.source.kind == "fallback"
+
+
+def test_offered_topic_needs_exact_title_in_corpus(parts, tmp_path):
+    """'Fatigue (material)' is not the 'Fatigue' the bot offered: fetch the offered article from the web instead."""
+    bot, lexicon, _ = parts
+    write_artifacts([Passage(0, "Fatigue (material)", "u", "en", "wikipedia",
+                             "In materials science, fatigue is the initiation and propagation of cracks in a material "
+                             "due to cyclic loading.")], tmp_path)
+    human = Passage(-1, "Fatigue", "https://en.wikipedia.org/wiki/Fatigue", "en", "web",
+                    "Fatigue is a state of tiredness that does not resolve with rest or sleep.")
+    vito = Vito(bot, lexicon, Corpus.load(tmp_path), FakeWiki({"en": [human]}), RouterConfig(corpus_threshold=0.1))
+    state = ConversationState()
+    state.pending = {"kind": "search", "query": {"en": "Fatigue", "id": "Kelelahan"}}
+    answer = vito.reply("yes", state)
+    assert answer.source.kind == "web" and answer.source.title == "Fatigue"

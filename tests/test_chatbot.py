@@ -304,3 +304,21 @@ def test_response_slots(bot):
     assert bot.reply("siapa namaku", slots={"user_name": "Delvin"}).text.startswith("Tentu! Nama kamu Delvin")
     unknown = bot.reply("siapa namaku").text
     assert "{user_name}" not in unknown and unknown.startswith("Kamu belum kasih tahu namamu")
+
+
+def test_signal_cache_is_bounded():
+    fresh = Chatbot(MINI_KB, NORM, Config())
+    fresh.signal_cache_limit = 3
+    for i in range(10):
+        fresh.reply(f"hello number {i}", Session())
+    assert len(fresh._signal_cache) <= 3
+
+
+def test_lexicon_word_cache_is_bounded():
+    from lexicon import LexiconGraph
+
+    lex = LexiconGraph.from_seed(json.loads((ROOT / "data/lexicon_seed.json").read_text(encoding="utf-8")))
+    lex.cache_limit = 5
+    for i in range(20):
+        lex.has_word(f"zz{i}", "en")
+    assert len(lex._has_word_cache) <= 5

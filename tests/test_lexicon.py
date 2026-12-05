@@ -103,3 +103,15 @@ def test_register(seed_lex):
 def test_has_word(seed_lex):
     assert seed_lex.has_word("aja", "id") and seed_lex.has_word("btw", "en")
     assert not seed_lex.has_word("aja", "en") and not seed_lex.has_word("xqzvw", "id")
+
+
+def test_definition_uses_only_the_top_sense():
+    """No Indonesian gloss on the main sense → no definition, rather than a gloss from an unrelated sense."""
+    lex = LexiconGraph.from_seed(SEED)
+    db = lex._db
+    db.execute("INSERT INTO concept(id, gloss_en, gloss_id, source) VALUES ('wn:eat', 'take in food', NULL, 'wordnet')")
+    db.execute("INSERT INTO concept(id, gloss_en, gloss_id, source) VALUES ('wn:film', 'make a film', "
+               "'membuat film', 'wordnet')")
+    db.execute("INSERT INTO form(text, lang, concept, rank, source) VALUES ('mangan', 'id', 'wn:eat', 1, 'wordnet')")
+    db.execute("INSERT INTO form(text, lang, concept, rank, source) VALUES ('mangan', 'id', 'wn:film', 2, 'wordnet')")
+    assert lex.definition("mangan", "id") is None

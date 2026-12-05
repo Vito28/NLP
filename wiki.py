@@ -16,7 +16,7 @@ GetJson = Callable[[str, dict], dict]
 
 
 class WikipediaClient:
-    def __init__(self, get_json: GetJson | None = None, timeout: float = 6.0):
+    def __init__(self, get_json: GetJson | None = None, timeout: float = 4.0):
         self.timeout = timeout
         self._get_json = get_json or self._http_get
 

@@ -16,31 +16,39 @@ import time
 import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Collection
+from typing import Callable, Collection
 
 from chatbot import Session
 
 HISTORY_LIMIT = 20                       # 10 giliran = 20 pesan
 
 _NAME = r"([A-Za-z][A-Za-z'\-]*(?: [A-Za-z][A-Za-z'\-]*){0,2})"
+# (pola, ambigu?) — pola ambigu ("call me later") juga dipakai di luar perkenalan, jadi kata yang dikenal
+# hanya dianggap nama bila ditulis berhuruf kapital.
 NAME_PATTERNS = [
-    rf"\bnama(?:ku| (?:saya|aku|gw|gue|gua))(?: (?:adalah|ialah))? {_NAME}",
-    rf"\bpanggil (?:aku|saya|gw|gue) {_NAME}",
-    rf"\bmy name(?: is|'s) {_NAME}",
-    rf"\bcall me {_NAME}",
+    (rf"\bnama(?:ku| (?:saya|aku|gw|gue|gua))(?: (?:adalah|ialah))? {_NAME}", False),
+    (rf"\bpanggil (?:aku|saya|gw|gue) {_NAME}", True),
+    (rf"\bmy name(?: is|'s) {_NAME}", False),
+    (rf"\bcall me {_NAME}", True),
 ]
 # Kata pertama yang berarti "ini bukan nama".
 NOT_A_NAME = {"bukan", "tidak", "gak", "nggak", "not", "rahasia", "secret", "apa", "what", "siapa", "who", "kamu",
-              "you", "itu", "is", "adalah", "a", "the"}
+              "you", "itu", "is", "adalah", "a", "the",
+              # waktu dan derajat: "panggil aku nanti", "my name is very long", "nama saya susah dieja"
+              "maybe", "later", "tomorrow", "today", "tonight", "now", "nanti", "besok", "kemarin", "sekarang",
+              "very", "so", "too", "really", "quite", "sangat", "banget", "agak", "susah", "sulit", "long",
+              "panjang", "aneh", "weird", "hard", "difficult"}
 # Kata yang mengakhiri nama ("Delvin dari Medan", "Vin ya").
 NAME_STOP = {"dari", "from", "and", "dan", "yang", "ya", "yah", "nih", "sih", "kak", "deh", "dong", "umur", "and",
              "i", "aku", "saya", "but", "tapi", "please", "pls"}
 PRONOUNS = {"dia", "ia", "beliau", "he", "she", "it", "him", "her", "they", "them"}
 
 
-def extract_name(text: str, known_forms: Collection[str] = ()) -> str | None:
-    """Nama dari kalimat perkenalan ("Nama saya adalah Delvin" → "Delvin"), atau None."""
-    for pattern in NAME_PATTERNS:
+def extract_name(text: str, known_forms: Collection[str] = (),
+                 is_word: Callable[[str], bool] | None = None) -> str | None:
+    """Nama dari kalimat perkenalan ("Nama saya adalah Delvin" → "Delvin"), atau None. `is_word` menandai kata
+    biasa; pada pola ambigu kata biasa berhuruf kecil bukan nama ("call me maybe")."""
+    for pattern, ambiguous in NAME_PATTERNS:
         match = re.search(pattern, text, flags=re.IGNORECASE)
         if not match:
             continue
@@ -50,6 +58,8 @@ def extract_name(text: str, known_forms: Collection[str] = ()) -> str | None:
                 break
             words.append(word)
         if not words or words[0].lower() in NOT_A_NAME or any(w.lower() in known_forms for w in words):
+            return None
+        if ambiguous and is_word and any(w == w.lower() and is_word(w) for w in words):
             return None
         return " ".join(w[:1].upper() + w[1:].lower() for w in words)
     return None
