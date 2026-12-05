@@ -44,11 +44,11 @@ Router: `{"corpus_threshold": 0.15, "kb_trust": 0.4}`. Corpus/KBBI/web dihitung 
 
 | Bahasa | n | Routing Accuracy |
 |---|---|---|
-| all | 192 | **88.5%** |
+| all | 192 | **89.1%** |
 | en | 96 | **88.5%** |
-| id | 96 | **88.5%** |
+| id | 96 | **89.6%** |
 
-Kesalahan rute (seharusnya → terpilih): `corpus` → `kb` ×11, `fallback` → `kb` ×2, `lexicon` → `corpus` ×2, `lexicon` → `kb` ×2, `kb` → `fallback` ×1, `kb` → `lexicon` ×1, `fallback` → `corpus` ×1, `web` → `fallback` ×1, `corpus` → `fallback` ×1
+Kesalahan rute (seharusnya → terpilih): `corpus` → `kb` ×11, `fallback` → `kb` ×2, `lexicon` → `corpus` ×2, `lexicon` → `kb` ×2, `kb` → `fallback` ×1, `fallback` → `corpus` ×1, `web` → `fallback` ×1, `corpus` → `fallback` ×1
 
 ## Factual (Corpus)
 

@@ -315,7 +315,7 @@
  },
  "routing": {
   "all": {
-   "accuracy": 0.8854166666666666,
+   "accuracy": 0.890625,
    "n": 192,
    "confusions": [
     [
@@ -341,11 +341,6 @@
     [
      "kb",
      "fallback",
-     1
-    ],
-    [
-     "kb",
-     "lexicon",
      1
     ],
     [
@@ -402,18 +397,13 @@
    ]
   },
   "id": {
-   "accuracy": 0.8854166666666666,
+   "accuracy": 0.8958333333333334,
    "n": 96,
    "confusions": [
     [
      "corpus",
      "kb",
      5
-    ],
-    [
-     "kb",
-     "lexicon",
-     1
     ],
     [
      "fallback",
