@@ -1,0 +1,302 @@
+{
+ "split": "dev",
+ "config": {
+  "representation": "binary",
+  "ngram_max": 2,
+  "use_stemming": true,
+  "use_stopwords": true,
+  "use_normalization": true,
+  "matcher": "hybrid",
+  "classifier": "lr",
+  "alpha": 0.7,
+  "threshold": 0.45,
+  "context_boost": 0.15,
+  "use_context": true,
+  "context_lifespan": 2
+ },
+ "by_language": {
+  "all": {
+   "retrieval": {
+    "top1": 0.8369565217391305,
+    "top3": 0.9130434782608695,
+    "mrr": 0.8771739130434782,
+    "ood_precision": 0.7647058823529411,
+    "ood_recall": 0.8125,
+    "ood_f1": 0.787878787878788,
+    "n": 92,
+    "confusions": [
+     [
+      "greeting_long_time",
+      null,
+      1
+     ],
+     [
+      "bot_creator",
+      null,
+      1
+     ],
+     [
+      "see_you_tomorrow",
+      "okay_acknowledged",
+      1
+     ],
+     [
+      "tell_joke",
+      "compliment_funny",
+      1
+     ],
+     [
+      "riddle",
+      null,
+      1
+     ],
+     [
+      "user_good_news",
+      null,
+      1
+     ],
+     [
+      "riddle",
+      "tell_joke",
+      1
+     ],
+     [
+      "recommend_music",
+      "what_should_i_eat",
+      1
+     ],
+     [
+      "its_hot",
+      "user_condition_great",
+      1
+     ],
+     [
+      "user_anxious",
+      "user_condition_happy",
+      1
+     ]
+    ]
+   },
+   "similarity": {
+    "cosine_bow": 0.49517029891055075,
+    "cosine_tfidf": 0.4592774461845468,
+    "jaccard": 0.341146277595353,
+    "rouge1": 0.4378973221787229,
+    "rougeL": 0.4231092481859554,
+    "bleu": 0.22406304030424162,
+    "chrf": 0.4504463254398613
+   },
+   "dialog": {
+    "context_accuracy": 1.0,
+    "n_turns": 18
+   }
+  },
+  "en": {
+   "retrieval": {
+    "top1": 0.8478260869565217,
+    "top3": 0.9347826086956522,
+    "mrr": 0.8956521739130435,
+    "ood_precision": 0.6363636363636364,
+    "ood_recall": 0.875,
+    "ood_f1": 0.7368421052631579,
+    "n": 46,
+    "confusions": [
+     [
+      "greeting_long_time",
+      null,
+      1
+     ],
+     [
+      "bot_creator",
+      null,
+      1
+     ],
+     [
+      "see_you_tomorrow",
+      "okay_acknowledged",
+      1
+     ],
+     [
+      "tell_joke",
+      "compliment_funny",
+      1
+     ],
+     [
+      "riddle",
+      null,
+      1
+     ],
+     [
+      "user_good_news",
+      null,
+      1
+     ],
+     [
+      null,
+      "what_is_wind",
+      1
+     ]
+    ]
+   },
+   "similarity": {
+    "cosine_bow": 0.49324694646325523,
+    "cosine_tfidf": 0.4544913692266615,
+    "jaccard": 0.33774730419611165,
+    "rouge1": 0.43646025204674577,
+    "rougeL": 0.4124026897975826,
+    "bleu": 0.20538518427491584,
+    "chrf": 0.42030338008803547
+   },
+   "dialog": {
+    "context_accuracy": 1.0,
+    "n_turns": 9
+   }
+  },
+  "id": {
+   "retrieval": {
+    "top1": 0.8260869565217391,
+    "top3": 0.8913043478260869,
+    "mrr": 0.8586956521739131,
+    "ood_precision": 1.0,
+    "ood_recall": 0.75,
+    "ood_f1": 0.8571428571428571,
+    "n": 46,
+    "confusions": [
+     [
+      "riddle",
+      "tell_joke",
+      1
+     ],
+     [
+      "recommend_music",
+      "what_should_i_eat",
+      1
+     ],
+     [
+      "its_hot",
+      "user_condition_great",
+      1
+     ],
+     [
+      "user_anxious",
+      "user_condition_happy",
+      1
+     ],
+     [
+      "user_cant_focus",
+      "user_confused",
+      1
+     ],
+     [
+      "user_lost_something",
+      "what_is_island",
+      1
+     ],
+     [
+      null,
+      "what_is_bowl",
+      1
+     ],
+     [
+      null,
+      "what_is_dictionary",
+      1
+     ]
+    ]
+   },
+   "similarity": {
+    "cosine_bow": 0.497093651357846,
+    "cosine_tfidf": 0.46185299616223174,
+    "jaccard": 0.3445452509945942,
+    "rouge1": 0.43933439231069993,
+    "rougeL": 0.4338158065743284,
+    "bleu": 0.24274089633356744,
+    "chrf": 0.4805892707916868
+   },
+   "dialog": {
+    "context_accuracy": 1.0,
+    "n_turns": 9
+   }
+  }
+ },
+ "ablation": [
+  {
+   "variant": "sistem terpilih",
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.787878787878788,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "BoW binary",
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.787878787878788,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "BoW count",
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.787878787878788,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "TF-IDF",
+   "top1": 0.7391304347826086,
+   "ood_f1": 0.5909090909090908,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "unigram saja (tanpa bigram)",
+   "top1": 0.7934782608695652,
+   "ood_f1": 0.38095238095238093,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "tanpa stemming",
+   "top1": 0.8152173913043478,
+   "ood_f1": 0.742857142857143,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "tanpa stopword removal",
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.7741935483870969,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "tanpa normalisasi (slang/typo/synonym)",
+   "top1": 0.7282608695652174,
+   "ood_f1": 0.6808510638297872,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "IR saja (cosine)",
+   "top1": 0.717391304347826,
+   "ood_f1": 0.6153846153846154,
+   "context_accuracy": 0.8888888888888888
+  },
+  {
+   "variant": "Logistic Regression saja",
+   "top1": 0.7608695652173914,
+   "ood_f1": 0.5263157894736842,
+   "context_accuracy": 0.8888888888888888
+  },
+  {
+   "variant": "Naive Bayes saja",
+   "top1": 0.7608695652173914,
+   "ood_f1": 0.7111111111111111,
+   "context_accuracy": 0.7222222222222222
+  },
+  {
+   "variant": "Hybrid cosine + NB",
+   "top1": 0.7934782608695652,
+   "ood_f1": 0.787878787878788,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "tanpa Context",
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.787878787878788,
+   "context_accuracy": 0.7777777777777778
+  }
+ ]
+}

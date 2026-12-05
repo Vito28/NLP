@@ -8,3 +8,5 @@ pytest
 nbformat
 nbconvert
 ipykernel
+requests
+joblib

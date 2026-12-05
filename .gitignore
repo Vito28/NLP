@@ -3,3 +3,8 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .superpowers/
+data/raw/
+data/lexicon.db
+data/corpus/
+data/runtime/
+tools/

@@ -28,6 +28,8 @@ import numpy as np
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from lexicon import LexiconGraph
+
 LANGS = ("en", "id")
 TOP_K = 5
 # Parameter yang bisa diubah tanpa training ulang (dipakai saat tuning).
@@ -186,10 +188,12 @@ def _train_classifier(kind: str, matrix, labels: list[int]):
 # ======================================================================= the chatbot
 
 class Chatbot:
-    def __init__(self, kb: dict, normalization: dict, config: Config = Config()):
+    def __init__(self, kb: dict, normalization: dict, config: Config = Config(), lexicon: LexiconGraph | None = None):
         self.config = config
         self.kb = kb
-        self._slang = normalization["slang"]
+        self.lexicon = lexicon if lexicon is not None else LexiconGraph.default()
+        self._slang = {lang: self.lexicon.slang_table(lang) for lang in LANGS}
+        synonym_tables = {lang: self.lexicon.synonym_table(lang) for lang in LANGS}
         self._stopwords = {lang: set(normalization["stopwords"][lang]) for lang in LANGS}
         self._emoji = normalization["emoji"]
         self._markers = {lang: set(normalization["lang_markers"][lang]) | set(self._slang[lang]) for lang in LANGS}
@@ -203,13 +207,13 @@ class Chatbot:
             for intent in kb["intents"]:
                 for pattern in intent["patterns"].get(lang, []):
                     vocab.update(self._expand_slang(self._tokenize(self._clean(pattern)), lang))
-            for canonical, variants in normalization["synonyms"][lang].items():
+            for canonical, variants in synonym_tables[lang].items():
                 for phrase in [canonical, *variants]:
                     vocab.update(self._expand_slang(phrase.split(), lang))
             for value in self._slang[lang].values():
                 vocab.update(value.split())
             self._typo[lang] = TypoCorrector(vocab)
-            self._synonyms[lang] = self._build_synonyms(normalization["synonyms"][lang], lang)
+            self._synonyms[lang] = self._build_synonyms(synonym_tables[lang], lang)
 
         # "Training": bangun index BoW per bahasa dari Pattern Knowledge Base.
         self._intents = {intent["intent"]: intent for intent in kb["intents"]}

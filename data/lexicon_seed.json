@@ -1,0 +1,7809 @@
+{
+ "concepts": {
+  "GREETING": {
+   "canonical": {
+    "en": "hello",
+    "id": "halo"
+   },
+   "opener": {
+    "en": [
+     "Hi! 👋",
+     "Hello! 👋"
+    ],
+    "id": [
+     "Hai! 👋",
+     "Halo! 👋"
+    ]
+   },
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_GOODBYE": {
+   "canonical": {
+    "en": "goodbye",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "THANKS": {
+   "canonical": {
+    "en": "thank you",
+    "id": "terima kasih"
+   },
+   "opener": {
+    "en": [
+     "Thanks! 😊"
+    ],
+    "id": [
+     "Makasih ya! 😊"
+    ]
+   },
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_HOW_ARE_YOU": {
+   "canonical": {
+    "en": "how are you",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_GOOD_NIGHT": {
+   "canonical": {
+    "en": "good night",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_OKAY": {
+   "canonical": {
+    "en": "okay",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_YES": {
+   "canonical": {
+    "en": "yes",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_NO": {
+   "canonical": {
+    "en": "no",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_SORRY": {
+   "canonical": {
+    "en": "sorry",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_GREAT": {
+   "canonical": {
+    "en": "great",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_GOOD": {
+   "canonical": {
+    "en": "good",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_BAD": {
+   "canonical": {
+    "en": "bad",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_TIRED": {
+   "canonical": {
+    "en": "tired",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_SAD": {
+   "canonical": {
+    "en": "sad",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_HAPPY": {
+   "canonical": {
+    "en": "happy",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_ANGRY": {
+   "canonical": {
+    "en": "angry",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_SCARED": {
+   "canonical": {
+    "en": "scared",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_ANXIOUS": {
+   "canonical": {
+    "en": "anxious",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_WHO_MADE_YOU": {
+   "canonical": {
+    "en": "who made you",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_TELL_ME_A_JOKE": {
+   "canonical": {
+    "en": "tell me a joke",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_I_LOVE_YOU": {
+   "canonical": {
+    "en": "i love you",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_WHAT_CAN_YOU_DO": {
+   "canonical": {
+    "en": "what can you do",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_EN_HAHA": {
+   "canonical": {
+    "en": "haha",
+    "id": null
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_APA_KABAR": {
+   "canonical": {
+    "en": null,
+    "id": "apa kabar"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_IYA": {
+   "canonical": {
+    "en": null,
+    "id": "iya"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_MAAF": {
+   "canonical": {
+    "en": null,
+    "id": "maaf"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_BAGUS": {
+   "canonical": {
+    "en": null,
+    "id": "bagus"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_BAIK": {
+   "canonical": {
+    "en": null,
+    "id": "baik"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_BURUK": {
+   "canonical": {
+    "en": null,
+    "id": "buruk"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_CAPEK": {
+   "canonical": {
+    "en": null,
+    "id": "capek"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_SEDIH": {
+   "canonical": {
+    "en": null,
+    "id": "sedih"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_SENANG": {
+   "canonical": {
+    "en": null,
+    "id": "senang"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_MARAH": {
+   "canonical": {
+    "en": null,
+    "id": "marah"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_TAKUT": {
+   "canonical": {
+    "en": null,
+    "id": "takut"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_CEMAS": {
+   "canonical": {
+    "en": null,
+    "id": "cemas"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU": {
+   "canonical": {
+    "en": null,
+    "id": "siapa yang membuat kamu"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_CERITAKAN_LELUCON": {
+   "canonical": {
+    "en": null,
+    "id": "ceritakan lelucon"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_AKU_SAYANG_KAMU": {
+   "canonical": {
+    "en": null,
+    "id": "aku sayang kamu"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_KAMU_BISA_APA": {
+   "canonical": {
+    "en": null,
+    "id": "kamu bisa apa"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_NAMA_KAMU": {
+   "canonical": {
+    "en": null,
+    "id": "nama kamu"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_HAHA": {
+   "canonical": {
+    "en": null,
+    "id": "haha"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "SYN_ID_SAMPAI_JUMPA": {
+   "canonical": {
+    "en": null,
+    "id": "sampai jumpa"
+   },
+   "opener": null,
+   "related_to": [],
+   "wordnet": null
+  },
+  "BY_THE_WAY": {
+   "canonical": {
+    "en": null,
+    "id": null
+   },
+   "opener": {
+    "en": [],
+    "id": []
+   },
+   "related_to": [],
+   "wordnet": null
+  },
+  "OH": {
+   "canonical": {
+    "en": null,
+    "id": null
+   },
+   "opener": {
+    "en": [],
+    "id": []
+   },
+   "related_to": [],
+   "wordnet": null
+  }
+ },
+ "forms": [
+  {
+   "text": "u",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ya",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yu",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ur",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "your",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "urs",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "yours",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "r",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "are",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ru",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "are you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "y",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "why",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pls",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "please",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "plz",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "please",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "plss",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "please",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pleas",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "please",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thx",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "thanks",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thnx",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "thanks",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tnx",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "thanks",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thanx",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "thanks",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ty",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "thank you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tysm",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "thank you so much",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tq",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "thank you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "idk",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "i do not know",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "idc",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "i do not care",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "imo",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "in my opinion",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "btw",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "by the way",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "brb",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "be right back",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gtg",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "got to go",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "g2g",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "got to go",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ttyl",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "talk to you later",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "omg",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "oh my god",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lol",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lmao",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "rofl",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hehe",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hihi",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wbu",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "what about you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hbu",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "how about you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wyd",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "what are you doing",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hru",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "how are you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nm",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "not much",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nvm",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "never mind",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gm",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "good morning",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gn",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "good night",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ge",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "good evening",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cuz",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "because",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "coz",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "because",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cos",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "because",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bc",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "because",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "becuz",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "because",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cause",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "because",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gonna",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "going to",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wanna",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "want to",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gotta",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "got to",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kinda",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kind of",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sorta",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sort of",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lemme",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "let me",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gimme",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "give me",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dunno",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "do not know",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ain't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "is not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "aint",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "is not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "im",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "i am",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i'm",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "i am",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ive",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "i have",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i've",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "i have",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i'll",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "i will",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i'd",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "i would",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "you're",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "you are",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "youre",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "you are",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "you've",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "you have",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "you'll",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "you will",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "you'd",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "you would",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "it's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "it is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "what's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "what is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "whats",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "what is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wats",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "what is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "how is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hows",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "how is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "where's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "where is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wheres",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "where is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "who is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "whos",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "who is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "that's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "that is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thats",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "that is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "there's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "there is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "theres",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "there is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "he's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "he is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "she's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "she is",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "let's",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "let us",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lets",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "let us",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "can't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "can not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cant",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "can not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cannot",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "can not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "don't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "do not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dont",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "do not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "doesn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "does not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "doesnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "does not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "didn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "did not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "didnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "did not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "isn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "is not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "isnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "is not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "aren't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "are not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "arent",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "are not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wasn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "was not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wasnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "was not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "weren't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "were not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "won't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "will not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wont",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "will not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wouldn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "would not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wouldnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "would not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "shouldn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "should not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "shouldnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "should not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "couldn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "could not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "couldnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "could not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "haven't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "have not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "havent",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "have not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hasn't",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "has not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hasnt",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "has not",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "we're",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "we are",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "they're",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "they are",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "we'll",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "we will",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "they'll",
+   "lang": "en",
+   "register": "santai",
+   "concept": null,
+   "expansion": "they will",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "luv",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "love",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lov",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "love",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "b4",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "before",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "2day",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "today",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tday",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "today",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "2morrow",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tomorrow",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tmrw",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tomorrow",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tmr",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tomorrow",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tomoz",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tomorrow",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tonite",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tonight",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nite",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "night",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gud",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "good",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gd",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "good",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gr8",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "great",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "k",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "okay",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kk",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "okay",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ok",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "okay",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okie",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "okay",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okey",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "okay",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "oki",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "okay",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yea",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yeah",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yep",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yup",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ye",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yess",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yas",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "yes",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nah",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "no",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nope",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "no",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "naw",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "no",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bday",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "birthday",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fav",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "favorite",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fave",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "favorite",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "favourite",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "favorite",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "colour",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "color",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "msg",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "message",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pic",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "picture",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ppl",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "people",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "prolly",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "probably",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "probs",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "probably",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "rly",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "really",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "rlly",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "really",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "srsly",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "seriously",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sry",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sorry",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "srry",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sorry",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "soz",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sorry",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tho",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "though",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thru",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "through",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wat",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "what",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wut",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "what",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wht",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "what",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wen",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "when",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wer",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "where",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hw",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "how",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "abt",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "about",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bout",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "about",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cn",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "can",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cud",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "could",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wud",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "would",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "shud",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "should",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "rn",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "right now",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "atm",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "at the moment",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "asap",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "as soon as possible",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "np",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "no problem",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nw",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "no worries",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yw",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "you are welcome",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wassup",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "what is up",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "whassup",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "what is up",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sup",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "what is up",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wazzup",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "what is up",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hiya",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "hi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "heya",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "hey",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hai",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "hi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "helo",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "hello",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hallo",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "hello",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hullo",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "hello",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "howdy",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "hello",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gm8",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "good night",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cya",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "see you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "seeya",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "see you",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ttys",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "talk to you soon",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jk",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "just kidding",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "smh",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "shaking my head",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tbh",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "to be honest",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngl",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "not going to lie",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "irl",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "in real life",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fyi",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "for your information",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pov",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "point of view",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bf",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "boyfriend",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gf",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "girlfriend",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bff",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "best friend",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fam",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "family",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mom",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "mother",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mum",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "mother",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dad",
+   "lang": "en",
+   "register": "formal",
+   "concept": null,
+   "expansion": "father",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tv",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "television",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hun",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "honey",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ga",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nggak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngga",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "enggak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "engga",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nda",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ndak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tdk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kagak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kaga",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gmn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bagaimana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gimana",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bagaimana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gmana",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bagaimana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bgmn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bagaimana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gimane",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bagaimana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "piye",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bagaimana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "makasih",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mksh",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "makasi",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "trims",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "trimakasih",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "terimakasih",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tengkyu",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mks",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thanks",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thx",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "terima kasih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "lagi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lgi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "lagi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "aja",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "saja",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "aj",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "saja",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ajah",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "saja",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "udh",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sudah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "udah",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sudah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sdh",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sudah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dah",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sudah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "blm",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "belum",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "belom",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "belum",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "blom",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "belum",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "km",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kmu",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lu",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lo",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "elu",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "loe",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lw",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kau",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "anda",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dirimu",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "kamu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "aq",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ak",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gw",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gue",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gua",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ane",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "saya",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sy",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "aku",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "yang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dgn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "dengan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "dengan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "utk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "untuk",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "untk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "untuk",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "krn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "karena",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "karna",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "karena",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "soalnya",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "karena",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tp",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tapi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tpi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tapi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sm",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sama",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ama",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sama",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bgt",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "banget",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bngt",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "banget",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jd",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "jadi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jdi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "jadi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bs",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bisa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bsa",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bisa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "org",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "orang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "skrg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sekarang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "skrng",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sekarang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "skg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sekarang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "knp",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kenapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "napa",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kenapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngapain",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "melakukan apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngapa",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kenapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dmn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "di mana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dimana",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "di mana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kmn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "ke mana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kemana",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "ke mana",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "td",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tadi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tdi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tadi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bsk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "besok",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "besuk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "besok",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mlm",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "malam",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pgi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "pagi",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "emg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "memang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "emang",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "memang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "emng",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "memang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gpp",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tidak apa apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gapapa",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak apa apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngapapa",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak apa apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gakpapa",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidak apa apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ok",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okeh",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okey",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okay",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sip",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "siap",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "okedeh",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "oke",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "y",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "iy",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ya",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yoi",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yups",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yup",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yes",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "betul",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bener",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "iya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mantul",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mantap",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mantab",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mantap",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wkwk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wkwkwk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wkwkwkwk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hehe",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hihi",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "xixi",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "awokawok",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "haha",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dl",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "dulu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dlu",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "dulu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bnyk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "banyak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "byk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "banyak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sbntr",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sebentar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bntr",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sebentar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bentar",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sebentar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "msh",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "masih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "masi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "masih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "klo",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kalau",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kalo",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kalau",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kl",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kalau",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pengen",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "ingin",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pengin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "ingin",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pgn",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "ingin",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pingin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "ingin",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mo",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mau",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngerti",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mengerti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tau",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tahu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tw",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tahu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "liat",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "lihat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cape",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "capek",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "capai",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "capek",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "laper",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "lapar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bobo",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidur",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bobok",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tidur",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bobo'",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "tidur",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "maem",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "makan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mamam",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "makan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mkn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "makan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mnm",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "minum",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tdr",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tidur",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "krj",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kerja",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sklh",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sekolah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bgs",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bagus",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "slmt",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "selamat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "met",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "selamat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bkn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bukan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kyk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "seperti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kek",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "seperti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kayak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "seperti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kaya",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "seperti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gitu",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "begitu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gt",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "begitu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gini",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "begini",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nnti",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "nanti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ntar",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "nanti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "entar",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "nanti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ntr",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "nanti",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cm",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "cuma",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cuman",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "cuma",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kbr",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kabar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kabare",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kabar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "stlh",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "setelah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sblm",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sebelum",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hr",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "hari",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bln",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bulan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tahun",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tmn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "teman",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "temen",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "teman",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ayank",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sayang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ayang",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sayang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "syg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sayang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cewe",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "cewek",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cowo",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "cowok",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nyokap",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "ibu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bokap",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "ayah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mama",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "ibu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "papa",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "ayah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bapak",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "ayah",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gede",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "besar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tlg",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tolong",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tolongin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tolong",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bantuin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bantu",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngobrol",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mengobrol",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngomong",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "berbicara",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nanya",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bertanya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tanya",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "bertanya",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jawab",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "menjawab",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngajak",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mengajak",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nonton",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "menonton",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dengerin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mendengarkan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "denger",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "dengar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "maen",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "main",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jln",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "jalan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jalan2",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "jalan jalan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kpn",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "kapan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "brp",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "berapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "brapa",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "berapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sapa",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "siapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "spa",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "siapa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ap",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "apaan",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "apa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pake",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "pakai",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pakek",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "pakai",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bikin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "membuat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bkin",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "membuat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dpt",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "dapat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dapet",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "dapat",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "abis",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "habis",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hbs",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "habis",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lho",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "loh",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dadah",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sampai jumpa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bye",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "sampai jumpa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kesel",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "kesal",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sebel",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sebal",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bete",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bosan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gabut",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bosan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "boring",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "bosan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "happy",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "senang",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sedi",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "sedih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "galau",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sedih",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "stress",
+   "lang": "id",
+   "register": "santai",
+   "concept": null,
+   "expansion": "stres",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mager",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "malas",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "males",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "malas",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngantuk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mengantuk",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngantuuk",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "mengantuk",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pinter",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "pintar",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bodo",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bodoh",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "goblok",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "bodoh",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kece",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "keren",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cakep",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "cantik",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ganteng",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "tampan",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "babay",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sampai jumpa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bubay",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sampai jumpa",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "menangis",
+   "lang": "id",
+   "register": "formal",
+   "concept": null,
+   "expansion": "nangis",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hi",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hey",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hiya",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "heya",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "yo",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hi there",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hey there",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hello there",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "greetings",
+   "lang": "en",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bye",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "farewell",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "see you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "see you later",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bye bye",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "see you soon",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "catch you later",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "take care",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "so long",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOODBYE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thanks",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thank u",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thanks a lot",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thank you so much",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thanks so much",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "many thanks",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "much appreciated",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "appreciate it",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i appreciate it",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thank you very much",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thanks a bunch",
+   "lang": "en",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how is it going",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how are you doing",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how have you been",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how do you do",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how you doing",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how are things",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how is everything",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how is life",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "what is up",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how are ya",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HOW_ARE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "night night",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD_NIGHT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sweet dreams",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD_NIGHT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nighty night",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD_NIGHT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "alright",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_OKAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "all right",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_OKAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fine by me",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_OKAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "of course",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_YES",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "definitely",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_YES",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "absolutely",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_YES",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "certainly",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_YES",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "for sure",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_YES",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not at all",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_NO",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "of course not",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_NO",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "my bad",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "apologies",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i apologize",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "so sorry",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i am so sorry",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pardon me",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "excuse me",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SORRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "awesome",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "amazing",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fantastic",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "wonderful",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "excellent",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "superb",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "terrific",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fabulous",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GREAT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fine",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not bad",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pretty good",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "doing well",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "doing good",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_GOOD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "terrible",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "awful",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "horrible",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not good",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not great",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not so good",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lousy",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not well",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "not fine",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "crappy",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_BAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "exhausted",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TIRED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sleepy",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TIRED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "worn out",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TIRED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "drained",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TIRED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fatigued",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TIRED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "knackered",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TIRED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "unhappy",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "upset",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "feeling down",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gloomy",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "miserable",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SAD",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "glad",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAPPY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "joyful",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAPPY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cheerful",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAPPY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "delighted",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAPPY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mad",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANGRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "furious",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANGRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "annoyed",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANGRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pissed",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANGRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "irritated",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANGRY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "afraid",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SCARED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "frightened",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SCARED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "terrified",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_SCARED",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nervous",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANXIOUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "worried",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANXIOUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "stressed out",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_ANXIOUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who created you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHO_MADE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who built you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHO_MADE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who developed you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHO_MADE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who programmed you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHO_MADE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who is your creator",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHO_MADE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "who designed you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHO_MADE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "make me laugh",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TELL_ME_A_JOKE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "say something funny",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TELL_ME_A_JOKE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "know any jokes",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TELL_ME_A_JOKE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "got any jokes",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TELL_ME_A_JOKE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tell me something funny",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TELL_ME_A_JOKE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "do you know a joke",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_TELL_ME_A_JOKE",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "love you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_I_LOVE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "i adore you",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_I_LOVE_YOU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "what are you capable of",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHAT_CAN_YOU_DO",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "what are your abilities",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHAT_CAN_YOU_DO",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "what are your features",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHAT_CAN_YOU_DO",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "how can you help me",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_WHAT_CAN_YOU_DO",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ha ha",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hahaha",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "that is funny",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "so funny",
+   "lang": "en",
+   "register": "formal",
+   "concept": "SYN_EN_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hai",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hi",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hello",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hei",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hey",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "alo",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "halo halo",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hai hai",
+   "lang": "id",
+   "register": "formal",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bagaimana kabarnya",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bagaimana kabarmu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bagaimana kabar kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kabarnya bagaimana",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "apa kabarnya",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kabar kamu bagaimana",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kabarmu bagaimana",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "apa kabarmu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kabar kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bagaimana kabar",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_APA_KABAR",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "terima kasih banyak",
+   "lang": "id",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "matur nuwun",
+   "lang": "id",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "makasih banyak",
+   "lang": "id",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "terima kasih ya",
+   "lang": "id",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "thank you",
+   "lang": "id",
+   "register": "formal",
+   "concept": "THANKS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tentu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_IYA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tentu saja",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_IYA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "pasti",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_IYA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "benar sekali",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_IYA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mohon maaf",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "maafkan aku",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "maafin",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sori",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sorry",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "minta maaf",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "maafkan",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MAAF",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "mantap",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hebat",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "keren",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "top",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "luar biasa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "oke banget",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "joss",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAGUS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sehat",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAIK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "baik baik saja",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAIK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "alhamdulillah baik",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAIK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "baik baik",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAIK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fine",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BAIK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jelek",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tidak baik",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kurang baik",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tidak enak",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kurang enak",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "parah",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tidak oke",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_BURUK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lelah",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CAPEK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "letih",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CAPEK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "penat",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CAPEK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kecapekan",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CAPEK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kelelahan",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CAPEK",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "murung",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SEDIH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tidak bahagia",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SEDIH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kecewa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SEDIH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bahagia",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SENANG",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gembira",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SENANG",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "girang",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SENANG",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kesal",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MARAH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sebal",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MARAH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "emosi",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MARAH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "jengkel",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_MARAH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngeri",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_TAKUT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "seram",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_TAKUT",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "khawatir",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CEMAS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gugup",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CEMAS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "was was",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CEMAS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "gelisah",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CEMAS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "deg degan",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CEMAS",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "siapa pembuatmu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "siapa yang menciptakan kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "siapa penciptamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "siapa yang bikin kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kamu dibuat oleh siapa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "siapa developer kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kamu buatan siapa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SIAPA_YANG_MEMBUAT_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kasih lelucon",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "buat aku tertawa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ceritakan sesuatu yang lucu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "punya lelucon",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kasih jokes",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "tebak tebakan",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ceritakan jokes",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_CERITAKAN_LELUCON",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "aku cinta kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_AKU_SAYANG_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sayang kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_AKU_SAYANG_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "cinta kamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_AKU_SAYANG_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "love you",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_AKU_SAYANG_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "apa yang bisa kamu lakukan",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_KAMU_BISA_APA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "kamu bisa melakukan apa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_KAMU_BISA_APA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "apa kemampuanmu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_KAMU_BISA_APA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "fitur kamu apa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_KAMU_BISA_APA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "bisa bantu apa",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_KAMU_BISA_APA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "namamu",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_NAMA_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nama anda",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_NAMA_KAMU",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hahaha",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lucu sekali",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "lucu banget",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_HAHA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "selamat tinggal",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sampai ketemu lagi",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sampai nanti",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sampai jumpa lagi",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "sampai bertemu lagi",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "duluan ya",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "dah dah",
+   "lang": "id",
+   "register": "formal",
+   "concept": "SYN_ID_SAMPAI_JUMPA",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "howdy",
+   "lang": "en",
+   "register": "santai",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hey hey",
+   "lang": "en",
+   "register": "santai",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hallo",
+   "lang": "id",
+   "register": "santai",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "haii",
+   "lang": "id",
+   "register": "santai",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hai kak",
+   "lang": "id",
+   "register": "santai",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "halo kak",
+   "lang": "id",
+   "register": "santai",
+   "concept": "GREETING",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "by the way",
+   "lang": "en",
+   "register": "santai",
+   "concept": "BY_THE_WAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "anyway",
+   "lang": "en",
+   "register": "santai",
+   "concept": "BY_THE_WAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "anyways",
+   "lang": "en",
+   "register": "santai",
+   "concept": "BY_THE_WAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ngomong ngomong",
+   "lang": "id",
+   "register": "santai",
+   "concept": "BY_THE_WAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "omong omong",
+   "lang": "id",
+   "register": "santai",
+   "concept": "BY_THE_WAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "btw",
+   "lang": "id",
+   "register": "santai",
+   "concept": "BY_THE_WAY",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "oh",
+   "lang": "en",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "eh",
+   "lang": "en",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ah",
+   "lang": "en",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hmm",
+   "lang": "en",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "um",
+   "lang": "en",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "oh",
+   "lang": "id",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "eh",
+   "lang": "id",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "ah",
+   "lang": "id",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "hmm",
+   "lang": "id",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "nah",
+   "lang": "id",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  },
+  {
+   "text": "eh iya",
+   "lang": "id",
+   "register": "santai",
+   "concept": "OH",
+   "expansion": null,
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": null
+  }
+ ],
+ "negations": {
+  "en": [
+   "not",
+   "no",
+   "never",
+   "dont",
+   "don't",
+   "isnt",
+   "isn't",
+   "nothing"
+  ],
+  "id": [
+   "tidak",
+   "gak",
+   "ga",
+   "nggak",
+   "enggak",
+   "bukan",
+   "belum",
+   "tak",
+   "ndak"
+  ]
+ },
+ "yes_words": {
+  "en": [
+   "yes",
+   "yeah",
+   "yep",
+   "yup",
+   "sure",
+   "ok",
+   "okay",
+   "alright",
+   "please",
+   "of course",
+   "definitely",
+   "absolutely",
+   "certainly",
+   "for sure",
+   "go ahead",
+   "why not"
+  ],
+  "id": [
+   "ya",
+   "iya",
+   "iyaa",
+   "iyap",
+   "boleh",
+   "mau",
+   "oke",
+   "ok",
+   "sip",
+   "siap",
+   "yuk",
+   "ayo",
+   "tentu",
+   "tentu saja",
+   "pasti",
+   "yes",
+   "gas",
+   "lanjut",
+   "yoi",
+   "yup"
+  ]
+ }
+}
