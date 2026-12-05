@@ -1563,7 +1563,11 @@
      "i'm feeling blue",
      "i feel like crying",
      "i'm upset",
-     "i am so sad today"
+     "i am so sad today",
+     "i am not happy",
+     "i'm not happy",
+     "not happy at all",
+     "i don't feel happy"
     ],
     "id": [
      "aku sedih",
@@ -1573,7 +1577,11 @@
      "hatiku sedih",
      "aku lagi sedih banget",
      "aku kecewa",
-     "aku tidak bahagia"
+     "aku tidak bahagia",
+     "aku tidak senang",
+     "aku gak senang",
+     "aku nggak senang",
+     "lagi gak happy"
     ]
    },
    "responses": {

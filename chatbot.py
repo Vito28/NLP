@@ -287,6 +287,11 @@ class Chatbot:
     def fallback_text(self, lang: str, rng: random.Random | None = None) -> str:
         return self._pick(self.kb["fallback"][lang], rng)
 
+    def unknown_words(self, text: str, lang: str) -> list[str]:
+        """Kata isi Query (setelah normalisasi, stopword, stemming) yang tidak ada di fitur Pattern KB."""
+        known = self._index[lang].vectorizer.vocabulary_
+        return [stem for stem in self.preprocess(text, lang)["stems"] if stem not in known]
+
     def vocabulary(self, lang: str) -> set[str]:
         """Kata yang muncul di Pattern Knowledge Base (setelah ekspansi slang)."""
         return self._typo[lang].vocabulary

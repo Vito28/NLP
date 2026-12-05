@@ -1,6 +1,6 @@
 """Evaluasi chatbot terhadap Test Set (jawaban referensi bergaya LLM).
 
-    python evaluate.py --tune            tuning di Dev Set → data/params.json
+    python evaluate.py --tune            tuning KB + corpus_threshold router di Dev Set → data/params.json
     python evaluate.py --split dev       laporan Dev Set   → reports/results_dev.{md,json}
     python evaluate.py --split test      laporan Held-out  → reports/results_test.{md,json}
 
@@ -22,6 +22,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from chatbot import LANGS, Chatbot, Config, Session
+from vito import Vito
 
 ROOT = Path(__file__).resolve().parent
 DATA, REPORTS = ROOT / "data", ROOT / "reports"
@@ -103,6 +104,108 @@ def dialog_metrics(bot: Chatbot, dialogs: list[dict]) -> dict:
     return {"context_accuracy": correct / total if total else 0.0, "n_turns": total}
 
 
+# ======================================================================= routing & factual (Revisi 2)
+
+# Corpus, KBBI dan web sama-sama jalur Factual Query; mana yang terpakai bergantung pada isi Corpus saat itu,
+# jadi Routing Accuracy menilai keputusan "faktual vs obrolan vs leksikal", bukan isi Corpus.
+FACTUAL_SOURCES = {"corpus", "kbbi", "web"}
+
+
+def _route_group(source: str) -> str:
+    return "factual" if source in FACTUAL_SOURCES else source
+
+
+def routing_metrics(vito, items: list[dict]) -> dict:
+    """Routing Accuracy: `Vito.route` (tanpa jaringan) vs `expected_source`, state baru per item."""
+    from dialogue import ConversationState
+
+    correct, confusions = 0, Counter()
+    for item in items:
+        got = vito.route(item["query"], ConversationState())
+        if _route_group(got) == _route_group(item["expected_source"]):
+            correct += 1
+        else:
+            confusions[(item["expected_source"], got)] += 1
+    return {"accuracy": correct / len(items) if items else 0.0, "n": len(items),
+            "confusions": [[e, g, c] for (e, g), c in confusions.most_common(10)]}
+
+
+def _corpus_query(vito, item: dict) -> str:
+    return " ".join(vito.bot.expand_slang(vito.bot.tokens(item["query"]), item["lang"]))
+
+
+def factual_metrics(vito, items: list[dict]) -> dict:
+    """Top-1 dan MRR@5 judul Passage `corpus.search` vs `gold_title` (item `corpus`), plus `source_accuracy`:
+    proporsi item `corpus`/`web` yang rutenya tepat sama (Corpus menjawab topik yang ada, web untuk yang tidak)."""
+    from dialogue import ConversationState
+
+    scored = [i for i in items if i["expected_source"] == "corpus"]
+    top1 = mrr = 0.0
+    for item in scored:
+        hits = vito.corpus.search(_corpus_query(vito, item), item["lang"], k=10)
+        titles = list(dict.fromkeys(p.title for p, _ in hits))[:5]
+        if titles[:1] == [item["gold_title"]]:
+            top1 += 1
+        if item["gold_title"] in titles:
+            mrr += 1 / (titles.index(item["gold_title"]) + 1)
+    routed = [i for i in items if i["expected_source"] in ("corpus", "web")]
+    exact = sum(vito.route(i["query"], ConversationState()) == i["expected_source"] for i in routed)
+    n = len(scored)
+    return {"top1": top1 / n if n else 0.0, "mrr5": mrr / n if n else 0.0, "n": n,
+            "source_accuracy": exact / len(routed) if routed else 0.0}
+
+
+ROUTER_THRESHOLDS = (0.05, 0.10, 0.15, 0.20, 0.25)
+
+
+def tune_router(vito, routing_items: list[dict], factual_items: list[dict]):
+    """Pilih `corpus_threshold` di Dev Set: maksimalkan Routing Accuracy + Factual Top-1 + source_accuracy.
+    Mengubah `vito.router` di tempat dan mengembalikannya."""
+    from vito import RouterConfig
+
+    best, best_score = None, -1.0
+    for threshold in ROUTER_THRESHOLDS:
+        vito.router = replace(vito.router, corpus_threshold=threshold) if vito.router else RouterConfig(threshold)
+        factual = factual_metrics(vito, factual_items)
+        score = routing_metrics(vito, routing_items)["accuracy"] + factual["top1"] + factual["source_accuracy"]
+        if score > best_score + 1e-9:
+            best, best_score = vito.router, score
+    vito.router = best
+    return best
+
+
+def corpus_ablation(corpus, items: list[dict]) -> list[dict]:
+    """Factual Top-1: TF-IDF word 1–2 (artefak Corpus) vs word 1–2 + char_wb 3–5 yang di-fit di memori."""
+    import functools
+
+    import scipy.sparse
+    from sklearn.preprocessing import normalize
+
+    from corpus import analyze
+
+    scored = [i for i in items if i["expected_source"] == "corpus"]
+    hits = {"word": 0, "char": 0}
+    for lang in LANGS:
+        mine = [i for i in scored if i["lang"] == lang]
+        passages = corpus.passages(lang)
+        if not mine or not passages:
+            continue
+        texts = [p.text for p in passages]
+        word = TfidfVectorizer(analyzer=functools.partial(analyze, lang=lang), sublinear_tf=True).fit(texts)
+        char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True,
+                               min_df=2 if len(texts) > 100 else 1).fit(texts)
+        both = lambda xs: normalize(scipy.sparse.hstack([word.transform(xs), char.transform(xs)]).tocsr())
+        matrices = {"word": word.transform(texts), "char": both(texts)}
+        for item in mine:
+            for name, matrix in matrices.items():
+                query = word.transform([item["query"]]) if name == "word" else both([item["query"]])
+                best = int((matrix @ query.T).toarray().ravel().argmax())
+                hits[name] += passages[best].title == item["gold_title"]
+    n = len(scored) or 1
+    return [{"variant": "Corpus word 1–2", "top1": hits["word"] / n},
+            {"variant": "Corpus + char n-gram", "top1": hits["char"] / n}]
+
+
 # ======================================================================= tuning & ablation
 
 def _objective(bot: Chatbot, items: list[dict], dialogs: list[dict]) -> float:
@@ -162,7 +265,12 @@ def _read(name: str):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-def evaluate_split(bot: Chatbot, kb: dict, norm: dict, split: str) -> dict:
+def _factual_items(split: str) -> list[dict]:
+    path = DATA / "factual_test_set.json"
+    return [i for i in _read("factual_test_set.json") if i["split"] == split] if path.exists() else []
+
+
+def evaluate_split(bot: Chatbot, kb: dict, norm: dict, split: str, vito=None) -> dict:
     items = [i for i in _read("test_set.json") if i["split"] == split]
     dialogs = [d for d in _read("dialog_test_set.json") if d["split"] == split]
     result = {"split": split, "config": asdict(bot.config), "by_language": {}}
@@ -176,6 +284,14 @@ def evaluate_split(bot: Chatbot, kb: dict, norm: dict, split: str) -> dict:
             "dialog": dialog_metrics(bot, scoped_dialogs),
         }
     result["ablation"] = ablation(kb, norm, bot.config, items, dialogs)
+    if vito is not None:
+        factual = _factual_items(split)
+        result["router"] = asdict(vito.router)
+        result["routing"] = {scope: routing_metrics(vito, [i for i in items + factual if scope == "all" or i["lang"] == scope])
+                             for scope in ("all", *LANGS)}
+        result["factual"] = {scope: factual_metrics(vito, [i for i in factual if scope == "all" or i["lang"] == scope])
+                             for scope in ("all", *LANGS)}
+        result["corpus_ablation"] = corpus_ablation(vito.corpus, factual)
     return result
 
 
@@ -200,6 +316,21 @@ def to_markdown(result: dict) -> str:
     lines += ["", "## Ablation", "", "| Varian | Top-1 | OOD F1 | Context Acc. |", "|---|---|---|---|"]
     lines += [f"| {row['variant']} | {pct(row['top1'])} | {pct(row['ood_f1'])} | {pct(row['context_accuracy'])} |"
               for row in result["ablation"]]
+    if "routing" in result:
+        lines += ["", "## Routing (Answer Source)", "",
+                  f"Router: `{json.dumps(result['router'])}`. Corpus/KBBI/web dihitung satu rute \"faktual\".", "",
+                  "| Bahasa | n | Routing Accuracy |", "|---|---|---|"]
+        lines += [f"| {scope} | {m['n']} | **{pct(m['accuracy'])}** |" for scope, m in result["routing"].items()]
+        routing_confusions = result["routing"]["all"]["confusions"]
+        if routing_confusions:
+            lines += ["", "Kesalahan rute (seharusnya → terpilih): " +
+                      ", ".join(f"`{e}` → `{g}` ×{c}" for e, g, c in routing_confusions)]
+        lines += ["", "## Factual (Corpus)", "",
+                  "| Bahasa | n | Top-1 judul | MRR@5 | Source accuracy (corpus vs web) |", "|---|---|---|---|---|"]
+        lines += [f"| {scope} | {m['n']} | **{pct(m['top1'])}** | {m['mrr5']:.3f} | {pct(m['source_accuracy'])} |"
+                  for scope, m in result["factual"].items()]
+        lines += ["", "| Varian Corpus | Top-1 judul |", "|---|---|"]
+        lines += [f"| {row['variant']} | {pct(row['top1'])} |" for row in result["corpus_ablation"]]
     confusions = result["by_language"]["all"]["retrieval"]["confusions"]
     if confusions:
         lines += ["", "## Kesalahan terbanyak (benar → terpilih)", ""]
@@ -210,8 +341,21 @@ def to_markdown(result: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tune", action="store_true", help="tuning di Dev Set dan simpan data/params.json")
+    parser.add_argument("--tune-router", action="store_true",
+                        help="hanya tuning corpus_threshold (setelah Corpus dibangun); bagian kb tidak diubah")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     args = parser.parse_args()
+
+    if args.tune_router:
+        params_path = DATA / "params.json"
+        params = json.loads(params_path.read_text(encoding="utf-8"))
+        vito = Vito.load(DATA, wiki=None)
+        factual = _factual_items("dev")
+        dev_items = [i for i in _read("test_set.json") if i["split"] == "dev"]
+        params["router"] = asdict(tune_router(vito, dev_items + factual, factual))
+        params_path.write_text(json.dumps(params, indent=1), encoding="utf-8")
+        print(f"router -> data/params.json: {params['router']}")
+        return
 
     kb, norm = _read("knowledge_base.json"), _read("normalization.json")
     if args.tune:
@@ -223,11 +367,17 @@ def main() -> None:
         params = json.loads(params_path.read_text(encoding="utf-8")) if params_path.exists() else {}
         params = {"kb": asdict(config), "router": params.get("router", {})}
         params_path.write_text(json.dumps(params, indent=1), encoding="utf-8")
-        print(f"tuned in {time.time() - started:.0f}s -> data/params.json: {asdict(config)}")
+        vito = Vito.load(DATA, wiki=None)
+        factual = _factual_items("dev")
+        router = tune_router(vito, dev_items + factual, factual)
+        params["router"] = asdict(router)
+        params_path.write_text(json.dumps(params, indent=1), encoding="utf-8")
+        print(f"tuned in {time.time() - started:.0f}s -> data/params.json: {json.dumps(params)}")
         return
 
-    bot = Chatbot.load(DATA)
-    result = evaluate_split(bot, kb, norm, args.split)
+    vito = Vito.load(DATA, wiki=None)
+    bot = vito.bot
+    result = evaluate_split(bot, kb, norm, args.split, vito)
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / f"results_{args.split}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     markdown = to_markdown(result)

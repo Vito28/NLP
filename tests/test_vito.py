@@ -162,9 +162,11 @@ def test_history_records_both_sides(vito, state):
 
 
 def test_is_factual():
-    vocabulary = {"nama", "kabar", "capek"}
-    assert is_factual(["siapa", "presiden", "pertama", "indonesia"], "id", vocabulary)
-    assert not is_factual(["asdfgh", "qwerty"], "id", vocabulary)
-    assert not is_factual(["siapa"], "id", vocabulary)
-    assert not is_factual(["apa", "kabar"], "id", vocabulary)
-    assert is_factual(["who", "invented", "the", "calculator"], "en", vocabulary)
+    assert is_factual(["siapa", "presiden", "pertama", "indonesia"], "id", ["presiden"])
+    assert not is_factual(["asdfgh", "qwerty"], "id", ["asdfgh", "qwerty"])
+    assert not is_factual(["siapa", "namamu"], "id", [])
+    assert is_factual(["who", "invented", "the", "calculator"], "en", ["invent", "calculator"])
+
+
+def test_kb_question_with_filler_word_stays_in_kb(vito, state):
+    assert vito.route("apa kabar sebenarnya?", state) == "kb"

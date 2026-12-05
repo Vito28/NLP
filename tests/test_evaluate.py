@@ -1,5 +1,6 @@
 """Tests for evaluate.py (metrics, tuning) and Chatbot.with_params."""
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -68,3 +69,92 @@ def test_tune_returns_cosine_config():
     assert config.matcher in ("ir", "hybrid")
     best = Chatbot(MINI_KB, NORM, config)
     assert retrieval_metrics(best, ITEMS)["top1"] == 1.0
+
+
+# ---------------------------------------------------------------- Revisi 2 Task 13: routing & factual
+
+from corpus import CORPUS_DIR  # noqa: E402
+from test_vito import FakeWiki, make  # noqa: E402
+
+SOURCES = {"kb", "lexicon", "kbbi", "corpus", "web", "fallback"}
+
+
+@pytest.fixture(scope="module")
+def vito(tmp_path_factory):
+    from test_vito import parts as build
+    return make(build.__wrapped__(tmp_path_factory), FakeWiki())
+
+
+def test_routing_metrics_perfect(vito):
+    from evaluate import routing_metrics
+    items = [{"query": "hello", "expected_source": "kb"},
+             {"query": "btw artinya apa?", "expected_source": "lexicon"},
+             {"query": "asdfgh qwerty zxcvb", "expected_source": "fallback"},
+             {"query": "siapa presiden pertama indonesia?", "expected_source": "web"}]
+    result = routing_metrics(vito, items)
+    assert result["accuracy"] == 1.0 and result["n"] == 4 and result["confusions"] == []
+
+
+def test_routing_metrics_counts_confusions(vito):
+    from evaluate import routing_metrics
+    result = routing_metrics(vito, [{"query": "hello", "expected_source": "lexicon"}])
+    assert result["accuracy"] == 0.0 and result["confusions"] == [["lexicon", "kb", 1]]
+
+
+def test_factual_metrics(vito):
+    from evaluate import factual_metrics
+    items = [{"lang": "id", "query": "siapa presiden pertama indonesia?", "expected_source": "corpus", "gold_title": "Soekarno"},
+             {"lang": "en", "query": "what is a cat", "expected_source": "corpus", "gold_title": "Cat"},
+             {"lang": "id", "query": "sinonim senang", "expected_source": "lexicon", "gold_title": None}]
+    assert factual_metrics(vito, items) == {"top1": 1.0, "mrr5": 1.0, "n": 2, "source_accuracy": 1.0}
+
+
+def test_source_accuracy_penalises_corpus_answer_for_web_item(vito):
+    from evaluate import factual_metrics
+    items = [{"lang": "en", "query": "what is a cat", "expected_source": "web", "gold_title": None}]
+    assert factual_metrics(vito, items)["source_accuracy"] == 0.0
+
+
+def test_tune_router_picks_threshold_from_grid(vito):
+    from evaluate import ROUTER_THRESHOLDS, tune_router
+    items = [{"lang": "id", "query": "siapa presiden pertama indonesia?", "expected_source": "corpus", "gold_title": "Soekarno"},
+             {"lang": "en", "query": "who invented the mechanical calculator?", "expected_source": "web", "gold_title": None}]
+    router = tune_router(vito, [], items)
+    assert router.corpus_threshold in ROUTER_THRESHOLDS and vito.router.corpus_threshold == router.corpus_threshold
+
+
+def test_corpus_char_ablation_rows(vito):
+    from evaluate import corpus_ablation
+    items = [{"lang": "en", "query": "what is a cat", "expected_source": "corpus", "gold_title": "Cat"}]
+    rows = corpus_ablation(vito.corpus, items)
+    assert [r["variant"] for r in rows] == ["Corpus word 1–2", "Corpus + char n-gram"]
+    assert all(0 <= r["top1"] <= 1 for r in rows)
+
+
+def test_test_set_has_expected_source():
+    items = json.loads((ROOT / "data/test_set.json").read_text(encoding="utf-8"))
+    assert all(item.get("expected_source") in SOURCES for item in items)
+    assert all(item["expected_source"] == "kb" for item in items if item["intent"] is not None)
+    factual = {"who won the 2018 world cup", "siapa juara piala dunia 2018", "what is the capital of australia"}
+    assert all(item["expected_source"] != "fallback" for item in items if item["query"] in factual)
+
+
+def test_factual_test_set_shape():
+    items = json.loads((ROOT / "data/factual_test_set.json").read_text(encoding="utf-8"))
+    for lang in ("en", "id"):
+        mine = [i for i in items if i["lang"] == lang]
+        kinds = Counter(i["expected_source"] for i in mine)
+        assert len(mine) == 100 and kinds["corpus"] == 80 and kinds["lexicon"] == 15 and kinds["web"] == 5
+        assert Counter(i["split"] for i in mine) == {"dev": 50, "test": 50}
+    assert len({i["id"] for i in items}) == len(items)
+
+
+@pytest.mark.skipif(not (CORPUS_DIR / "passages.sqlite").exists(), reason="Corpus belum dibangun")
+def test_factual_gold_titles_exist_in_corpus():
+    import sqlite3
+    items = json.loads((ROOT / "data/factual_test_set.json").read_text(encoding="utf-8"))
+    with sqlite3.connect(CORPUS_DIR / "passages.sqlite") as db:
+        titles = {(lang, title) for lang, title in db.execute("SELECT DISTINCT lang, title FROM passage")}
+    missing = [(i["lang"], i["gold_title"]) for i in items if i["expected_source"] == "corpus"
+               and (i["lang"], i["gold_title"]) not in titles]
+    assert missing == []

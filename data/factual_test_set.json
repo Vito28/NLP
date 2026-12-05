@@ -1,0 +1,1602 @@
+[
+ {
+  "id": "F0001",
+  "lang": "en",
+  "query": "who was albert einstein",
+  "expected_source": "corpus",
+  "gold_title": "Albert Einstein",
+  "split": "dev"
+ },
+ {
+  "id": "F0002",
+  "lang": "en",
+  "query": "tell me about the moon",
+  "expected_source": "corpus",
+  "gold_title": "Moon",
+  "split": "test"
+ },
+ {
+  "id": "F0003",
+  "lang": "en",
+  "query": "what is the sun made of",
+  "expected_source": "corpus",
+  "gold_title": "Sun",
+  "split": "dev"
+ },
+ {
+  "id": "F0004",
+  "lang": "en",
+  "query": "what is a cat",
+  "expected_source": "corpus",
+  "gold_title": "Cat",
+  "split": "dev"
+ },
+ {
+  "id": "F0005",
+  "lang": "en",
+  "query": "wat is photosynthesis",
+  "expected_source": "corpus",
+  "gold_title": "Photosynthesis",
+  "split": "test"
+ },
+ {
+  "id": "F0006",
+  "lang": "en",
+  "query": "how tall is mount everest",
+  "expected_source": "corpus",
+  "gold_title": "Mount Everest",
+  "split": "dev"
+ },
+ {
+  "id": "F0007",
+  "lang": "en",
+  "query": "how big is the pacific ocean",
+  "expected_source": "corpus",
+  "gold_title": "Pacific Ocean",
+  "split": "test"
+ },
+ {
+  "id": "F0008",
+  "lang": "en",
+  "query": "who was leonardo da vinci",
+  "expected_source": "corpus",
+  "gold_title": "Leonardo da Vinci",
+  "split": "dev"
+ },
+ {
+  "id": "F0009",
+  "lang": "en",
+  "query": "who was william shakespeare",
+  "expected_source": "corpus",
+  "gold_title": "William Shakespeare",
+  "split": "test"
+ },
+ {
+  "id": "F0010",
+  "lang": "en",
+  "query": "when did world war 2 start",
+  "expected_source": "corpus",
+  "gold_title": "World War II",
+  "split": "dev"
+ },
+ {
+  "id": "F0011",
+  "lang": "en",
+  "query": "who was isaac newton",
+  "expected_source": "corpus",
+  "gold_title": "Isaac Newton",
+  "split": "dev"
+ },
+ {
+  "id": "F0012",
+  "lang": "en",
+  "query": "who is charles darwin",
+  "expected_source": "corpus",
+  "gold_title": "Charles Darwin",
+  "split": "test"
+ },
+ {
+  "id": "F0013",
+  "lang": "en",
+  "query": "what does dna do",
+  "expected_source": "corpus",
+  "gold_title": "DNA",
+  "split": "test"
+ },
+ {
+  "id": "F0014",
+  "lang": "en",
+  "query": "how does a volcano erupt",
+  "expected_source": "corpus",
+  "gold_title": "Volcano",
+  "split": "dev"
+ },
+ {
+  "id": "F0015",
+  "lang": "en",
+  "query": "what causes an earthquake",
+  "expected_source": "corpus",
+  "gold_title": "Earthquake",
+  "split": "test"
+ },
+ {
+  "id": "F0016",
+  "lang": "en",
+  "query": "where is jakarta",
+  "expected_source": "corpus",
+  "gold_title": "Jakarta",
+  "split": "test"
+ },
+ {
+  "id": "F0017",
+  "lang": "en",
+  "query": "tell me about indonesia",
+  "expected_source": "corpus",
+  "gold_title": "Indonesia",
+  "split": "test"
+ },
+ {
+  "id": "F0018",
+  "lang": "en",
+  "query": "who was sukarno",
+  "expected_source": "corpus",
+  "gold_title": "Sukarno",
+  "split": "test"
+ },
+ {
+  "id": "F0019",
+  "lang": "en",
+  "query": "where is java island",
+  "expected_source": "corpus",
+  "gold_title": "Java",
+  "split": "test"
+ },
+ {
+  "id": "F0020",
+  "lang": "en",
+  "query": "how is rice grown",
+  "expected_source": "corpus",
+  "gold_title": "Rice",
+  "split": "dev"
+ },
+ {
+  "id": "F0021",
+  "lang": "en",
+  "query": "where does coffee come from",
+  "expected_source": "corpus",
+  "gold_title": "Coffee",
+  "split": "test"
+ },
+ {
+  "id": "F0022",
+  "lang": "en",
+  "query": "what is tea",
+  "expected_source": "corpus",
+  "gold_title": "Tea",
+  "split": "dev"
+ },
+ {
+  "id": "F0023",
+  "lang": "en",
+  "query": "how do you play chess",
+  "expected_source": "corpus",
+  "gold_title": "Chess",
+  "split": "test"
+ },
+ {
+  "id": "F0024",
+  "lang": "en",
+  "query": "what is association football",
+  "expected_source": "corpus",
+  "gold_title": "Association football",
+  "split": "dev"
+ },
+ {
+  "id": "F0025",
+  "lang": "en",
+  "query": "when did the olympic games start",
+  "expected_source": "corpus",
+  "gold_title": "Olympic Games",
+  "split": "test"
+ },
+ {
+  "id": "F0026",
+  "lang": "en",
+  "query": "who invented the internet",
+  "expected_source": "corpus",
+  "gold_title": "Internet",
+  "split": "test"
+ },
+ {
+  "id": "F0027",
+  "lang": "en",
+  "query": "what is a computer",
+  "expected_source": "corpus",
+  "gold_title": "Computer",
+  "split": "test"
+ },
+ {
+  "id": "F0028",
+  "lang": "en",
+  "query": "what is electricity",
+  "expected_source": "corpus",
+  "gold_title": "Electricity",
+  "split": "test"
+ },
+ {
+  "id": "F0029",
+  "lang": "en",
+  "query": "what is gravity",
+  "expected_source": "corpus",
+  "gold_title": "Gravity",
+  "split": "test"
+ },
+ {
+  "id": "F0030",
+  "lang": "en",
+  "query": "what is an atom made of",
+  "expected_source": "corpus",
+  "gold_title": "Atom",
+  "split": "dev"
+ },
+ {
+  "id": "F0031",
+  "lang": "en",
+  "query": "why do we need oxygen",
+  "expected_source": "corpus",
+  "gold_title": "Oxygen",
+  "split": "dev"
+ },
+ {
+  "id": "F0032",
+  "lang": "en",
+  "query": "why is gold valuable",
+  "expected_source": "corpus",
+  "gold_title": "Gold",
+  "split": "dev"
+ },
+ {
+  "id": "F0033",
+  "lang": "en",
+  "query": "what is iron used for",
+  "expected_source": "corpus",
+  "gold_title": "Iron",
+  "split": "test"
+ },
+ {
+  "id": "F0034",
+  "lang": "en",
+  "query": "how are diamonds formed",
+  "expected_source": "corpus",
+  "gold_title": "Diamond",
+  "split": "test"
+ },
+ {
+  "id": "F0035",
+  "lang": "en",
+  "query": "how big is an elephant",
+  "expected_source": "corpus",
+  "gold_title": "Elephant",
+  "split": "dev"
+ },
+ {
+  "id": "F0036",
+  "lang": "en",
+  "query": "where do tigers live",
+  "expected_source": "corpus",
+  "gold_title": "Tiger",
+  "split": "dev"
+ },
+ {
+  "id": "F0037",
+  "lang": "en",
+  "query": "are sharks fish",
+  "expected_source": "corpus",
+  "gold_title": "Shark",
+  "split": "dev"
+ },
+ {
+  "id": "F0038",
+  "lang": "en",
+  "query": "is a whale a mammal",
+  "expected_source": "corpus",
+  "gold_title": "Whale",
+  "split": "dev"
+ },
+ {
+  "id": "F0039",
+  "lang": "en",
+  "query": "why do mosquitoes bite",
+  "expected_source": "corpus",
+  "gold_title": "Mosquito",
+  "split": "dev"
+ },
+ {
+  "id": "F0040",
+  "lang": "en",
+  "query": "what is malaria",
+  "expected_source": "corpus",
+  "gold_title": "Malaria",
+  "split": "test"
+ },
+ {
+  "id": "F0041",
+  "lang": "en",
+  "query": "how does tuberculosis spread",
+  "expected_source": "corpus",
+  "gold_title": "Tuberculosis",
+  "split": "dev"
+ },
+ {
+  "id": "F0042",
+  "lang": "en",
+  "query": "what is the flu",
+  "expected_source": "corpus",
+  "gold_title": "Influenza",
+  "split": "dev"
+ },
+ {
+  "id": "F0043",
+  "lang": "en",
+  "query": "how do vaccines work",
+  "expected_source": "corpus",
+  "gold_title": "Vaccine",
+  "split": "test"
+ },
+ {
+  "id": "F0044",
+  "lang": "en",
+  "query": "who discovered penicillin",
+  "expected_source": "corpus",
+  "gold_title": "Penicillin",
+  "split": "test"
+ },
+ {
+  "id": "F0045",
+  "lang": "en",
+  "query": "how does the heart pump blood",
+  "expected_source": "corpus",
+  "gold_title": "Heart",
+  "split": "test"
+ },
+ {
+  "id": "F0046",
+  "lang": "en",
+  "query": "what does the brain do",
+  "expected_source": "corpus",
+  "gold_title": "Brain",
+  "split": "dev"
+ },
+ {
+  "id": "F0047",
+  "lang": "en",
+  "query": "what is blood made of",
+  "expected_source": "corpus",
+  "gold_title": "Blood",
+  "split": "test"
+ },
+ {
+  "id": "F0048",
+  "lang": "en",
+  "query": "tell me about ancient egypt",
+  "expected_source": "corpus",
+  "gold_title": "Ancient Egypt",
+  "split": "dev"
+ },
+ {
+  "id": "F0049",
+  "lang": "en",
+  "query": "how long is the great wall of china",
+  "expected_source": "corpus",
+  "gold_title": "Great Wall of China",
+  "split": "dev"
+ },
+ {
+  "id": "F0050",
+  "lang": "en",
+  "query": "when did the roman empire fall",
+  "expected_source": "corpus",
+  "gold_title": "Roman Empire",
+  "split": "dev"
+ },
+ {
+  "id": "F0051",
+  "lang": "en",
+  "query": "who was napoleon",
+  "expected_source": "corpus",
+  "gold_title": "Napoleon",
+  "split": "test"
+ },
+ {
+  "id": "F0052",
+  "lang": "en",
+  "query": "who was mahatma gandhi",
+  "expected_source": "corpus",
+  "gold_title": "Mahatma Gandhi",
+  "split": "dev"
+ },
+ {
+  "id": "F0053",
+  "lang": "en",
+  "query": "who was nelson mandela",
+  "expected_source": "corpus",
+  "gold_title": "Nelson Mandela",
+  "split": "test"
+ },
+ {
+  "id": "F0054",
+  "lang": "en",
+  "query": "what was apollo 11",
+  "expected_source": "corpus",
+  "gold_title": "Apollo 11",
+  "split": "test"
+ },
+ {
+  "id": "F0055",
+  "lang": "en",
+  "query": "is there water on mars",
+  "expected_source": "corpus",
+  "gold_title": "Mars",
+  "split": "dev"
+ },
+ {
+  "id": "F0056",
+  "lang": "en",
+  "query": "how big is jupiter",
+  "expected_source": "corpus",
+  "gold_title": "Jupiter",
+  "split": "test"
+ },
+ {
+  "id": "F0057",
+  "lang": "en",
+  "query": "why does saturn have rings",
+  "expected_source": "corpus",
+  "gold_title": "Saturn",
+  "split": "dev"
+ },
+ {
+  "id": "F0058",
+  "lang": "en",
+  "query": "what is a black hole",
+  "expected_source": "corpus",
+  "gold_title": "Black hole",
+  "split": "dev"
+ },
+ {
+  "id": "F0059",
+  "lang": "en",
+  "query": "what is the milky way",
+  "expected_source": "corpus",
+  "gold_title": "Milky Way",
+  "split": "dev"
+ },
+ {
+  "id": "F0060",
+  "lang": "en",
+  "query": "how is a rainbow formed",
+  "expected_source": "corpus",
+  "gold_title": "Rainbow",
+  "split": "test"
+ },
+ {
+  "id": "F0061",
+  "lang": "en",
+  "query": "what causes lightning",
+  "expected_source": "corpus",
+  "gold_title": "Lightning",
+  "split": "dev"
+ },
+ {
+  "id": "F0062",
+  "lang": "en",
+  "query": "what is a tsunami",
+  "expected_source": "corpus",
+  "gold_title": "Tsunami",
+  "split": "test"
+ },
+ {
+  "id": "F0063",
+  "lang": "en",
+  "query": "how long is the amazon river",
+  "expected_source": "corpus",
+  "gold_title": "Amazon River",
+  "split": "dev"
+ },
+ {
+  "id": "F0064",
+  "lang": "en",
+  "query": "where does the nile flow",
+  "expected_source": "corpus",
+  "gold_title": "Nile",
+  "split": "dev"
+ },
+ {
+  "id": "F0065",
+  "lang": "en",
+  "query": "how hot is the sahara",
+  "expected_source": "corpus",
+  "gold_title": "Sahara",
+  "split": "dev"
+ },
+ {
+  "id": "F0066",
+  "lang": "en",
+  "query": "who lives in antarctica",
+  "expected_source": "corpus",
+  "gold_title": "Antarctica",
+  "split": "dev"
+ },
+ {
+  "id": "F0067",
+  "lang": "en",
+  "query": "what is tokyo famous for",
+  "expected_source": "corpus",
+  "gold_title": "Tokyo",
+  "split": "test"
+ },
+ {
+  "id": "F0068",
+  "lang": "en",
+  "query": "tell me abt paris",
+  "expected_source": "corpus",
+  "gold_title": "Paris",
+  "split": "dev"
+ },
+ {
+  "id": "F0069",
+  "lang": "en",
+  "query": "who built the taj mahal",
+  "expected_source": "corpus",
+  "gold_title": "Taj Mahal",
+  "split": "dev"
+ },
+ {
+  "id": "F0070",
+  "lang": "en",
+  "query": "who was mozart",
+  "expected_source": "corpus",
+  "gold_title": "Wolfgang Amadeus Mozart",
+  "split": "test"
+ },
+ {
+  "id": "F0071",
+  "lang": "en",
+  "query": "who was beethoven",
+  "expected_source": "corpus",
+  "gold_title": "Ludwig van Beethoven",
+  "split": "test"
+ },
+ {
+  "id": "F0072",
+  "lang": "en",
+  "query": "who was pablo picasso",
+  "expected_source": "corpus",
+  "gold_title": "Pablo Picasso",
+  "split": "test"
+ },
+ {
+  "id": "F0073",
+  "lang": "en",
+  "query": "who painted the mona lisa",
+  "expected_source": "corpus",
+  "gold_title": "Mona Lisa",
+  "split": "dev"
+ },
+ {
+  "id": "F0074",
+  "lang": "en",
+  "query": "what is buddhism",
+  "expected_source": "corpus",
+  "gold_title": "Buddhism",
+  "split": "test"
+ },
+ {
+  "id": "F0075",
+  "lang": "en",
+  "query": "what is democracy",
+  "expected_source": "corpus",
+  "gold_title": "Democracy",
+  "split": "test"
+ },
+ {
+  "id": "F0076",
+  "lang": "en",
+  "query": "who invented the telephone",
+  "expected_source": "corpus",
+  "gold_title": "Telephone",
+  "split": "dev"
+ },
+ {
+  "id": "F0077",
+  "lang": "en",
+  "query": "who invented the printing press",
+  "expected_source": "corpus",
+  "gold_title": "Printing press",
+  "split": "test"
+ },
+ {
+  "id": "F0078",
+  "lang": "en",
+  "query": "how does a steam engine work",
+  "expected_source": "corpus",
+  "gold_title": "Steam engine",
+  "split": "dev"
+ },
+ {
+  "id": "F0079",
+  "lang": "en",
+  "query": "what did marie curie discover",
+  "expected_source": "corpus",
+  "gold_title": "Marie Curie",
+  "split": "test"
+ },
+ {
+  "id": "F0080",
+  "lang": "en",
+  "query": "what is climate change",
+  "expected_source": "corpus",
+  "gold_title": "Climate change",
+  "split": "test"
+ },
+ {
+  "id": "F0081",
+  "lang": "en",
+  "query": "what does btw mean",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0082",
+  "lang": "en",
+  "query": "synonym of happy",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0083",
+  "lang": "en",
+  "query": "antonym of hot",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0084",
+  "lang": "en",
+  "query": "what does lol stand for",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0085",
+  "lang": "en",
+  "query": "what's the opposite of big",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0086",
+  "lang": "en",
+  "query": "synonyms for tired",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0087",
+  "lang": "en",
+  "query": "what does idk mean",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0088",
+  "lang": "en",
+  "query": "meaning of fr",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0089",
+  "lang": "en",
+  "query": "what does gws mean",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0090",
+  "lang": "en",
+  "query": "another word for sad",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0091",
+  "lang": "en",
+  "query": "what's the opposite of good",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0092",
+  "lang": "en",
+  "query": "what does omg mean",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0093",
+  "lang": "en",
+  "query": "what is a synonym for fast",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0094",
+  "lang": "en",
+  "query": "what does tbh mean",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0095",
+  "lang": "en",
+  "query": "opposite of cold",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0096",
+  "lang": "en",
+  "query": "who invented the pascaline",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0097",
+  "lang": "en",
+  "query": "what is kopi luwak",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0098",
+  "lang": "en",
+  "query": "what is a quokka",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0099",
+  "lang": "en",
+  "query": "who is ki hajar dewantara",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0100",
+  "lang": "en",
+  "query": "who invented the theremin",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0101",
+  "lang": "id",
+  "query": "siapa albert einstein",
+  "expected_source": "corpus",
+  "gold_title": "Albert Einstein",
+  "split": "test"
+ },
+ {
+  "id": "F0102",
+  "lang": "id",
+  "query": "ceritakan tentang bulan",
+  "expected_source": "corpus",
+  "gold_title": "Bulan",
+  "split": "test"
+ },
+ {
+  "id": "F0103",
+  "lang": "id",
+  "query": "matahari itu terbuat dari apa",
+  "expected_source": "corpus",
+  "gold_title": "Matahari",
+  "split": "dev"
+ },
+ {
+  "id": "F0104",
+  "lang": "id",
+  "query": "kucing itu hewan apa",
+  "expected_source": "corpus",
+  "gold_title": "Kucing",
+  "split": "dev"
+ },
+ {
+  "id": "F0105",
+  "lang": "id",
+  "query": "apa itu fotosintesis",
+  "expected_source": "corpus",
+  "gold_title": "Fotosintesis",
+  "split": "test"
+ },
+ {
+  "id": "F0106",
+  "lang": "id",
+  "query": "berapa tinggi gunung everest",
+  "expected_source": "corpus",
+  "gold_title": "Gunung Everest",
+  "split": "test"
+ },
+ {
+  "id": "F0107",
+  "lang": "id",
+  "query": "seberapa luas samudra pasifik",
+  "expected_source": "corpus",
+  "gold_title": "Samudra Pasifik",
+  "split": "test"
+ },
+ {
+  "id": "F0108",
+  "lang": "id",
+  "query": "siapa leonardo da vinci",
+  "expected_source": "corpus",
+  "gold_title": "Leonardo da Vinci",
+  "split": "test"
+ },
+ {
+  "id": "F0109",
+  "lang": "id",
+  "query": "siapa william shakespeare",
+  "expected_source": "corpus",
+  "gold_title": "William Shakespeare",
+  "split": "test"
+ },
+ {
+  "id": "F0110",
+  "lang": "id",
+  "query": "kapan perang dunia 2 dimulai",
+  "expected_source": "corpus",
+  "gold_title": "Perang Dunia II",
+  "split": "test"
+ },
+ {
+  "id": "F0111",
+  "lang": "id",
+  "query": "siapa isaac newton",
+  "expected_source": "corpus",
+  "gold_title": "Isaac Newton",
+  "split": "test"
+ },
+ {
+  "id": "F0112",
+  "lang": "id",
+  "query": "siapa charles darwin",
+  "expected_source": "corpus",
+  "gold_title": "Charles Darwin",
+  "split": "dev"
+ },
+ {
+  "id": "F0113",
+  "lang": "id",
+  "query": "gimana gunung berapi meletus",
+  "expected_source": "corpus",
+  "gold_title": "Gunung berapi",
+  "split": "test"
+ },
+ {
+  "id": "F0114",
+  "lang": "id",
+  "query": "apa penyebab gempa bumi",
+  "expected_source": "corpus",
+  "gold_title": "Gempa bumi",
+  "split": "dev"
+ },
+ {
+  "id": "F0115",
+  "lang": "id",
+  "query": "jakarta itu kota apa",
+  "expected_source": "corpus",
+  "gold_title": "Daerah Khusus Ibukota Jakarta",
+  "split": "dev"
+ },
+ {
+  "id": "F0116",
+  "lang": "id",
+  "query": "ceritakan tentang negara indonesia",
+  "expected_source": "corpus",
+  "gold_title": "Indonesia",
+  "split": "dev"
+ },
+ {
+  "id": "F0117",
+  "lang": "id",
+  "query": "siapa presiden pertama indonesia",
+  "expected_source": "corpus",
+  "gold_title": "Soekarno",
+  "split": "dev"
+ },
+ {
+  "id": "F0118",
+  "lang": "id",
+  "query": "pulau jawa ada di mana",
+  "expected_source": "corpus",
+  "gold_title": "Jawa",
+  "split": "test"
+ },
+ {
+  "id": "F0119",
+  "lang": "id",
+  "query": "gimana cara menanam padi",
+  "expected_source": "corpus",
+  "gold_title": "Padi",
+  "split": "test"
+ },
+ {
+  "id": "F0120",
+  "lang": "id",
+  "query": "kopi berasal dari mana",
+  "expected_source": "corpus",
+  "gold_title": "Kopi",
+  "split": "dev"
+ },
+ {
+  "id": "F0121",
+  "lang": "id",
+  "query": "teh itu apa",
+  "expected_source": "corpus",
+  "gold_title": "Teh",
+  "split": "test"
+ },
+ {
+  "id": "F0122",
+  "lang": "id",
+  "query": "gimana cara main catur",
+  "expected_source": "corpus",
+  "gold_title": "Catur",
+  "split": "dev"
+ },
+ {
+  "id": "F0123",
+  "lang": "id",
+  "query": "sepak bola itu olahraga apa",
+  "expected_source": "corpus",
+  "gold_title": "Sepak bola",
+  "split": "dev"
+ },
+ {
+  "id": "F0124",
+  "lang": "id",
+  "query": "kapan olimpiade pertama diadakan",
+  "expected_source": "corpus",
+  "gold_title": "Olimpiade",
+  "split": "dev"
+ },
+ {
+  "id": "F0125",
+  "lang": "id",
+  "query": "siapa penemu internet",
+  "expected_source": "corpus",
+  "gold_title": "Internet",
+  "split": "dev"
+ },
+ {
+  "id": "F0126",
+  "lang": "id",
+  "query": "komputer itu apa",
+  "expected_source": "corpus",
+  "gold_title": "Komputer",
+  "split": "dev"
+ },
+ {
+  "id": "F0127",
+  "lang": "id",
+  "query": "apa itu listrik",
+  "expected_source": "corpus",
+  "gold_title": "Listrik",
+  "split": "dev"
+ },
+ {
+  "id": "F0128",
+  "lang": "id",
+  "query": "apa itu gravitasi",
+  "expected_source": "corpus",
+  "gold_title": "Gravitasi",
+  "split": "dev"
+ },
+ {
+  "id": "F0129",
+  "lang": "id",
+  "query": "atom terdiri dari apa",
+  "expected_source": "corpus",
+  "gold_title": "Atom",
+  "split": "test"
+ },
+ {
+  "id": "F0130",
+  "lang": "id",
+  "query": "kenapa kita butuh oksigen",
+  "expected_source": "corpus",
+  "gold_title": "Oksigen",
+  "split": "dev"
+ },
+ {
+  "id": "F0131",
+  "lang": "id",
+  "query": "kenapa emas mahal",
+  "expected_source": "corpus",
+  "gold_title": "Emas",
+  "split": "dev"
+ },
+ {
+  "id": "F0132",
+  "lang": "id",
+  "query": "besi dipakai buat apa",
+  "expected_source": "corpus",
+  "gold_title": "Besi",
+  "split": "dev"
+ },
+ {
+  "id": "F0133",
+  "lang": "id",
+  "query": "gimana intan terbentuk",
+  "expected_source": "corpus",
+  "gold_title": "Intan",
+  "split": "test"
+ },
+ {
+  "id": "F0134",
+  "lang": "id",
+  "query": "seberapa besar gajah",
+  "expected_source": "corpus",
+  "gold_title": "Gajah",
+  "split": "test"
+ },
+ {
+  "id": "F0135",
+  "lang": "id",
+  "query": "harimau hidup di mana",
+  "expected_source": "corpus",
+  "gold_title": "Harimau",
+  "split": "dev"
+ },
+ {
+  "id": "F0136",
+  "lang": "id",
+  "query": "hiu itu ikan bukan",
+  "expected_source": "corpus",
+  "gold_title": "Hiu",
+  "split": "test"
+ },
+ {
+  "id": "F0137",
+  "lang": "id",
+  "query": "kenapa nyamuk menggigit",
+  "expected_source": "corpus",
+  "gold_title": "Nyamuk",
+  "split": "dev"
+ },
+ {
+  "id": "F0138",
+  "lang": "id",
+  "query": "apa itu malaria",
+  "expected_source": "corpus",
+  "gold_title": "Malaria",
+  "split": "dev"
+ },
+ {
+  "id": "F0139",
+  "lang": "id",
+  "query": "tbc menular lewat apa",
+  "expected_source": "corpus",
+  "gold_title": "Tuberkulosis",
+  "split": "test"
+ },
+ {
+  "id": "F0140",
+  "lang": "id",
+  "query": "influenza itu penyakit apa",
+  "expected_source": "corpus",
+  "gold_title": "Influenza",
+  "split": "test"
+ },
+ {
+  "id": "F0141",
+  "lang": "id",
+  "query": "gimana cara kerja vaksin",
+  "expected_source": "corpus",
+  "gold_title": "Vaksin",
+  "split": "dev"
+ },
+ {
+  "id": "F0142",
+  "lang": "id",
+  "query": "siapa penemu penisilin",
+  "expected_source": "corpus",
+  "gold_title": "Penisilin",
+  "split": "test"
+ },
+ {
+  "id": "F0143",
+  "lang": "id",
+  "query": "gimana jantung memompa darah",
+  "expected_source": "corpus",
+  "gold_title": "Jantung",
+  "split": "test"
+ },
+ {
+  "id": "F0144",
+  "lang": "id",
+  "query": "otak berfungsi untuk apa",
+  "expected_source": "corpus",
+  "gold_title": "Otak",
+  "split": "test"
+ },
+ {
+  "id": "F0145",
+  "lang": "id",
+  "query": "darah terdiri dari apa",
+  "expected_source": "corpus",
+  "gold_title": "Darah",
+  "split": "dev"
+ },
+ {
+  "id": "F0146",
+  "lang": "id",
+  "query": "ceritakan tentang mesir kuno",
+  "expected_source": "corpus",
+  "gold_title": "Mesir Kuno",
+  "split": "dev"
+ },
+ {
+  "id": "F0147",
+  "lang": "id",
+  "query": "berapa panjang tembok besar tiongkok",
+  "expected_source": "corpus",
+  "gold_title": "Tembok Besar Tiongkok",
+  "split": "test"
+ },
+ {
+  "id": "F0148",
+  "lang": "id",
+  "query": "kapan kekaisaran romawi runtuh",
+  "expected_source": "corpus",
+  "gold_title": "Kekaisaran Romawi",
+  "split": "dev"
+ },
+ {
+  "id": "F0149",
+  "lang": "id",
+  "query": "siapa napoleon bonaparte",
+  "expected_source": "corpus",
+  "gold_title": "Napoleon Bonaparte",
+  "split": "dev"
+ },
+ {
+  "id": "F0150",
+  "lang": "id",
+  "query": "siapa mahatma gandhi",
+  "expected_source": "corpus",
+  "gold_title": "Mahatma Gandhi",
+  "split": "dev"
+ },
+ {
+  "id": "F0151",
+  "lang": "id",
+  "query": "siapa nelson mandela",
+  "expected_source": "corpus",
+  "gold_title": "Nelson Mandela",
+  "split": "test"
+ },
+ {
+  "id": "F0152",
+  "lang": "id",
+  "query": "apa itu apollo 11",
+  "expected_source": "corpus",
+  "gold_title": "Apollo 11",
+  "split": "test"
+ },
+ {
+  "id": "F0153",
+  "lang": "id",
+  "query": "apakah ada air di planet mars",
+  "expected_source": "corpus",
+  "gold_title": "Mars",
+  "split": "test"
+ },
+ {
+  "id": "F0154",
+  "lang": "id",
+  "query": "seberapa besar planet jupiter",
+  "expected_source": "corpus",
+  "gold_title": "Jupiter",
+  "split": "test"
+ },
+ {
+  "id": "F0155",
+  "lang": "id",
+  "query": "kenapa saturnus punya cincin",
+  "expected_source": "corpus",
+  "gold_title": "Saturnus",
+  "split": "dev"
+ },
+ {
+  "id": "F0156",
+  "lang": "id",
+  "query": "apa itu lubang hitam",
+  "expected_source": "corpus",
+  "gold_title": "Lubang hitam",
+  "split": "test"
+ },
+ {
+  "id": "F0157",
+  "lang": "id",
+  "query": "apa itu galaksi bima sakti",
+  "expected_source": "corpus",
+  "gold_title": "Bima Sakti",
+  "split": "test"
+ },
+ {
+  "id": "F0158",
+  "lang": "id",
+  "query": "gimana pelangi terbentuk",
+  "expected_source": "corpus",
+  "gold_title": "Pelangi",
+  "split": "dev"
+ },
+ {
+  "id": "F0159",
+  "lang": "id",
+  "query": "apa penyebab petir",
+  "expected_source": "corpus",
+  "gold_title": "Petir",
+  "split": "test"
+ },
+ {
+  "id": "F0160",
+  "lang": "id",
+  "query": "apa itu tsunami",
+  "expected_source": "corpus",
+  "gold_title": "Tsunami",
+  "split": "dev"
+ },
+ {
+  "id": "F0161",
+  "lang": "id",
+  "query": "berapa panjang sungai amazon",
+  "expected_source": "corpus",
+  "gold_title": "Sungai Amazon",
+  "split": "dev"
+ },
+ {
+  "id": "F0162",
+  "lang": "id",
+  "query": "sungai nil mengalir ke mana",
+  "expected_source": "corpus",
+  "gold_title": "Sungai Nil",
+  "split": "dev"
+ },
+ {
+  "id": "F0163",
+  "lang": "id",
+  "query": "seberapa panas gurun sahara",
+  "expected_source": "corpus",
+  "gold_title": "Gurun Sahara",
+  "split": "test"
+ },
+ {
+  "id": "F0164",
+  "lang": "id",
+  "query": "siapa yang tinggal di antarktika",
+  "expected_source": "corpus",
+  "gold_title": "Antarktika",
+  "split": "dev"
+ },
+ {
+  "id": "F0165",
+  "lang": "id",
+  "query": "siapa yang membangun taj mahal",
+  "expected_source": "corpus",
+  "gold_title": "Taj Mahal",
+  "split": "test"
+ },
+ {
+  "id": "F0166",
+  "lang": "id",
+  "query": "siapa mozart",
+  "expected_source": "corpus",
+  "gold_title": "Wolfgang Amadeus Mozart",
+  "split": "test"
+ },
+ {
+  "id": "F0167",
+  "lang": "id",
+  "query": "siapa beethoven",
+  "expected_source": "corpus",
+  "gold_title": "Ludwig van Beethoven",
+  "split": "test"
+ },
+ {
+  "id": "F0168",
+  "lang": "id",
+  "query": "siapa pelukis mona lisa",
+  "expected_source": "corpus",
+  "gold_title": "Mona Lisa",
+  "split": "test"
+ },
+ {
+  "id": "F0169",
+  "lang": "id",
+  "query": "apa itu demokrasi",
+  "expected_source": "corpus",
+  "gold_title": "Demokrasi",
+  "split": "dev"
+ },
+ {
+  "id": "F0170",
+  "lang": "id",
+  "query": "siapa penemu telepon",
+  "expected_source": "corpus",
+  "gold_title": "Telepon",
+  "split": "dev"
+ },
+ {
+  "id": "F0171",
+  "lang": "id",
+  "query": "gimana cara kerja mesin uap",
+  "expected_source": "corpus",
+  "gold_title": "Mesin uap",
+  "split": "test"
+ },
+ {
+  "id": "F0172",
+  "lang": "id",
+  "query": "apa yang ditemukan marie curie",
+  "expected_source": "corpus",
+  "gold_title": "Marie Curie",
+  "split": "dev"
+ },
+ {
+  "id": "F0173",
+  "lang": "id",
+  "query": "apa itu perubahan iklim",
+  "expected_source": "corpus",
+  "gold_title": "Perubahan iklim",
+  "split": "dev"
+ },
+ {
+  "id": "F0174",
+  "lang": "id",
+  "query": "kapan candi borobudur dibangun",
+  "expected_source": "corpus",
+  "gold_title": "Borobudur",
+  "split": "dev"
+ },
+ {
+  "id": "F0175",
+  "lang": "id",
+  "query": "komodo hidup di mana",
+  "expected_source": "corpus",
+  "gold_title": "Komodo",
+  "split": "test"
+ },
+ {
+  "id": "F0176",
+  "lang": "id",
+  "query": "orang utan itu hewan apa",
+  "expected_source": "corpus",
+  "gold_title": "Orang utan",
+  "split": "test"
+ },
+ {
+  "id": "F0177",
+  "lang": "id",
+  "query": "siapa mohammad hatta",
+  "expected_source": "corpus",
+  "gold_title": "Mohammad Hatta",
+  "split": "dev"
+ },
+ {
+  "id": "F0178",
+  "lang": "id",
+  "query": "apa itu kerajaan majapahit",
+  "expected_source": "corpus",
+  "gold_title": "Majapahit",
+  "split": "test"
+ },
+ {
+  "id": "F0179",
+  "lang": "id",
+  "query": "apa itu pancasila",
+  "expected_source": "corpus",
+  "gold_title": "Pancasila",
+  "split": "dev"
+ },
+ {
+  "id": "F0180",
+  "lang": "id",
+  "query": "kapan krakatau meletus",
+  "expected_source": "corpus",
+  "gold_title": "Krakatau",
+  "split": "test"
+ },
+ {
+  "id": "F0181",
+  "lang": "id",
+  "query": "btw artinya apa",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0182",
+  "lang": "id",
+  "query": "sinonim senang",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0183",
+  "lang": "id",
+  "query": "antonim panas",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0184",
+  "lang": "id",
+  "query": "gabut itu apa sih",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0185",
+  "lang": "id",
+  "query": "lawan kata besar",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0186",
+  "lang": "id",
+  "query": "sinonim capek",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0187",
+  "lang": "id",
+  "query": "otw artinya apa",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0188",
+  "lang": "id",
+  "query": "arti santuy",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0189",
+  "lang": "id",
+  "query": "persamaan kata sedih",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0190",
+  "lang": "id",
+  "query": "kebalikan dari baik",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0191",
+  "lang": "id",
+  "query": "baper maksudnya apa",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0192",
+  "lang": "id",
+  "query": "sinonim cepat apa aja",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0193",
+  "lang": "id",
+  "query": "wkwk artinya apa",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0194",
+  "lang": "id",
+  "query": "lawan kata dingin",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0195",
+  "lang": "id",
+  "query": "gws itu apa",
+  "expected_source": "lexicon",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0196",
+  "lang": "id",
+  "query": "siapa penemu pascaline",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0197",
+  "lang": "id",
+  "query": "apa itu kopi luwak",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0198",
+  "lang": "id",
+  "query": "apa itu quokka",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "test"
+ },
+ {
+  "id": "F0199",
+  "lang": "id",
+  "query": "siapa pencipta alat musik theremin",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "dev"
+ },
+ {
+  "id": "F0200",
+  "lang": "id",
+  "query": "apa itu tari saman gayo lues",
+  "expected_source": "web",
+  "gold_title": null,
+  "split": "dev"
+ }
+]

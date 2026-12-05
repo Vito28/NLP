@@ -160,6 +160,14 @@ class Corpus:
         passages = self._passages([int(rows[i]) for i in top])
         return [(passages[int(rows[i])], float(min(scores[i], 1.0))) for i in top if int(rows[i]) in passages]
 
+    def passages(self, lang: str) -> list[Passage]:
+        """Semua Passage satu bahasa (untuk evaluasi/ablation)."""
+        if self._db is None:
+            return []
+        with self._lock:
+            rows = self._db.execute("SELECT * FROM passage WHERE lang=? ORDER BY id", (lang,)).fetchall()
+        return [Passage(*row) for row in rows]
+
     def kbbi(self, lemma: str) -> Passage | None:
         if self._db is None:
             return None

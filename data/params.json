@@ -16,5 +16,8 @@
   "semantic_weight": 0.0,
   "use_semantic": true
  },
- "router": {}
+ "router": {
+  "corpus_threshold": 0.05,
+  "kb_trust": 0.4
+ }
 }

@@ -28,8 +28,8 @@ DATA = ROOT / "data"
 MAX_QUERY = 500
 QUESTION_WORDS = {
     "id": {"apa", "apakah", "siapa", "siapakah", "kapan", "dimana", "mana", "mengapa", "kenapa", "bagaimana",
-           "berapa", "jelaskan", "ceritakan", "sebutkan"},
-    "en": {"what", "who", "whom", "whose", "when", "where", "why", "how", "which", "explain", "tell", "describe"},
+           "berapa", "jelaskan", "ceritakan", "sebutkan", "rangkum", "rangkumkan"},
+    "en": {"what", "who", "whom", "whose", "when", "where", "why", "how", "which", "explain", "tell", "describe", "summarize", "summarise"},
 }
 FILLER = {"id": {"itu", "adalah", "ialah", "yang", "dong", "sih", "ya", "kah", "tentang", "dari", "di", "ke", "si", "sang"},
           "en": {"is", "are", "was", "were", "the", "a", "an", "of", "about", "me", "did", "does", "do", "to", "in"}}
@@ -65,12 +65,12 @@ class Answer:
 @dataclass
 class RouterConfig:
     corpus_threshold: float = 0.15
+    kb_trust: float = 0.4          # Intent KB dengan skor ≥ ini hanya dikalahkan Factual Query bila > ½ kata isinya asing
 
 
-def is_factual(tokens: list[str], lang: str, kb_vocabulary: set[str]) -> bool:
-    """Factual Query: ada kata tanya dan ≥ 1 kata isi yang tidak dikenal Knowledge Base."""
+def is_factual(tokens: list[str], lang: str, unknown: list[str]) -> bool:
+    """Factual Query: ada kata tanya dan ≥ 1 kata isi yang tidak dikenal Knowledge Base (`Chatbot.unknown_words`)."""
     questions = QUESTION_WORDS["id"] | QUESTION_WORDS["en"]
-    unknown = [t for t in _topic(tokens) if t not in kb_vocabulary]
     return any(t in questions for t in tokens) and bool(unknown)
 
 
@@ -149,8 +149,12 @@ class Vito:
             replies = self.lexicon.opener_reply(opener, turn.lang)
             prefix = _with_name(self.bot._pick(replies, rng), state.user_name) + " " if replies else ""
         resolved = resolve_pronouns(self.bot.expand_slang(tokens, lang), state.last_topic)
-        vocabulary = self.bot.vocabulary("id") | self.bot.vocabulary("en")
-        if is_factual(resolved, lang, vocabulary):
+        resolved_text = " ".join(resolved)
+        unknown = self.bot.unknown_words(resolved_text, lang)
+        content = self.bot.preprocess(resolved_text, lang)["stems"]
+        kb_is_weak = turn.intent is None or turn.score < self.router.kb_trust
+        mostly_unknown = len(unknown) > len(content) / 2
+        if is_factual(resolved, lang, unknown) and (kb_is_weak or mostly_unknown):
             # Kecocokan KB pada Query faktual hanya bertumpu pada kata tanya ("siapa …" → bot_name): jangan dipakai.
             factual = self._factual(resolved, lang, state, dry_run)
             if not factual:
