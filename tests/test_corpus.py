@@ -24,8 +24,9 @@ def fake_api(url, params):
         titles = params["titles"].split("|")
         return {"query": {"pages": [{"title": t, "extract": SOEKARNO if t == "Soekarno" else "x"} for t in titles]}}
     if params.get("list") == "allpages":
-        return {"query": {"allpages": [{"title": "Wikipedia:Vital articles/Level/4/People"},
-                                       {"title": "Wikipedia:Vital articles/Level/4/Article alerts"}]}}
+        assert params["apprefix"] == "Vital_articles/Level_4/" and params["apfilterredir"] == "nonredirects"
+        return {"query": {"allpages": [{"title": "Wikipedia:Vital articles/Level 4/People"},
+                                       {"title": "Wikipedia:Vital articles/Level 4/Article alerts"}]}}
     if params.get("prop") == "links":
         return {"query": {"pages": [{"title": params["titles"], "links": [
             {"ns": 0, "title": "Albert Einstein"}, {"ns": 0, "title": "Cat"}, {"ns": 4, "title": "Wikipedia:X"}]}]}}

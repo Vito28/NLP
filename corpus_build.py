@@ -30,7 +30,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from corpus import CORPUS_DIR, DATA, LANGS, Passage, analyze
 
 USER_AGENT = "VitoChatbot/0.2 (educational project)"
-VITAL_PREFIX = "Vital_articles/Level/4/"
+VITAL_PREFIX = "Vital_articles/Level_4/"        # dipindah dari "Level/4/" (kini hanya redirect)
 VITAL_SKIP = ("alerts", "Archive", "Draft", "Removed", "Candidates")
 TITLE_SKIP = ("Main_Page", "Halaman_Utama", "-")
 NAMESPACE_MARK = ":"           # Special:, Istimewa:, Wikipedia:, Berkas: …
@@ -87,14 +87,15 @@ def page_url(title: str, lang: str) -> str:
 
 def _vital_titles(get_json) -> list[str]:
     pages = get_json(_api("en"), {"action": "query", "list": "allpages", "apprefix": VITAL_PREFIX, "apnamespace": 4,
-                                  "aplimit": "max", "format": "json", "formatversion": 2})["query"]["allpages"]
+                                  "aplimit": "max", "apfilterredir": "nonredirects", "format": "json",
+                                  "formatversion": 2})["query"]["allpages"]
     titles: list[str] = []
     for page in pages:
         name = page["title"]
-        if name.rstrip("/").endswith("Level/4") or any(word in name for word in VITAL_SKIP):
+        if any(word in name for word in VITAL_SKIP):
             continue
         params = {"action": "query", "prop": "links", "titles": name, "plnamespace": 0, "pllimit": "max",
-                  "format": "json", "formatversion": 2}
+                  "redirects": 1, "format": "json", "formatversion": 2}
         while True:
             data = get_json(_api("en"), params)
             for result in data["query"]["pages"]:
