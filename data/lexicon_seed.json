@@ -83,7 +83,8 @@
    },
    "opener": null,
    "related_to": [],
-   "wordnet": "01125429-a"
+   "wordnet": "01125429-a",
+   "antonym": "GOOD"
   },
   "BOT_NAME": {
    "canonical": {
@@ -101,7 +102,8 @@
    },
    "opener": null,
    "related_to": [],
-   "wordnet": "01123148-a"
+   "wordnet": "01123148-a",
+   "antonym": "BAD"
   },
   "GOODBYE": {
    "canonical": {
@@ -146,7 +148,8 @@
    },
    "opener": null,
    "related_to": [],
-   "wordnet": "01148283-a"
+   "wordnet": "01148283-a",
+   "antonym": "SAD"
   },
   "HOW_ARE_YOU": {
    "canonical": {
@@ -173,7 +176,8 @@
    },
    "opener": null,
    "related_to": [],
-   "wordnet": null
+   "wordnet": null,
+   "antonym": "YES"
   },
   "OKAY": {
    "canonical": {
@@ -191,7 +195,8 @@
    },
    "opener": null,
    "related_to": [],
-   "wordnet": "01361863-a"
+   "wordnet": "01361863-a",
+   "antonym": "HAPPY"
   },
   "SCARED": {
    "canonical": {
@@ -254,7 +259,8 @@
    },
    "opener": null,
    "related_to": [],
-   "wordnet": null
+   "wordnet": null,
+   "antonym": "NO"
   }
  },
  "forms": [
@@ -266,7 +272,7 @@
    "expansion": "you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Are u coming to the party tonight?"
   },
   {
    "text": "ya",
@@ -276,7 +282,7 @@
    "expansion": "you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "See ya tomorrow at school!"
   },
   {
    "text": "yu",
@@ -286,7 +292,7 @@
    "expansion": "you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Did yu eat already?"
   },
   {
    "text": "ur",
@@ -296,7 +302,7 @@
    "expansion": "your",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Is that ur new phone?"
   },
   {
    "text": "urs",
@@ -306,7 +312,7 @@
    "expansion": "yours",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "This book is mine, that one is urs."
   },
   {
    "text": "r",
@@ -316,7 +322,7 @@
    "expansion": "are",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Where r you right now?"
   },
   {
    "text": "ru",
@@ -326,7 +332,7 @@
    "expansion": "are you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ru okay? You seem quiet today."
   },
   {
    "text": "y",
@@ -336,7 +342,7 @@
    "expansion": "why",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Y are you still awake?"
   },
   {
    "text": "pls",
@@ -346,7 +352,7 @@
    "expansion": "please",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pls send me the notes later."
   },
   {
    "text": "plz",
@@ -356,7 +362,7 @@
    "expansion": "please",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Can you help me with this plz?"
   },
   {
    "text": "plss",
@@ -366,7 +372,7 @@
    "expansion": "please",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Plss tell me the answer!"
   },
   {
    "text": "pleas",
@@ -376,7 +382,7 @@
    "expansion": "please",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pleas call me when you get home."
   },
   {
    "text": "thx",
@@ -386,7 +392,7 @@
    "expansion": "thanks",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Thx for the ride!"
   },
   {
    "text": "thnx",
@@ -396,7 +402,7 @@
    "expansion": "thanks",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Thnx, that was really helpful."
   },
   {
    "text": "tnx",
@@ -406,7 +412,7 @@
    "expansion": "thanks",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tnx for waiting for me."
   },
   {
    "text": "thanx",
@@ -416,7 +422,7 @@
    "expansion": "thanks",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Thanx a lot for the gift!"
   },
   {
    "text": "ty",
@@ -426,7 +432,7 @@
    "expansion": "thank you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ty for the birthday wishes!"
   },
   {
    "text": "tysm",
@@ -436,7 +442,7 @@
    "expansion": "thank you so much",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tysm for helping me move!"
   },
   {
    "text": "tq",
@@ -446,7 +452,7 @@
    "expansion": "thank you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tq for the coffee this morning."
   },
   {
    "text": "idk",
@@ -454,9 +460,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "i do not know",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a way to say you are not sure about something",
+   "meaning_id": "cara bilang kamu tidak tahu atau tidak yakin",
+   "example": "Idk what to eat for dinner."
   },
   {
    "text": "idc",
@@ -464,9 +470,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "i do not care",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a way to say something does not matter to you",
+   "meaning_id": "cara bilang kamu tidak peduli atau tidak masalah",
+   "example": "Idc where we eat, you choose."
   },
   {
    "text": "imo",
@@ -474,9 +480,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "in my opinion",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "used before giving your personal opinion",
+   "meaning_id": "dipakai sebelum menyampaikan pendapat pribadi",
+   "example": "Imo the first movie was better."
   },
   {
    "text": "btw",
@@ -484,9 +490,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "by the way",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "used to add something or change the topic",
+   "meaning_id": "ngomong-ngomong; dipakai untuk menambah info atau ganti topik",
+   "example": "Btw, did you finish the homework?"
   },
   {
    "text": "brb",
@@ -494,9 +500,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "be right back",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a quick note that you will be away for a moment",
+   "meaning_id": "pamit sebentar dan akan segera kembali",
+   "example": "Brb, someone is at the door."
   },
   {
    "text": "gtg",
@@ -504,9 +510,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "got to go",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a quick way to say you have to leave now",
+   "meaning_id": "pamit karena harus pergi sekarang",
+   "example": "Gtg, my mom is calling me."
   },
   {
    "text": "g2g",
@@ -514,9 +520,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "got to go",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a quick way to say you have to leave now",
+   "meaning_id": "pamit karena harus pergi sekarang",
+   "example": "G2g, the bus is here!"
   },
   {
    "text": "ttyl",
@@ -524,9 +530,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "talk to you later",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a goodbye meaning we will chat again later",
+   "meaning_id": "salam pamit, artinya nanti ngobrol lagi",
+   "example": "I'm busy now, ttyl!"
   },
   {
    "text": "omg",
@@ -534,9 +540,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "oh my god",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "an expression of surprise or excitement",
+   "meaning_id": "ungkapan kaget atau senang sekali",
+   "example": "Omg, I can't believe we won!"
   },
   {
    "text": "lol",
@@ -544,9 +550,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "shows that something made you laugh",
+   "meaning_id": "menandakan sesuatu lucu atau bikin ketawa",
+   "example": "That video was so funny lol."
   },
   {
    "text": "lmao",
@@ -554,9 +560,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "shows that something is really funny",
+   "meaning_id": "menandakan sesuatu sangat lucu",
+   "example": "Lmao, your joke was hilarious."
   },
   {
    "text": "rofl",
@@ -564,9 +570,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "shows that something is extremely funny",
+   "meaning_id": "menandakan sesuatu lucu banget sampai ngakak",
+   "example": "Rofl, I almost fell off my chair."
   },
   {
    "text": "hehe",
@@ -574,9 +580,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a soft or shy laugh",
+   "meaning_id": "tawa kecil atau malu-malu",
+   "example": "Hehe, I ate your last cookie."
   },
   {
    "text": "hihi",
@@ -584,9 +590,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a soft, playful laugh",
+   "meaning_id": "tawa kecil yang manis",
+   "example": "Hihi, that's a secret."
   },
   {
    "text": "wbu",
@@ -594,9 +600,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "what about you",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "asking the other person the same question back",
+   "meaning_id": "menanyakan balik hal yang sama ke lawan bicara",
+   "example": "I'm good, wbu?"
   },
   {
    "text": "hbu",
@@ -604,9 +610,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "how about you",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "asking the other person the same question back",
+   "meaning_id": "menanyakan balik hal yang sama ke lawan bicara",
+   "example": "I had pizza for lunch, hbu?"
   },
   {
    "text": "wyd",
@@ -614,9 +620,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "what are you doing",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "asking what someone is busy with now",
+   "meaning_id": "menanyakan sedang apa",
+   "example": "Hey, wyd tonight?"
   },
   {
    "text": "hru",
@@ -624,9 +630,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "how are you",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a casual way to ask how someone is",
+   "meaning_id": "cara santai menanyakan kabar",
+   "example": "Hey hru today?"
   },
   {
    "text": "nm",
@@ -634,9 +640,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "not much",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "means nothing special is happening",
+   "meaning_id": "artinya tidak ada yang spesial",
+   "example": "Nm, just watching TV."
   },
   {
    "text": "nvm",
@@ -644,9 +650,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "never mind",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "means forget what I said, it is not important anymore",
+   "meaning_id": "artinya lupakan saja, sudah tidak penting",
+   "example": "Nvm, I found my keys."
   },
   {
    "text": "gm",
@@ -656,7 +662,7 @@
    "expansion": "good morning",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gm! Did you sleep well?"
   },
   {
    "text": "gn",
@@ -666,7 +672,7 @@
    "expansion": "good night",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gn, see you tomorrow!"
   },
   {
    "text": "ge",
@@ -676,7 +682,7 @@
    "expansion": "good evening",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ge everyone, dinner is ready."
   },
   {
    "text": "cuz",
@@ -686,7 +692,7 @@
    "expansion": "because",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I stayed home cuz it was raining."
   },
   {
    "text": "coz",
@@ -696,7 +702,7 @@
    "expansion": "because",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm tired coz I worked late."
   },
   {
    "text": "cos",
@@ -706,7 +712,7 @@
    "expansion": "because",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm happy cos it's Friday."
   },
   {
    "text": "bc",
@@ -716,7 +722,7 @@
    "expansion": "because",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I left early bc I had a headache."
   },
   {
    "text": "becuz",
@@ -726,7 +732,7 @@
    "expansion": "because",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm late becuz of traffic."
   },
   {
    "text": "cause",
@@ -736,7 +742,7 @@
    "expansion": "because",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm hungry cause I skipped lunch."
   },
   {
    "text": "gonna",
@@ -746,7 +752,7 @@
    "expansion": "going to",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm gonna call you later."
   },
   {
    "text": "wanna",
@@ -756,7 +762,7 @@
    "expansion": "want to",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Do you wanna watch a movie?"
   },
   {
    "text": "gotta",
@@ -766,7 +772,7 @@
    "expansion": "got to",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I gotta finish this report tonight."
   },
   {
    "text": "kinda",
@@ -776,7 +782,7 @@
    "expansion": "kind of",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm kinda tired today."
   },
   {
    "text": "sorta",
@@ -786,7 +792,7 @@
    "expansion": "sort of",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "It's sorta like a sandwich."
   },
   {
    "text": "lemme",
@@ -796,7 +802,7 @@
    "expansion": "let me",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lemme check my calendar."
   },
   {
    "text": "gimme",
@@ -806,7 +812,7 @@
    "expansion": "give me",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gimme a second, I'm almost done."
   },
   {
    "text": "dunno",
@@ -816,7 +822,7 @@
    "expansion": "do not know",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I dunno where he went."
   },
   {
    "text": "ain't",
@@ -986,7 +992,7 @@
    "expansion": "what is",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wats your favorite song?"
   },
   {
    "text": "how's",
@@ -1456,7 +1462,7 @@
    "expansion": "love",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Luv you, see you soon!"
   },
   {
    "text": "lov",
@@ -1466,7 +1472,7 @@
    "expansion": "love",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I lov this song so much."
   },
   {
    "text": "b4",
@@ -1476,7 +1482,7 @@
    "expansion": "before",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Call me b4 you leave."
   },
   {
    "text": "2day",
@@ -1486,7 +1492,7 @@
    "expansion": "today",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I have two exams 2day."
   },
   {
    "text": "tday",
@@ -1496,7 +1502,7 @@
    "expansion": "today",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tday was a long day."
   },
   {
    "text": "2morrow",
@@ -1506,7 +1512,7 @@
    "expansion": "tomorrow",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "See you 2morrow morning."
   },
   {
    "text": "tmrw",
@@ -1516,7 +1522,7 @@
    "expansion": "tomorrow",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Let's meet tmrw at noon."
   },
   {
    "text": "tmr",
@@ -1526,7 +1532,7 @@
    "expansion": "tomorrow",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'll send it tmr."
   },
   {
    "text": "tomoz",
@@ -1536,7 +1542,7 @@
    "expansion": "tomorrow",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Are you free tomoz?"
   },
   {
    "text": "tonite",
@@ -1546,7 +1552,7 @@
    "expansion": "tonight",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Party at my place tonite!"
   },
   {
    "text": "nite",
@@ -1556,7 +1562,7 @@
    "expansion": "night",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Good nite, sleep well."
   },
   {
    "text": "gud",
@@ -1566,7 +1572,7 @@
    "expansion": "good",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "The food was really gud."
   },
   {
    "text": "gd",
@@ -1576,7 +1582,7 @@
    "expansion": "good",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gd job on your presentation!"
   },
   {
    "text": "gr8",
@@ -1586,7 +1592,7 @@
    "expansion": "great",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "That sounds gr8, count me in!"
   },
   {
    "text": "k",
@@ -1596,7 +1602,7 @@
    "expansion": "okay",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "K, I'll be there at five."
   },
   {
    "text": "kk",
@@ -1606,7 +1612,7 @@
    "expansion": "okay",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kk, see you then."
   },
   {
    "text": "ok",
@@ -1616,7 +1622,7 @@
    "expansion": "okay",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ok, let's do it."
   },
   {
    "text": "okie",
@@ -1626,7 +1632,7 @@
    "expansion": "okay",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Okie, I'll wait for you."
   },
   {
    "text": "okey",
@@ -1636,7 +1642,7 @@
    "expansion": "okay",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Okey, sounds like a plan."
   },
   {
    "text": "oki",
@@ -1646,7 +1652,7 @@
    "expansion": "okay",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Oki, thanks for telling me."
   },
   {
    "text": "yea",
@@ -1656,7 +1662,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yea, I saw that movie too."
   },
   {
    "text": "yeah",
@@ -1666,7 +1672,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yeah, that's right."
   },
   {
    "text": "yep",
@@ -1676,7 +1682,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yep, I'm on my way."
   },
   {
    "text": "yup",
@@ -1686,7 +1692,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yup, I finished it."
   },
   {
    "text": "ye",
@@ -1696,7 +1702,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ye, I'll come with you."
   },
   {
    "text": "yess",
@@ -1706,7 +1712,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yess, we won the game!"
   },
   {
    "text": "yas",
@@ -1716,7 +1722,7 @@
    "expansion": "yes",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yas, I love that outfit!"
   },
   {
    "text": "nah",
@@ -1726,7 +1732,7 @@
    "expansion": "no",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Nah, I'm not hungry."
   },
   {
    "text": "nope",
@@ -1736,7 +1742,7 @@
    "expansion": "no",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Nope, I haven't seen it."
   },
   {
    "text": "naw",
@@ -1746,7 +1752,7 @@
    "expansion": "no",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Naw, I'll stay home tonight."
   },
   {
    "text": "bday",
@@ -1756,7 +1762,7 @@
    "expansion": "birthday",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Happy bday! Have a great one!"
   },
   {
    "text": "fav",
@@ -1766,7 +1772,7 @@
    "expansion": "favorite",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pizza is my fav food."
   },
   {
    "text": "fave",
@@ -1776,7 +1782,7 @@
    "expansion": "favorite",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "This is my fave song right now."
   },
   {
    "text": "favourite",
@@ -1806,7 +1812,7 @@
    "expansion": "message",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Send me a msg when you arrive."
   },
   {
    "text": "pic",
@@ -1816,7 +1822,7 @@
    "expansion": "picture",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Can you send me a pic of the view?"
   },
   {
    "text": "ppl",
@@ -1826,7 +1832,7 @@
    "expansion": "people",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "So many ppl at the mall today."
   },
   {
    "text": "prolly",
@@ -1836,7 +1842,7 @@
    "expansion": "probably",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'll prolly be late."
   },
   {
    "text": "probs",
@@ -1846,7 +1852,7 @@
    "expansion": "probably",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "It's probs going to rain."
   },
   {
    "text": "rly",
@@ -1856,7 +1862,7 @@
    "expansion": "really",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I rly need some coffee."
   },
   {
    "text": "rlly",
@@ -1866,7 +1872,7 @@
    "expansion": "really",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "That's rlly cool!"
   },
   {
    "text": "srsly",
@@ -1876,7 +1882,7 @@
    "expansion": "seriously",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Srsly, you have to try this cake."
   },
   {
    "text": "sry",
@@ -1886,7 +1892,7 @@
    "expansion": "sorry",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Sry I missed your call."
   },
   {
    "text": "srry",
@@ -1896,7 +1902,7 @@
    "expansion": "sorry",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Srry, I forgot to reply."
   },
   {
    "text": "soz",
@@ -1906,7 +1912,7 @@
    "expansion": "sorry",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Soz, I was in a meeting."
   },
   {
    "text": "tho",
@@ -1916,7 +1922,7 @@
    "expansion": "though",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "It's cold tho, bring a jacket."
   },
   {
    "text": "thru",
@@ -1926,7 +1932,7 @@
    "expansion": "through",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I got thru the hard part."
   },
   {
    "text": "wat",
@@ -1936,7 +1942,7 @@
    "expansion": "what",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wat time is it?"
   },
   {
    "text": "wut",
@@ -1946,7 +1952,7 @@
    "expansion": "what",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wut did you just say?"
   },
   {
    "text": "wht",
@@ -1956,7 +1962,7 @@
    "expansion": "what",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wht are you doing later?"
   },
   {
    "text": "wen",
@@ -1966,7 +1972,7 @@
    "expansion": "when",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wen does the movie start?"
   },
   {
    "text": "wer",
@@ -1976,7 +1982,7 @@
    "expansion": "where",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wer are you now?"
   },
   {
    "text": "hw",
@@ -1986,7 +1992,7 @@
    "expansion": "how",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Hw was your trip?"
   },
   {
    "text": "abt",
@@ -1996,7 +2002,7 @@
    "expansion": "about",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "What do you think abt this?"
   },
   {
    "text": "bout",
@@ -2006,7 +2012,7 @@
    "expansion": "about",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tell me bout your day."
   },
   {
    "text": "cn",
@@ -2016,7 +2022,7 @@
    "expansion": "can",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cn you pick me up?"
   },
   {
    "text": "cud",
@@ -2026,7 +2032,7 @@
    "expansion": "could",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cud you send me the link?"
   },
   {
    "text": "wud",
@@ -2036,7 +2042,7 @@
    "expansion": "would",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Wud you like some tea?"
   },
   {
    "text": "shud",
@@ -2046,7 +2052,7 @@
    "expansion": "should",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "You shud get some rest."
   },
   {
    "text": "rn",
@@ -2056,7 +2062,7 @@
    "expansion": "right now",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm at the gym rn."
   },
   {
    "text": "atm",
@@ -2066,7 +2072,7 @@
    "expansion": "at the moment",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "I'm busy atm, call you later."
   },
   {
    "text": "asap",
@@ -2074,9 +2080,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "as soon as possible",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "as quickly as you can",
+   "meaning_id": "secepat mungkin",
+   "example": "Please reply asap."
   },
   {
    "text": "np",
@@ -2084,9 +2090,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "no problem",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a friendly reply to thanks",
+   "meaning_id": "balasan ramah untuk ucapan terima kasih",
+   "example": "Np, happy to help!"
   },
   {
    "text": "nw",
@@ -2094,9 +2100,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "no worries",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "means it is fine, do not worry",
+   "meaning_id": "artinya santai saja, jangan khawatir",
+   "example": "Nw, take your time."
   },
   {
    "text": "yw",
@@ -2106,7 +2112,7 @@
    "expansion": "you are welcome",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yw, anytime!"
   },
   {
    "text": "wassup",
@@ -2114,9 +2120,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "what is up",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a casual greeting asking what is happening",
+   "meaning_id": "sapaan santai, menanyakan ada kabar apa",
+   "example": "Wassup man, long time no see!"
   },
   {
    "text": "whassup",
@@ -2124,9 +2130,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "what is up",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a casual greeting asking what is happening",
+   "meaning_id": "sapaan santai, menanyakan ada kabar apa",
+   "example": "Whassup, everyone!"
   },
   {
    "text": "sup",
@@ -2134,9 +2140,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "what is up",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a casual greeting asking what is happening",
+   "meaning_id": "sapaan santai, menanyakan ada kabar apa",
+   "example": "Sup, what are you up to?"
   },
   {
    "text": "wazzup",
@@ -2144,9 +2150,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "what is up",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a casual greeting asking what is happening",
+   "meaning_id": "sapaan santai, menanyakan ada kabar apa",
+   "example": "Wazzup, buddy!"
   },
   {
    "text": "hiya",
@@ -2156,7 +2162,7 @@
    "expansion": "hi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Hiya! Nice to see you."
   },
   {
    "text": "heya",
@@ -2166,7 +2172,7 @@
    "expansion": "hey",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Heya, how's it going?"
   },
   {
    "text": "hai",
@@ -2176,7 +2182,7 @@
    "expansion": "hi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Hai, are you free later?"
   },
   {
    "text": "helo",
@@ -2186,7 +2192,7 @@
    "expansion": "hello",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Helo, is anyone there?"
   },
   {
    "text": "hallo",
@@ -2226,7 +2232,7 @@
    "expansion": "good night",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gm8, sweet dreams!"
   },
   {
    "text": "cya",
@@ -2236,7 +2242,7 @@
    "expansion": "see you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cya at practice tomorrow!"
   },
   {
    "text": "seeya",
@@ -2246,7 +2252,7 @@
    "expansion": "see you",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Seeya later, take care."
   },
   {
    "text": "ttys",
@@ -2256,7 +2262,7 @@
    "expansion": "talk to you soon",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gotta go, ttys!"
   },
   {
    "text": "jk",
@@ -2264,9 +2270,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "just kidding",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "means I am only joking",
+   "meaning_id": "artinya cuma bercanda",
+   "example": "You're the worst, jk!"
   },
   {
    "text": "smh",
@@ -2274,9 +2280,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "shaking my head",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "shows disappointment or disbelief",
+   "meaning_id": "menunjukkan kecewa atau tidak habis pikir",
+   "example": "He forgot his own birthday, smh."
   },
   {
    "text": "tbh",
@@ -2284,9 +2290,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "to be honest",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "used before saying your honest opinion",
+   "meaning_id": "dipakai sebelum mengatakan pendapat jujur",
+   "example": "Tbh, I didn't like the ending."
   },
   {
    "text": "ngl",
@@ -2294,9 +2300,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "not going to lie",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "used before an honest statement",
+   "meaning_id": "dipakai sebelum pernyataan jujur, sejujurnya",
+   "example": "Ngl, that was a great game."
   },
   {
    "text": "irl",
@@ -2304,9 +2310,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "in real life",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "in the physical world, not online",
+   "meaning_id": "di dunia nyata, bukan online",
+   "example": "We should meet irl someday."
   },
   {
    "text": "fyi",
@@ -2314,9 +2320,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "for your information",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "used to share useful information",
+   "meaning_id": "sekadar info, untuk diketahui",
+   "example": "Fyi, the meeting moved to 3 pm."
   },
   {
    "text": "pov",
@@ -2324,9 +2330,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "point of view",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a scene shown from someone's point of view",
+   "meaning_id": "sudut pandang seseorang dalam sebuah cerita atau video",
+   "example": "Pov: you forgot your homework again."
   },
   {
    "text": "bf",
@@ -2336,7 +2342,7 @@
    "expansion": "boyfriend",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "My bf is cooking dinner tonight."
   },
   {
    "text": "gf",
@@ -2346,7 +2352,7 @@
    "expansion": "girlfriend",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "His gf is really funny."
   },
   {
    "text": "bff",
@@ -2354,9 +2360,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "best friend",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "your closest friend",
+   "meaning_id": "sahabat paling dekat",
+   "example": "She's my bff since kindergarten."
   },
   {
    "text": "fam",
@@ -2364,9 +2370,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "family",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "close friends who feel like family",
+   "meaning_id": "teman dekat yang sudah seperti keluarga",
+   "example": "Thanks, fam, you're the best."
   },
   {
    "text": "mom",
@@ -2406,7 +2412,7 @@
    "expansion": "television",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Anything good on tv tonight?"
   },
   {
    "text": "hun",
@@ -2416,7 +2422,7 @@
    "expansion": "honey",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Thanks, hun, see you soon!"
   },
   {
    "text": "gak",
@@ -2426,7 +2432,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku gak lapar kok."
   },
   {
    "text": "ga",
@@ -2436,7 +2442,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Hari ini ga hujan."
   },
   {
    "text": "gk",
@@ -2446,7 +2452,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gk apa-apa, santai aja."
   },
   {
    "text": "nggak",
@@ -2456,7 +2462,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku nggak ikut ya."
   },
   {
    "text": "ngga",
@@ -2466,7 +2472,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ngga usah repot-repot."
   },
   {
    "text": "enggak",
@@ -2476,7 +2482,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Enggak, aku belum makan."
   },
   {
    "text": "engga",
@@ -2486,7 +2492,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Engga jadi pergi deh."
   },
   {
    "text": "nda",
@@ -2496,7 +2502,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Nda apa-apa kok."
   },
   {
    "text": "ndak",
@@ -2506,7 +2512,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ndak usah khawatir."
   },
   {
    "text": "tdk",
@@ -2516,7 +2522,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tdk ada kelas hari ini."
   },
   {
    "text": "kagak",
@@ -2526,7 +2532,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kagak ngerti aku."
   },
   {
    "text": "kaga",
@@ -2536,7 +2542,7 @@
    "expansion": "tidak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kaga ada yang dateng."
   },
   {
    "text": "gmn",
@@ -2546,7 +2552,7 @@
    "expansion": "bagaimana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gmn kabarmu hari ini?"
   },
   {
    "text": "gimana",
@@ -2556,7 +2562,7 @@
    "expansion": "bagaimana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gimana ujiannya tadi?"
   },
   {
    "text": "gmana",
@@ -2566,7 +2572,7 @@
    "expansion": "bagaimana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gmana caranya ya?"
   },
   {
    "text": "bgmn",
@@ -2576,7 +2582,7 @@
    "expansion": "bagaimana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bgmn kalau kita pergi besok?"
   },
   {
    "text": "gimane",
@@ -2586,7 +2592,7 @@
    "expansion": "bagaimana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gimane nih, jadi berangkat?"
   },
   {
    "text": "piye",
@@ -2596,7 +2602,7 @@
    "expansion": "bagaimana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Piye kabare, lur?"
   },
   {
    "text": "makasih",
@@ -2606,7 +2612,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Makasih ya udah bantuin!"
   },
   {
    "text": "mksh",
@@ -2616,7 +2622,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Mksh banyak, kak!"
   },
   {
    "text": "makasi",
@@ -2626,7 +2632,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Makasi infonya!"
   },
   {
    "text": "trims",
@@ -2636,7 +2642,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Trims atas bantuannya."
   },
   {
    "text": "trimakasih",
@@ -2646,7 +2652,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Trimakasih sudah datang."
   },
   {
    "text": "terimakasih",
@@ -2656,7 +2662,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Terimakasih untuk hadiahnya."
   },
   {
    "text": "tengkyu",
@@ -2666,7 +2672,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tengkyu ya, bestie!"
   },
   {
    "text": "mks",
@@ -2676,7 +2682,7 @@
    "expansion": "terima kasih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Mks udah nungguin."
   },
   {
    "text": "thanks",
@@ -2706,7 +2712,7 @@
    "expansion": "lagi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku lg di jalan."
   },
   {
    "text": "lgi",
@@ -2716,7 +2722,7 @@
    "expansion": "lagi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lgi ngapain kamu?"
   },
   {
    "text": "aja",
@@ -2726,7 +2732,7 @@
    "expansion": "saja",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Santai aja, nggak usah buru-buru."
   },
   {
    "text": "aj",
@@ -2736,7 +2742,7 @@
    "expansion": "saja",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku pesen teh aj."
   },
   {
    "text": "ajah",
@@ -2746,7 +2752,7 @@
    "expansion": "saja",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gitu ajah kok marah."
   },
   {
    "text": "udh",
@@ -2756,7 +2762,7 @@
    "expansion": "sudah",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku udh makan tadi."
   },
   {
    "text": "udah",
@@ -2766,7 +2772,7 @@
    "expansion": "sudah",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Udah sampai rumah?"
   },
   {
    "text": "sdh",
@@ -2776,7 +2782,7 @@
    "expansion": "sudah",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tugas sdh dikumpulkan."
   },
   {
    "text": "dah",
@@ -2786,7 +2792,7 @@
    "expansion": "sudah",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Dah, aku pulang dulu ya."
   },
   {
    "text": "blm",
@@ -2796,7 +2802,7 @@
    "expansion": "belum",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku blm mandi nih."
   },
   {
    "text": "belom",
@@ -2806,7 +2812,7 @@
    "expansion": "belum",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Belom tidur jam segini?"
   },
   {
    "text": "blom",
@@ -2816,7 +2822,7 @@
    "expansion": "belum",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Blom ada kabar dari dia."
   },
   {
    "text": "km",
@@ -2826,7 +2832,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Km mau ikut nggak?"
   },
   {
    "text": "kmu",
@@ -2836,7 +2842,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kmu lagi di mana?"
   },
   {
    "text": "lu",
@@ -2846,7 +2852,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lu udah makan belum?"
   },
   {
    "text": "lo",
@@ -2856,7 +2862,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lo jadi dateng kan?"
   },
   {
    "text": "elu",
@@ -2866,7 +2872,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Elu yang bilang sendiri!"
   },
   {
    "text": "loe",
@@ -2876,7 +2882,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Loe tahu nggak beritanya?"
   },
   {
    "text": "lw",
@@ -2886,7 +2892,7 @@
    "expansion": "kamu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lw kapan pulang?"
   },
   {
    "text": "kau",
@@ -2926,7 +2932,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aq lagi belajar nih."
   },
   {
    "text": "ak",
@@ -2936,7 +2942,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ak capek banget hari ini."
   },
   {
    "text": "gw",
@@ -2946,7 +2952,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gw otw ke sana."
   },
   {
    "text": "gue",
@@ -2956,7 +2962,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gue setuju sama lo."
   },
   {
    "text": "gua",
@@ -2966,7 +2972,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gua lagi males keluar."
   },
   {
    "text": "ane",
@@ -2976,7 +2982,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ane izin share ya, gan."
   },
   {
    "text": "saya",
@@ -2996,7 +3002,7 @@
    "expansion": "aku",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Sy sudah sampai di kantor."
   },
   {
    "text": "yg",
@@ -3006,7 +3012,7 @@
    "expansion": "yang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yg merah itu punyaku."
   },
   {
    "text": "dgn",
@@ -3016,7 +3022,7 @@
    "expansion": "dengan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku pergi dgn adikku."
   },
   {
    "text": "dg",
@@ -3026,7 +3032,7 @@
    "expansion": "dengan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ketemu dg teman lama."
   },
   {
    "text": "utk",
@@ -3036,7 +3042,7 @@
    "expansion": "untuk",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ini utk kamu."
   },
   {
    "text": "untk",
@@ -3046,7 +3052,7 @@
    "expansion": "untuk",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kado ini untk ibu."
   },
   {
    "text": "krn",
@@ -3056,7 +3062,7 @@
    "expansion": "karena",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku telat krn macet."
   },
   {
    "text": "karna",
@@ -3066,7 +3072,7 @@
    "expansion": "karena",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Karna hujan, kami batal pergi."
   },
   {
    "text": "soalnya",
@@ -3086,7 +3092,7 @@
    "expansion": "tapi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku mau, tp nanti ya."
   },
   {
    "text": "tpi",
@@ -3096,7 +3102,7 @@
    "expansion": "tapi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Enak tpi mahal."
   },
   {
    "text": "sm",
@@ -3106,7 +3112,7 @@
    "expansion": "sama",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku pergi sm teman-teman."
   },
   {
    "text": "ama",
@@ -3116,7 +3122,7 @@
    "expansion": "sama",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Main ama siapa tadi?"
   },
   {
    "text": "bgt",
@@ -3126,7 +3132,7 @@
    "expansion": "banget",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Capek bgt hari ini."
   },
   {
    "text": "bngt",
@@ -3136,7 +3142,7 @@
    "expansion": "banget",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lucu bngt videonya!"
   },
   {
    "text": "jd",
@@ -3146,7 +3152,7 @@
    "expansion": "jadi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Jd berangkat jam berapa?"
   },
   {
    "text": "jdi",
@@ -3156,7 +3162,7 @@
    "expansion": "jadi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Jdi gimana keputusannya?"
   },
   {
    "text": "bs",
@@ -3166,7 +3172,7 @@
    "expansion": "bisa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bs bantu aku sebentar?"
   },
   {
    "text": "bsa",
@@ -3176,7 +3182,7 @@
    "expansion": "bisa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu bsa datang besok?"
   },
   {
    "text": "org",
@@ -3186,7 +3192,7 @@
    "expansion": "orang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Banyak org di pasar tadi."
   },
   {
    "text": "skrg",
@@ -3196,7 +3202,7 @@
    "expansion": "sekarang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku skrg di rumah."
   },
   {
    "text": "skrng",
@@ -3206,7 +3212,7 @@
    "expansion": "sekarang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Skrng jam berapa?"
   },
   {
    "text": "skg",
@@ -3216,7 +3222,7 @@
    "expansion": "sekarang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Skg giliran kamu."
   },
   {
    "text": "knp",
@@ -3226,7 +3232,7 @@
    "expansion": "kenapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Knp kamu diam aja?"
   },
   {
    "text": "napa",
@@ -3236,7 +3242,7 @@
    "expansion": "kenapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Napa nggak bilang dari tadi?"
   },
   {
    "text": "ngapain",
@@ -3246,7 +3252,7 @@
    "expansion": "melakukan apa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lagi ngapain kamu?"
   },
   {
    "text": "ngapa",
@@ -3256,7 +3262,7 @@
    "expansion": "kenapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ngapa ketawa sendiri?"
   },
   {
    "text": "dmn",
@@ -3266,7 +3272,7 @@
    "expansion": "di mana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu dmn sekarang?"
   },
   {
    "text": "dimana",
@@ -3286,7 +3292,7 @@
    "expansion": "ke mana",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Mau kmn sore ini?"
   },
   {
    "text": "kemana",
@@ -3306,7 +3312,7 @@
    "expansion": "tadi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Td aku lihat kamu di kantin."
   },
   {
    "text": "tdi",
@@ -3316,7 +3322,7 @@
    "expansion": "tadi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tdi siapa yang telepon?"
   },
   {
    "text": "bsk",
@@ -3326,7 +3332,7 @@
    "expansion": "besok",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bsk ada ujian matematika."
   },
   {
    "text": "besuk",
@@ -3336,7 +3342,7 @@
    "expansion": "besok",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Besuk aku mampir ya."
   },
   {
    "text": "mlm",
@@ -3346,7 +3352,7 @@
    "expansion": "malam",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Mlm ini nonton yuk."
   },
   {
    "text": "pgi",
@@ -3356,7 +3362,7 @@
    "expansion": "pagi",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pgi-pgi udah hujan."
   },
   {
    "text": "emg",
@@ -3366,7 +3372,7 @@
    "expansion": "memang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Emg kamu suka pedas?"
   },
   {
    "text": "emang",
@@ -3376,7 +3382,7 @@
    "expansion": "memang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Emang bener gitu?"
   },
   {
    "text": "emng",
@@ -3386,7 +3392,7 @@
    "expansion": "memang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Emng enak kok."
   },
   {
    "text": "gpp",
@@ -3394,9 +3400,9 @@
    "register": "singkatan",
    "concept": null,
    "expansion": "tidak apa apa",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "ungkapan bahwa sesuatu tidak masalah",
+   "meaning_id": "tidak apa-apa, tidak masalah",
+   "example": "Gpp, lain kali aja."
   },
   {
    "text": "gapapa",
@@ -3404,9 +3410,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "tidak apa apa",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "ungkapan bahwa sesuatu tidak masalah",
+   "meaning_id": "tidak apa-apa, tidak masalah",
+   "example": "Gapapa kok, aku ngerti."
   },
   {
    "text": "ngapapa",
@@ -3414,9 +3420,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "tidak apa apa",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "ungkapan bahwa sesuatu tidak masalah",
+   "meaning_id": "tidak apa-apa, tidak masalah",
+   "example": "Ngapapa, santai aja."
   },
   {
    "text": "gakpapa",
@@ -3424,9 +3430,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "tidak apa apa",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "ungkapan bahwa sesuatu tidak masalah",
+   "meaning_id": "tidak apa-apa, tidak masalah",
+   "example": "Gakpapa telat dikit."
   },
   {
    "text": "ok",
@@ -3446,7 +3452,7 @@
    "expansion": "oke",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Okeh, aku tunggu ya."
   },
   {
    "text": "okey",
@@ -3456,7 +3462,7 @@
    "expansion": "oke",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Okey, sampai jumpa besok."
   },
   {
    "text": "okay",
@@ -3476,7 +3482,7 @@
    "expansion": "oke",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Okk, siap laksanakan!"
   },
   {
    "text": "sip",
@@ -3484,9 +3490,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "oke",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a way to say okay or great",
+   "meaning_id": "tanda setuju atau oke",
+   "example": "Sip, makasih infonya!"
   },
   {
    "text": "siap",
@@ -3494,9 +3500,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "oke",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a way to say okay, ready to do it",
+   "meaning_id": "tanda setuju dan siap melakukan",
+   "example": "Siap, nanti aku kerjakan."
   },
   {
    "text": "okedeh",
@@ -3506,7 +3512,7 @@
    "expansion": "oke",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Okedeh, besok aja kita lanjut."
   },
   {
    "text": "y",
@@ -3516,7 +3522,7 @@
    "expansion": "iya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Y udah, aku tunggu."
   },
   {
    "text": "iy",
@@ -3526,7 +3532,7 @@
    "expansion": "iya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Iy, aku ngerti."
   },
   {
    "text": "ya",
@@ -3536,7 +3542,7 @@
    "expansion": "iya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ya, aku ikut."
   },
   {
    "text": "yoi",
@@ -3544,9 +3550,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "iya",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a casual yes",
+   "meaning_id": "iya, dalam gaya gaul",
+   "example": "Yoi, bro, mantap!"
   },
   {
    "text": "yups",
@@ -3556,7 +3562,7 @@
    "expansion": "iya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yups, betul banget."
   },
   {
    "text": "yup",
@@ -3566,7 +3572,7 @@
    "expansion": "iya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yup, aku udah siap."
   },
   {
    "text": "yes",
@@ -3596,7 +3602,7 @@
    "expansion": "iya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bener juga katamu."
   },
   {
    "text": "mantul",
@@ -3604,9 +3610,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "mantap",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "short for \"mantap betul\", meaning really great",
+   "meaning_id": "singkatan \"mantap betul\", artinya keren sekali",
+   "example": "Masakanmu mantul banget!"
   },
   {
    "text": "mantab",
@@ -3616,7 +3622,7 @@
    "expansion": "mantap",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Mantab, tugasnya selesai!"
   },
   {
    "text": "wkwk",
@@ -3624,9 +3630,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "Indonesian online laughter",
+   "meaning_id": "tawa khas chat Indonesia",
+   "example": "Wkwk, lucu banget sih."
   },
   {
    "text": "wkwkwk",
@@ -3634,9 +3640,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "Indonesian online laughter",
+   "meaning_id": "tawa khas chat Indonesia",
+   "example": "Wkwkwk, aku ngakak lihatnya."
   },
   {
    "text": "wkwkwkwk",
@@ -3644,9 +3650,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "Indonesian online laughter",
+   "meaning_id": "tawa khas chat Indonesia",
+   "example": "Wkwkwkwk, kocak parah!"
   },
   {
    "text": "hehe",
@@ -3654,9 +3660,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a soft or shy laugh",
+   "meaning_id": "tawa kecil atau malu-malu",
+   "example": "Hehe, maaf ya telat."
   },
   {
    "text": "hihi",
@@ -3664,9 +3670,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a soft, playful laugh",
+   "meaning_id": "tawa kecil yang manis",
+   "example": "Hihi, rahasia dong."
   },
   {
    "text": "xixi",
@@ -3674,9 +3680,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a playful giggle",
+   "meaning_id": "tawa cekikikan yang imut",
+   "example": "Xixi, kamu lucu deh."
   },
   {
    "text": "awokawok",
@@ -3684,9 +3690,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "haha",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "exaggerated online laughter",
+   "meaning_id": "tawa ngakak versi gaul internet",
+   "example": "Awokawok, kok bisa gitu?"
   },
   {
    "text": "dl",
@@ -3696,7 +3702,7 @@
    "expansion": "dulu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku mandi dl ya."
   },
   {
    "text": "dlu",
@@ -3706,7 +3712,7 @@
    "expansion": "dulu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Makan dlu, baru kerja."
   },
   {
    "text": "bnyk",
@@ -3716,7 +3722,7 @@
    "expansion": "banyak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bnyk banget tugasnya."
   },
   {
    "text": "byk",
@@ -3726,7 +3732,7 @@
    "expansion": "banyak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Makasih byk ya!"
   },
   {
    "text": "sbntr",
@@ -3736,7 +3742,7 @@
    "expansion": "sebentar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tunggu sbntr ya."
   },
   {
    "text": "bntr",
@@ -3746,7 +3752,7 @@
    "expansion": "sebentar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bntr lagi aku sampai."
   },
   {
    "text": "bentar",
@@ -3756,7 +3762,7 @@
    "expansion": "sebentar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bentar, aku cek dulu."
   },
   {
    "text": "msh",
@@ -3766,7 +3772,7 @@
    "expansion": "masih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku msh di kantor."
   },
   {
    "text": "masi",
@@ -3776,7 +3782,7 @@
    "expansion": "masih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Masi ngantuk nih."
   },
   {
    "text": "klo",
@@ -3786,7 +3792,7 @@
    "expansion": "kalau",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Klo hujan, kita batal ya."
   },
   {
    "text": "kalo",
@@ -3796,7 +3802,7 @@
    "expansion": "kalau",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kalo capek, istirahat dulu."
   },
   {
    "text": "kl",
@@ -3806,7 +3812,7 @@
    "expansion": "kalau",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kl sempat, mampir ya."
   },
   {
    "text": "pengen",
@@ -3816,7 +3822,7 @@
    "expansion": "ingin",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku pengen makan bakso."
   },
   {
    "text": "pengin",
@@ -3826,7 +3832,7 @@
    "expansion": "ingin",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pengin liburan ke pantai."
   },
   {
    "text": "pgn",
@@ -3836,7 +3842,7 @@
    "expansion": "ingin",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pgn tidur seharian."
   },
   {
    "text": "pingin",
@@ -3846,7 +3852,7 @@
    "expansion": "ingin",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku pingin beli sepatu baru."
   },
   {
    "text": "mo",
@@ -3856,7 +3862,7 @@
    "expansion": "mau",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu mo ke mana?"
   },
   {
    "text": "ngerti",
@@ -3866,7 +3872,7 @@
    "expansion": "mengerti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku ngerti maksudmu."
   },
   {
    "text": "tau",
@@ -3876,7 +3882,7 @@
    "expansion": "tahu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu tau nggak kabarnya?"
   },
   {
    "text": "tw",
@@ -3886,7 +3892,7 @@
    "expansion": "tahu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gak tw deh, coba tanya dia."
   },
   {
    "text": "liat",
@@ -3896,7 +3902,7 @@
    "expansion": "lihat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Liat deh langitnya cantik."
   },
   {
    "text": "cape",
@@ -3906,7 +3912,7 @@
    "expansion": "capek",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cape banget habis olahraga."
   },
   {
    "text": "capai",
@@ -3926,7 +3932,7 @@
    "expansion": "lapar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku laper, makan yuk."
   },
   {
    "text": "bobo",
@@ -3936,7 +3942,7 @@
    "expansion": "tidur",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Udah malam, bobo yuk."
   },
   {
    "text": "bobok",
@@ -3946,7 +3952,7 @@
    "expansion": "tidur",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Adik udah bobok."
   },
   {
    "text": "bobo'",
@@ -3966,7 +3972,7 @@
    "expansion": "makan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ayo maem dulu."
   },
   {
    "text": "mamam",
@@ -3976,7 +3982,7 @@
    "expansion": "makan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Mamam siang pakai apa?"
   },
   {
    "text": "mkn",
@@ -3986,7 +3992,7 @@
    "expansion": "makan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Udah mkn belum?"
   },
   {
    "text": "mnm",
@@ -3996,7 +4002,7 @@
    "expansion": "minum",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Jangan lupa mnm air putih."
   },
   {
    "text": "tdr",
@@ -4006,7 +4012,7 @@
    "expansion": "tidur",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku mau tdr dulu."
   },
   {
    "text": "krj",
@@ -4016,7 +4022,7 @@
    "expansion": "kerja",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Besok krj jam berapa?"
   },
   {
    "text": "sklh",
@@ -4026,7 +4032,7 @@
    "expansion": "sekolah",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Adikku masih sklh."
   },
   {
    "text": "bgs",
@@ -4036,7 +4042,7 @@
    "expansion": "bagus",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bgs banget hasilnya!"
   },
   {
    "text": "slmt",
@@ -4046,7 +4052,7 @@
    "expansion": "selamat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Slmt ulang tahun ya!"
   },
   {
    "text": "met",
@@ -4056,7 +4062,7 @@
    "expansion": "selamat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Met pagi, semuanya!"
   },
   {
    "text": "bkn",
@@ -4066,7 +4072,7 @@
    "expansion": "bukan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Itu bkn punyaku."
   },
   {
    "text": "kyk",
@@ -4076,7 +4082,7 @@
    "expansion": "seperti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu kyk lagi sedih."
   },
   {
    "text": "kek",
@@ -4086,7 +4092,7 @@
    "expansion": "seperti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kek gitu aja kok susah."
   },
   {
    "text": "kayak",
@@ -4096,7 +4102,7 @@
    "expansion": "seperti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Rasanya kayak mimpi."
   },
   {
    "text": "kaya",
@@ -4106,7 +4112,7 @@
    "expansion": "seperti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Dia kaya artis aja."
   },
   {
    "text": "gitu",
@@ -4116,7 +4122,7 @@
    "expansion": "begitu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Oh gitu ya."
   },
   {
    "text": "gt",
@@ -4126,7 +4132,7 @@
    "expansion": "begitu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ya udah gt aja."
   },
   {
    "text": "gini",
@@ -4136,7 +4142,7 @@
    "expansion": "begini",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Caranya gini lho."
   },
   {
    "text": "nnti",
@@ -4146,7 +4152,7 @@
    "expansion": "nanti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Nnti aku kabari."
   },
   {
    "text": "ntar",
@@ -4156,7 +4162,7 @@
    "expansion": "nanti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ntar sore ketemu ya."
   },
   {
    "text": "entar",
@@ -4166,7 +4172,7 @@
    "expansion": "nanti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Entar aja ngobrolnya."
   },
   {
    "text": "ntr",
@@ -4176,7 +4182,7 @@
    "expansion": "nanti",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ntr dulu, aku lagi makan."
   },
   {
    "text": "cm",
@@ -4186,7 +4192,7 @@
    "expansion": "cuma",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku cm bercanda kok."
   },
   {
    "text": "cuman",
@@ -4196,7 +4202,7 @@
    "expansion": "cuma",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cuman sebentar kok."
   },
   {
    "text": "kbr",
@@ -4206,7 +4212,7 @@
    "expansion": "kabar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Gimana kbr kamu?"
   },
   {
    "text": "kabare",
@@ -4216,7 +4222,7 @@
    "expansion": "kabar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Piye kabare?"
   },
   {
    "text": "stlh",
@@ -4226,7 +4232,7 @@
    "expansion": "setelah",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Stlh makan, kita jalan."
   },
   {
    "text": "sblm",
@@ -4236,7 +4242,7 @@
    "expansion": "sebelum",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cuci tangan sblm makan."
   },
   {
    "text": "hr",
@@ -4246,7 +4252,7 @@
    "expansion": "hari",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Hr ini cerah banget."
   },
   {
    "text": "bln",
@@ -4256,7 +4262,7 @@
    "expansion": "bulan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bln depan aku liburan."
   },
   {
    "text": "thn",
@@ -4266,7 +4272,7 @@
    "expansion": "tahun",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Selamat thn baru!"
   },
   {
    "text": "tmn",
@@ -4276,7 +4282,7 @@
    "expansion": "teman",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku main ke rumah tmn."
   },
   {
    "text": "temen",
@@ -4286,7 +4292,7 @@
    "expansion": "teman",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Temen aku baik banget."
   },
   {
    "text": "ayank",
@@ -4294,9 +4300,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "sayang",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a cute way to say darling",
+   "meaning_id": "panggilan sayang yang imut",
+   "example": "Ayank udah makan?"
   },
   {
    "text": "ayang",
@@ -4304,9 +4310,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "sayang",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a cute way to say darling",
+   "meaning_id": "panggilan sayang yang imut",
+   "example": "Ayang lagi apa?"
   },
   {
    "text": "syg",
@@ -4316,7 +4322,7 @@
    "expansion": "sayang",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Makasih, syg!"
   },
   {
    "text": "cewe",
@@ -4326,7 +4332,7 @@
    "expansion": "cewek",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cewe itu temanku."
   },
   {
    "text": "cowo",
@@ -4336,7 +4342,7 @@
    "expansion": "cowok",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Cowo di sebelahku ramah banget."
   },
   {
    "text": "nyokap",
@@ -4344,9 +4350,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "ibu",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "slang for mother",
+   "meaning_id": "bahasa gaul untuk ibu",
+   "example": "Nyokap lagi masak di dapur."
   },
   {
    "text": "bokap",
@@ -4354,9 +4360,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "ayah",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "slang for father",
+   "meaning_id": "bahasa gaul untuk ayah",
+   "example": "Bokap kerja di luar kota."
   },
   {
    "text": "mama",
@@ -4396,7 +4402,7 @@
    "expansion": "besar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Rumahnya gede banget."
   },
   {
    "text": "tlg",
@@ -4406,7 +4412,7 @@
    "expansion": "tolong",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tlg bawain tasku ya."
   },
   {
    "text": "tolongin",
@@ -4416,7 +4422,7 @@
    "expansion": "tolong",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Tolongin aku dong."
   },
   {
    "text": "bantuin",
@@ -4426,7 +4432,7 @@
    "expansion": "bantu",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bantuin aku angkat meja ya."
   },
   {
    "text": "ngobrol",
@@ -4436,7 +4442,7 @@
    "expansion": "mengobrol",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Yuk ngobrol sambil ngopi."
   },
   {
    "text": "ngomong",
@@ -4446,7 +4452,7 @@
    "expansion": "berbicara",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu ngomong apa tadi?"
   },
   {
    "text": "nanya",
@@ -4456,7 +4462,7 @@
    "expansion": "bertanya",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Boleh nanya sesuatu?"
   },
   {
    "text": "tanya",
@@ -4486,7 +4492,7 @@
    "expansion": "mengajak",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Dia ngajak aku nonton."
   },
   {
    "text": "nonton",
@@ -4496,7 +4502,7 @@
    "expansion": "menonton",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Nonton film yuk malam ini."
   },
   {
    "text": "dengerin",
@@ -4506,7 +4512,7 @@
    "expansion": "mendengarkan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku lagi dengerin musik."
   },
   {
    "text": "denger",
@@ -4516,7 +4522,7 @@
    "expansion": "dengar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu denger suara itu?"
   },
   {
    "text": "maen",
@@ -4526,7 +4532,7 @@
    "expansion": "main",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Maen ke rumahku yuk."
   },
   {
    "text": "jln",
@@ -4536,7 +4542,7 @@
    "expansion": "jalan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Lagi di jln pulang."
   },
   {
    "text": "jalan2",
@@ -4546,7 +4552,7 @@
    "expansion": "jalan jalan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Weekend ini jalan2 yuk."
   },
   {
    "text": "kpn",
@@ -4556,7 +4562,7 @@
    "expansion": "kapan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kpn kita ketemu lagi?"
   },
   {
    "text": "brp",
@@ -4566,7 +4572,7 @@
    "expansion": "berapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Harganya brp?"
   },
   {
    "text": "brapa",
@@ -4576,7 +4582,7 @@
    "expansion": "berapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Brapa lama perjalanannya?"
   },
   {
    "text": "sapa",
@@ -4586,7 +4592,7 @@
    "expansion": "siapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Sapa yang dateng tadi?"
   },
   {
    "text": "spa",
@@ -4596,7 +4602,7 @@
    "expansion": "siapa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Spa nama kamu?"
   },
   {
    "text": "ap",
@@ -4606,7 +4612,7 @@
    "expansion": "apa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ap kabar?"
   },
   {
    "text": "apaan",
@@ -4616,7 +4622,7 @@
    "expansion": "apa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Apaan sih, nggak lucu."
   },
   {
    "text": "pake",
@@ -4626,7 +4632,7 @@
    "expansion": "pakai",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pake jaket, dingin di luar."
   },
   {
    "text": "pakek",
@@ -4636,7 +4642,7 @@
    "expansion": "pakai",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bayarnya pakek apa?"
   },
   {
    "text": "bikin",
@@ -4646,7 +4652,7 @@
    "expansion": "membuat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku bikin kue tadi."
   },
   {
    "text": "bkin",
@@ -4656,7 +4662,7 @@
    "expansion": "membuat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Jangan bkin aku khawatir."
   },
   {
    "text": "dpt",
@@ -4666,7 +4672,7 @@
    "expansion": "dapat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku dpt nilai bagus!"
   },
   {
    "text": "dapet",
@@ -4676,7 +4682,7 @@
    "expansion": "dapat",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Dapet hadiah dari siapa?"
   },
   {
    "text": "abis",
@@ -4686,7 +4692,7 @@
    "expansion": "habis",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Abis makan aku ngantuk."
   },
   {
    "text": "hbs",
@@ -4696,7 +4702,7 @@
    "expansion": "habis",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Baterai hpku hbs."
   },
   {
    "text": "lho",
@@ -4706,7 +4712,7 @@
    "expansion": "loh",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Itu punyaku lho."
   },
   {
    "text": "dadah",
@@ -4716,7 +4722,7 @@
    "expansion": "sampai jumpa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Dadah, sampai ketemu besok!"
   },
   {
    "text": "bye",
@@ -4736,7 +4742,7 @@
    "expansion": "kesal",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku kesel banget sama dia."
   },
   {
    "text": "sebel",
@@ -4746,7 +4752,7 @@
    "expansion": "sebal",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Sebel deh, hujan terus."
   },
   {
    "text": "bete",
@@ -4754,9 +4760,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "bosan",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a bad, bored or annoyed mood",
+   "meaning_id": "suasana hati jelek karena bosan atau kesal",
+   "example": "Bete banget nunggu lama."
   },
   {
    "text": "gabut",
@@ -4764,9 +4770,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "bosan",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "having nothing to do and feeling bored (originally \"gaji buta\", paid for doing nothing)",
+   "meaning_id": "lagi nggak ada kerjaan dan bosan (aslinya \"gaji buta\")",
+   "example": "Gabut banget nih, main yuk!"
   },
   {
    "text": "boring",
@@ -4796,7 +4802,7 @@
    "expansion": "sedih",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Aku sedi dengarnya."
   },
   {
    "text": "galau",
@@ -4804,9 +4810,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "sedih",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "feeling confused and sad, usually about love",
+   "meaning_id": "bingung dan sedih, biasanya soal perasaan",
+   "example": "Lagi galau mikirin dia."
   },
   {
    "text": "stress",
@@ -4824,9 +4830,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "malas",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "short for \"malas gerak\", too lazy to move",
+   "meaning_id": "singkatan \"malas gerak\", malas melakukan apa-apa",
+   "example": "Mager banget keluar rumah hari ini."
   },
   {
    "text": "males",
@@ -4836,7 +4842,7 @@
    "expansion": "malas",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Males banget bangun pagi."
   },
   {
    "text": "ngantuk",
@@ -4846,7 +4852,7 @@
    "expansion": "mengantuk",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ngantuk banget habis makan siang."
   },
   {
    "text": "ngantuuk",
@@ -4856,7 +4862,7 @@
    "expansion": "mengantuk",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Ngantuuk, kurang tidur semalam."
   },
   {
    "text": "pinter",
@@ -4866,7 +4872,7 @@
    "expansion": "pintar",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Kamu pinter banget sih."
   },
   {
    "text": "bodo",
@@ -4876,7 +4882,7 @@
    "expansion": "bodoh",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bodo amat, aku tetap pergi."
   },
   {
    "text": "goblok",
@@ -4884,9 +4890,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "bodoh",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "a rude word for stupid",
+   "meaning_id": "kata kasar untuk bodoh",
+   "example": "Jangan bilang goblok ke orang lain ya."
   },
   {
    "text": "kece",
@@ -4894,9 +4900,9 @@
    "register": "slang",
    "concept": null,
    "expansion": "keren",
-   "meaning_en": null,
-   "meaning_id": null,
-   "example": null
+   "meaning_en": "cool or stylish",
+   "meaning_id": "keren atau bergaya",
+   "example": "Bajumu kece banget!"
   },
   {
    "text": "cakep",
@@ -4906,7 +4912,7 @@
    "expansion": "cantik",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Fotonya cakep banget."
   },
   {
    "text": "ganteng",
@@ -4916,7 +4922,7 @@
    "expansion": "tampan",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Pacarnya ganteng ya."
   },
   {
    "text": "babay",
@@ -4926,7 +4932,7 @@
    "expansion": "sampai jumpa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Babay, hati-hati di jalan!"
   },
   {
    "text": "bubay",
@@ -4936,7 +4942,7 @@
    "expansion": "sampai jumpa",
    "meaning_en": null,
    "meaning_id": null,
-   "example": null
+   "example": "Bubay, sampai nanti!"
   },
   {
    "text": "menangis",
@@ -7577,6 +7583,176 @@
    "meaning_en": null,
    "meaning_id": null,
    "example": null
+  },
+  {
+   "text": "cpk",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "capek",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": "Cpk bgt hari ini."
+  },
+  {
+   "text": "cpe",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "capek",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": "Cpe abis kerja seharian."
+  },
+  {
+   "text": "capee",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "capek",
+   "meaning_en": null,
+   "meaning_id": null,
+   "example": "Capee, pengen rebahan."
+  },
+  {
+   "text": "lowkey",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "secretly",
+   "meaning_en": "secretly or a little bit",
+   "meaning_id": "diam-diam atau sedikit",
+   "example": "I lowkey want to stay home tonight."
+  },
+  {
+   "text": "highkey",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "really",
+   "meaning_en": "openly and very much",
+   "meaning_id": "secara terang-terangan dan sangat",
+   "example": "I highkey love this song."
+  },
+  {
+   "text": "fr",
+   "lang": "en",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "for real",
+   "meaning_en": "for real; really",
+   "meaning_id": "beneran, serius",
+   "example": "That pizza was amazing fr."
+  },
+  {
+   "text": "sus",
+   "lang": "en",
+   "register": "slang",
+   "concept": null,
+   "expansion": "suspicious",
+   "meaning_en": "suspicious",
+   "meaning_id": "mencurigakan",
+   "example": "That guy acting weird is kinda sus."
+  },
+  {
+   "text": "baper",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "bawa perasaan",
+   "meaning_en": "short for \"bawa perasaan\", taking things too personally",
+   "meaning_id": "singkatan \"bawa perasaan\", gampang tersentuh atau tersinggung",
+   "example": "Jangan baper, aku cuma bercanda."
+  },
+  {
+   "text": "gercep",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "gerak cepat",
+   "meaning_en": "short for \"gerak cepat\", quick to act",
+   "meaning_id": "singkatan \"gerak cepat\", sigap dan cepat bertindak",
+   "example": "Wah gercep banget balasnya!"
+  },
+  {
+   "text": "santuy",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "santai",
+   "meaning_en": "a playful way to say relax",
+   "meaning_id": "pelesetan \"santai\", artinya tenang saja",
+   "example": "Santuy aja, masih lama kok."
+  },
+  {
+   "text": "otw",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "on the way",
+   "meaning_en": "short for \"on the way\", on the way",
+   "meaning_id": "singkatan \"on the way\", sedang dalam perjalanan",
+   "example": "Aku otw ke sana sekarang."
+  },
+  {
+   "text": "gws",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "get well soon",
+   "meaning_en": "short for \"get well soon\"",
+   "meaning_id": "singkatan \"get well soon\", semoga cepat sembuh",
+   "example": "Gws ya, cepat sembuh!"
+  },
+  {
+   "text": "bucin",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "budak cinta",
+   "meaning_en": "short for \"budak cinta\", someone madly in love",
+   "meaning_id": "singkatan \"budak cinta\", orang yang tergila-gila pada pasangan",
+   "example": "Dia bucin banget sama pacarnya."
+  },
+  {
+   "text": "gaje",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "tidak jelas",
+   "meaning_en": "short for \"gak jelas\", pointless or random",
+   "meaning_id": "singkatan \"gak jelas\", tidak jelas maksudnya",
+   "example": "Videonya gaje banget, wkwk."
+  },
+  {
+   "text": "japri",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "jalur pribadi",
+   "meaning_en": "short for \"jalur pribadi\", a private message",
+   "meaning_id": "singkatan \"jalur pribadi\", kirim pesan pribadi",
+   "example": "Japri aku aja ya detailnya."
+  },
+  {
+   "text": "mabar",
+   "lang": "id",
+   "register": "singkatan",
+   "concept": null,
+   "expansion": "main bareng",
+   "meaning_en": "short for \"main bareng\", playing games together",
+   "meaning_id": "singkatan \"main bareng\", main game bersama",
+   "example": "Mabar yuk nanti malam!"
+  },
+  {
+   "text": "salty",
+   "lang": "id",
+   "register": "slang",
+   "concept": null,
+   "expansion": "sinis",
+   "meaning_en": "bitter or easily annoyed",
+   "meaning_id": "sinis atau gampang kesal",
+   "example": "Kok salty gitu sih komentarnya?"
   }
  ],
  "negations": {

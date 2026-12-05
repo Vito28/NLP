@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 LANGS = ("en", "id")
-FIELDS = ("patterns", "responses", "acknowledgments", "follow_up")
+FIELDS = ("patterns", "responses", "responses_casual", "acknowledgments", "follow_up")
 DATA = Path(__file__).resolve().parent / "data"
 
 

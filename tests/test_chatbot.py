@@ -32,6 +32,18 @@ def bot_ir():
     return Chatbot(MINI_KB, NORM, Config(matcher="ir"))
 
 
+FULL_DB = ROOT / "data/lexicon.db"
+
+
+@pytest.fixture(scope="module")
+def bot_full():
+    if not FULL_DB.exists():
+        pytest.skip("run lexicon_build.py first")
+    from lexicon import LexiconGraph
+    kb = json.loads((ROOT / "data/knowledge_base.json").read_text(encoding="utf-8"))
+    return Chatbot(kb, NORM, Config(), lexicon=LexiconGraph.load(FULL_DB))
+
+
 # ---------------------------------------------------------------- Task 1: preprocessing
 
 def test_preprocess_squashes_elongation_and_case(bot):
@@ -267,3 +279,46 @@ def test_reset_clears_context(client):
     client.post("/chat", json={"message": "how are you?"})
     client.post("/reset")
     assert client.post("/chat", json={"message": "hello"}).get_json()["contexts"] == {}
+
+
+# ---------------------------------------------------------------- Revisi 2 Task 3: TF-IDF word+char, Concept score
+
+def test_concepts_cross_language_and_slang(bot_full):
+    id_concepts = bot_full.preprocess("gw cpk bgt", "id")["concepts"]
+    en_concepts = bot_full.preprocess("I'm exhausted", "en")["concepts"]
+    assert set(id_concepts) & set(en_concepts)
+
+
+def test_negated_adjective_becomes_antonym(bot_full):
+    happy = bot_full.preprocess("aku senang", "id")["concepts"]
+    not_happy = bot_full.preprocess("aku gak senang", "id")["concepts"]
+    assert set(happy) != set(not_happy)
+    assert set(not_happy) & set(bot_full.preprocess("aku sedih", "id")["concepts"])
+
+
+def test_turn_has_breakdown(bot):
+    turn = bot.reply("hello")
+    assert set(turn.breakdown) == {"lexical", "semantic", "classifier"}
+    assert all(0 <= v <= 1 for v in turn.breakdown.values())
+
+
+def test_ir_score_is_weighted_lexical_plus_semantic(bot_ir):
+    turn = bot_ir.with_params(semantic_weight=0.25).reply("hello")
+    assert turn.score == pytest.approx(0.75 * turn.breakdown["lexical"] + 0.25 * turn.breakdown["semantic"])
+
+
+def test_default_representation_is_tfidf():
+    assert Config().representation == "tfidf"
+
+
+# ---------------------------------------------------------------- Revisi 2 Task 5: register & slots
+
+def test_casual_variant_used_for_santai_register(bot):
+    assert bot.reply("aku capek", register="santai").text.startswith("Wah capek bgt ya 😅")
+    assert bot.reply("aku capek").text.startswith("Kedengarannya kamu capek sekali")
+
+
+def test_response_slots(bot):
+    assert bot.reply("siapa namaku", slots={"user_name": "Delvin"}).text.startswith("Tentu! Nama kamu Delvin")
+    unknown = bot.reply("siapa namaku").text
+    assert "{user_name}" not in unknown and unknown.startswith("Kamu belum kasih tahu namamu")

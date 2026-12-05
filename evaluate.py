@@ -110,19 +110,21 @@ def _objective(bot: Chatbot, items: list[dict], dialogs: list[dict]) -> float:
 
 
 def tune(kb: dict, norm: dict, dev_items: list[dict], dev_dialogs: list[dict]) -> Config:
-    """Grid search di Dev Set. Kandidat pemenang selalu memakai cosine similarity (IR atau hybrid)."""
+    """Grid search di Dev Set. Representasi dikunci TF-IDF (spec Q6); pemenang selalu memakai cosine."""
     best_config, best_score = Config(), -1.0
     thresholds = [round(0.10 + 0.05 * i, 2) for i in range(9)]          # 0.10 … 0.50
-    for representation in ("binary", "count", "tfidf"):
-        for matcher in ("ir", "hybrid"):
-            trained = Chatbot(kb, norm, Config(representation=representation, matcher=matcher))
-            for alpha in ([1.0] if matcher == "ir" else [0.5, 0.7, 0.9]):
-                for threshold in thresholds:
-                    for boost in (0.10, 0.15, 0.20):
-                        bot = trained.with_params(alpha=alpha, threshold=threshold, context_boost=boost)
-                        score = _objective(bot, dev_items, dev_dialogs)
-                        if score > best_score + 1e-9:
-                            best_score, best_config = score, bot.config
+    for matcher in ("ir", "hybrid"):
+        trained = Chatbot(kb, norm, Config(representation="tfidf", matcher=matcher))
+        for alpha in ([1.0] if matcher == "ir" else [0.5, 0.7, 0.9]):
+            for semantic_weight in (0.0, 0.2, 0.4):
+                for char_weight in (0.0, 0.3, 0.5):
+                    for threshold in thresholds:
+                        for boost in (0.10, 0.15, 0.20):
+                            bot = trained.with_params(alpha=alpha, threshold=threshold, context_boost=boost,
+                                                      semantic_weight=semantic_weight, char_weight=char_weight)
+                            score = _objective(bot, dev_items, dev_dialogs)
+                            if score > best_score + 1e-9:
+                                best_score, best_config = score, bot.config
     return best_config
 
 
@@ -135,6 +137,8 @@ ABLATIONS = {
     "tanpa stemming": {"use_stemming": False},
     "tanpa stopword removal": {"use_stopwords": False},
     "tanpa normalisasi (slang/typo/synonym)": {"use_normalization": False},
+    "tanpa semantic (Concept)": {"use_semantic": False},
+    "tanpa char n-gram": {"char_weight": 0.0},
     "IR saja (cosine)": {"matcher": "ir"},
     "Logistic Regression saja": {"matcher": "lr"},
     "Naive Bayes saja": {"matcher": "nb"},
@@ -215,7 +219,10 @@ def main() -> None:
         dev_items = [i for i in _read("test_set.json") if i["split"] == "dev"]
         dev_dialogs = [d for d in _read("dialog_test_set.json") if d["split"] == "dev"]
         config = tune(kb, norm, dev_items, dev_dialogs)
-        (DATA / "params.json").write_text(json.dumps(asdict(config), indent=1), encoding="utf-8")
+        params_path = DATA / "params.json"
+        params = json.loads(params_path.read_text(encoding="utf-8")) if params_path.exists() else {}
+        params = {"kb": asdict(config), "router": params.get("router", {})}
+        params_path.write_text(json.dumps(params, indent=1), encoding="utf-8")
         print(f"tuned in {time.time() - started:.0f}s -> data/params.json: {asdict(config)}")
         return
 

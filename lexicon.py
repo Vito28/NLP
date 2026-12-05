@@ -29,6 +29,27 @@ class LexiconGraph:
         self._senses: dict[tuple[str, str], list[tuple[str, int, str]]] = {}
         self._signatures: dict[str, set[str]] = {}
         self._neighbours: dict[tuple[str, str], list[str]] = {}
+        self._links: dict[tuple[str, str], tuple[list[str], list[str]]] = {}
+        self._canonical: dict[str, dict[str, list[str]]] = {"en": {}, "id": {}}
+        self._opener_replies: dict[str, dict[str, list[str]]] = {}
+        self._opener_phrases: dict[tuple[str, ...], str] = {}
+        for cid, en, id_, opener in self._query("SELECT id, canonical_en, canonical_id, opener_json FROM concept "
+                                                "WHERE source='seed'"):
+            for lang, text in (("en", en), ("id", id_)):
+                if text:
+                    self._canonical[lang].setdefault(text, []).append(cid)
+            if opener is not None:
+                self._opener_replies[cid] = json.loads(opener)
+                for text in (en, id_):
+                    if text:
+                        self._opener_phrases[tuple(text.split())] = cid
+        for text, cid in self._query("SELECT text, concept FROM form WHERE source='seed' AND concept IS NOT NULL"):
+            if cid in self._opener_replies:
+                self._opener_phrases.setdefault(tuple(text.split()), cid)
+        self._casual: dict[str, set[str]] = {"en": set(), "id": set()}
+        for text, lang in self._query("SELECT text, lang FROM form WHERE source='seed' "
+                                      "AND register IN ('slang', 'singkatan', 'santai')"):
+            self._casual[lang].add(text)
 
     # ------------------------------------------------------------------- construction
 
@@ -108,12 +129,13 @@ class LexiconGraph:
 
     def _seed_links(self, word: str, lang: str) -> tuple[list[str], list[str]]:
         """(Concept seed yang memuat `word` sebagai form/kanonik, synset WordNet yang ditautkan Concept itu)."""
-        column = "canonical_en" if lang == "en" else "canonical_id"
-        seed = [c for c, _, source in self._sense_rows(word, lang) if source == "seed"]
-        seed += [c for (c,) in self._query(f"SELECT id FROM concept WHERE {column}=? AND source='seed'", (word,))
-                 if c not in seed]
-        linked = [d for c in seed for d in self._neighbours_of(c, "synonym") if d.startswith("wn:")]
-        return seed, linked
+        key = (word, lang)
+        if key not in self._links:
+            seed = [c for c, _, source in self._sense_rows(word, lang) if source == "seed"]
+            seed += [c for c in self._canonical[lang].get(word, []) if c not in seed]
+            linked = [d for c in seed for d in self._neighbours_of(c, "synonym") if d.startswith("wn:")]
+            self._links[key] = (seed, linked)
+        return self._links[key]
 
     def _ordered_senses(self, word: str, lang: str) -> list[str]:
         """Sense WordNet `word`: tautan seed dulu, lalu urutan frekuensi."""
@@ -241,6 +263,39 @@ class LexiconGraph:
             if lemmas:
                 return lemmas[0]
         return None
+
+    # ------------------------------------------------------------------- Opener & Register
+
+    def _opener_at(self, tokens: list[str], start: int) -> tuple[str | None, int]:
+        longest = max((len(p) for p in self._opener_phrases), default=0)
+        for size in range(min(longest, len(tokens) - start), 0, -1):
+            concept = self._opener_phrases.get(tuple(tokens[start:start + size]))
+            if concept:
+                return concept, size
+        return None, 0
+
+    def split_opener(self, tokens: list[str], lang: str) -> tuple[str | None, list[str]]:
+        """Lepas Opener di awal Query ("hi saya capek" → GREETING, ["saya", "capek"]).
+
+        Opener hanya dilepas bila masih tersisa token yang bukan Opener; "halo" saja tetap sapaan biasa.
+        """
+        first, position = None, 0
+        while position < len(tokens):
+            concept, size = self._opener_at(tokens, position)
+            if not concept:
+                break
+            first = first or concept
+            position += size
+        if first is None or position >= len(tokens):
+            return None, tokens
+        return first, tokens[position:]
+
+    def opener_reply(self, concept: str, lang: str) -> list[str]:
+        return list(self._opener_replies.get(concept, {}).get(lang, []))
+
+    def register(self, tokens: list[str], lang: str) -> str:
+        """"santai" bila ada token ber-register slang/singkatan/santai, selain itu "formal"."""
+        return "santai" if any(t in self._casual[lang] for t in tokens) else "formal"
 
     def negations(self, lang: str) -> set[str]:
         return set(self._meta.get(f"negations_{lang}", []))

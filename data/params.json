@@ -1,14 +1,20 @@
 {
- "representation": "binary",
- "ngram_max": 2,
- "use_stemming": true,
- "use_stopwords": true,
- "use_normalization": true,
- "matcher": "hybrid",
- "classifier": "lr",
- "alpha": 0.7,
- "threshold": 0.45,
- "context_boost": 0.15,
- "use_context": true,
- "context_lifespan": 2
+ "kb": {
+  "representation": "tfidf",
+  "ngram_max": 2,
+  "use_stemming": true,
+  "use_stopwords": true,
+  "use_normalization": true,
+  "matcher": "hybrid",
+  "classifier": "lr",
+  "alpha": 0.7,
+  "threshold": 0.35,
+  "context_boost": 0.1,
+  "use_context": true,
+  "context_lifespan": 2,
+  "char_weight": 0.5,
+  "semantic_weight": 0.0,
+  "use_semantic": true
+ },
+ "router": {}
 }

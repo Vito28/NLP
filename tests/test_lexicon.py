@@ -18,8 +18,9 @@ def seed_lex():
 
 
 def test_seed_tables_reproduce_old_normalization(seed_lex):
-    assert len(seed_lex.slang_table("en")) == OLD_SLANG_EN_SIZE
-    assert len(seed_lex.slang_table("id")) == OLD_SLANG_ID_SIZE
+    # migrasi tidak boleh kehilangan entri; slang baru boleh ditambahkan
+    assert len(seed_lex.slang_table("en")) >= OLD_SLANG_EN_SIZE
+    assert len(seed_lex.slang_table("id")) >= OLD_SLANG_ID_SIZE
     assert seed_lex.slang_table("id")["gmn"] == "bagaimana"
     assert "how is it going" in seed_lex.synonym_table("en")["how are you"]
     assert "hai" in seed_lex.synonym_table("id")["halo"]
@@ -77,3 +78,23 @@ def test_kbbi_sql_loaded(tmp_path):
     build_lexicon(SEED, tmp_path / "l.db", kbbi_path=ROOT / "tests/fixtures/mini_kbbi.sql")
     assert LexiconGraph.load(tmp_path / "l.db").definition("laptop", "id") == (
         "komputer jinjing yang mudah dibawa ke mana-mana", "kbbi")
+
+
+# ---------------------------------------------------------------- Task 5: Opener, Register
+
+def test_split_opener(seed_lex):
+    assert seed_lex.split_opener(["hi", "saya", "capek"], "id") == ("GREETING", ["saya", "capek"])
+    assert seed_lex.split_opener(["halo"], "id") == (None, ["halo"])
+    assert seed_lex.split_opener(["hai", "kak", "aku", "lapar"], "id") == ("GREETING", ["aku", "lapar"])
+    assert seed_lex.split_opener(["btw", "kamu", "suka", "apa"], "id") == ("BY_THE_WAY", ["kamu", "suka", "apa"])
+    assert seed_lex.split_opener(["hi", "hello"], "en") == (None, ["hi", "hello"])
+
+
+def test_opener_reply(seed_lex):
+    assert seed_lex.opener_reply("GREETING", "id")[0] == "Hai! 👋"
+    assert seed_lex.opener_reply("BY_THE_WAY", "id") == []
+
+
+def test_register(seed_lex):
+    assert seed_lex.register(["gw", "cape", "bgt"], "id") == "santai"
+    assert seed_lex.register(["saya", "lelah"], "id") == "formal"

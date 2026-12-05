@@ -1,80 +1,443 @@
 {
-  "fallback": {
-    "en": ["Hmm, I'm not sure I understand. Could you rephrase that? 😊"],
-    "id": ["Hmm, aku belum paham maksudmu. Bisa dijelaskan dengan kata lain? 😊"]
-  },
-  "intents": [
-    {
-      "id": "T01", "intent": "greeting",
-      "patterns": {"en": ["hello", "hi", "hey there", "good to see you"], "id": ["halo", "hai", "halo apa kabar semua", "hai teman"]},
-      "responses": {"en": ["Hello! 👋", "Hi there! 👋"], "id": ["Halo! 👋", "Hai juga! 👋"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": ["How can I help you today?"], "id": ["Ada yang bisa aku bantu hari ini?"]},
-      "context_set": null, "context_required": null
-    },
-    {
-      "id": "T02", "intent": "asking_condition",
-      "patterns": {"en": ["how are you", "how is it going", "how have you been", "are you doing okay"], "id": ["apa kabar", "bagaimana kabarmu", "kamu baik baik saja", "kabarmu gimana"]},
-      "responses": {"en": ["I'm doing well!", "I'm great!"], "id": ["Aku baik-baik saja!", "Aku sehat dan senang!"]},
-      "acknowledgments": {"en": ["Thanks for asking! 😊"], "id": ["Makasih sudah nanya! 😊"]},
-      "follow_up": {"en": ["How are you doing today?", "How about you?"], "id": ["Kamu sendiri gimana hari ini?", "Kalau kamu?"]},
-      "context_set": "awaiting_user_condition", "context_required": null
-    },
-    {
-      "id": "T03", "intent": "user_condition_good",
-      "patterns": {"en": ["i am good", "i'm fine", "good too", "i am doing great"], "id": ["aku baik", "baik juga", "aku sehat kok", "aku senang"]},
-      "responses": {"en": ["Glad to hear that! 😊"], "id": ["Senang mendengarnya! 😊"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": [], "id": []},
-      "context_set": null, "context_required": "awaiting_user_condition"
-    },
-    {
-      "id": "T04", "intent": "user_condition_bad",
-      "patterns": {"en": ["i am not good", "i feel bad", "not so great", "i'm feeling terrible"], "id": ["aku tidak baik", "lagi buruk", "aku sedang tidak enak badan", "kurang baik"]},
-      "responses": {"en": ["Oh no, I'm sorry to hear that. 💙"], "id": ["Yah, aku ikut sedih mendengarnya. 💙"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": ["Do you want to talk about it?"], "id": ["Mau cerita?"]},
-      "context_set": "awaiting_yes_no", "context_required": "awaiting_user_condition"
-    },
-    {
-      "id": "T05", "intent": "thanks",
-      "patterns": {"en": ["thank you", "thanks a lot", "thx", "i appreciate it"], "id": ["terima kasih", "makasih ya", "makasih banyak", "trims"]},
-      "responses": {"en": ["You're welcome! 😊"], "id": ["Sama-sama! 😊"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": [], "id": []},
-      "context_set": null, "context_required": null
-    },
-    {
-      "id": "T06", "intent": "goodbye",
-      "patterns": {"en": ["goodbye", "bye", "see you later", "i have to go now"], "id": ["dadah", "sampai jumpa", "aku pergi dulu", "selamat tinggal"]},
-      "responses": {"en": ["Goodbye! Take care! 👋"], "id": ["Dadah! Jaga diri ya! 👋"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": [], "id": []},
-      "context_set": null, "context_required": null
-    },
-    {
-      "id": "T07", "intent": "bot_name",
-      "patterns": {"en": ["what is your name", "who are you", "tell me your name", "do you have a name"], "id": ["siapa nama kamu", "kamu siapa", "namamu siapa", "kamu punya nama"]},
-      "responses": {"en": ["I'm Vito, your friendly chat buddy! 🤖"], "id": ["Aku Vito, teman ngobrolmu! 🤖"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": ["What's your name?"], "id": ["Nama kamu siapa?"]},
-      "context_set": null, "context_required": null
-    },
-    {
-      "id": "T08", "intent": "likes_food_pizza",
-      "patterns": {"en": ["do you like pizza", "is pizza good", "what do you think about pizza", "pizza or not"], "id": ["kamu suka pizza", "pizza enak tidak", "pendapatmu tentang pizza", "suka makan pizza"]},
-      "responses": {"en": ["Pizza? Absolutely! Cheesy, warm and perfect for sharing. 🍕"], "id": ["Pizza? Suka banget! Keju yang meleleh itu juara. 🍕"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": ["Do you like pizza too?"], "id": ["Kamu suka pizza juga?"]},
-      "context_set": "awaiting_yes_no", "context_required": null
-    },
-    {
-      "id": "T09", "intent": "affirm_yes",
-      "patterns": {"en": ["yes", "yeah sure", "of course", "yes i do"], "id": ["iya", "ya dong", "tentu saja", "iya aku mau"]},
-      "responses": {"en": ["Awesome! 😄"], "id": ["Asyik! 😄"]},
-      "acknowledgments": {"en": [], "id": []},
-      "follow_up": {"en": [], "id": []},
-      "context_set": null, "context_required": "awaiting_yes_no"
-    }
+ "fallback": {
+  "en": [
+   "Hmm, I'm not sure I understand. Could you rephrase that? 😊"
+  ],
+  "id": [
+   "Hmm, aku belum paham maksudmu. Bisa dijelaskan dengan kata lain? 😊"
   ]
+ },
+ "intents": [
+  {
+   "id": "T01",
+   "intent": "greeting",
+   "patterns": {
+    "en": [
+     "hello",
+     "hi",
+     "hey there",
+     "good to see you"
+    ],
+    "id": [
+     "halo",
+     "hai",
+     "halo apa kabar semua",
+     "hai teman"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Hello! 👋",
+     "Hi there! 👋"
+    ],
+    "id": [
+     "Halo! 👋",
+     "Hai juga! 👋"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "How can I help you today?"
+    ],
+    "id": [
+     "Ada yang bisa aku bantu hari ini?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "T02",
+   "intent": "asking_condition",
+   "patterns": {
+    "en": [
+     "how are you",
+     "how is it going",
+     "how have you been",
+     "are you doing okay"
+    ],
+    "id": [
+     "apa kabar",
+     "bagaimana kabarmu",
+     "kamu baik baik saja",
+     "kabarmu gimana"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm doing well!",
+     "I'm great!"
+    ],
+    "id": [
+     "Aku baik-baik saja!",
+     "Aku sehat dan senang!"
+    ]
+   },
+   "acknowledgments": {
+    "en": [
+     "Thanks for asking! 😊"
+    ],
+    "id": [
+     "Makasih sudah nanya! 😊"
+    ]
+   },
+   "follow_up": {
+    "en": [
+     "How are you doing today?",
+     "How about you?"
+    ],
+    "id": [
+     "Kamu sendiri gimana hari ini?",
+     "Kalau kamu?"
+    ]
+   },
+   "context_set": "awaiting_user_condition",
+   "context_required": null
+  },
+  {
+   "id": "T03",
+   "intent": "user_condition_good",
+   "patterns": {
+    "en": [
+     "i am good",
+     "i'm fine",
+     "good too",
+     "i am doing great"
+    ],
+    "id": [
+     "aku baik",
+     "baik juga",
+     "aku sehat kok",
+     "aku senang"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Glad to hear that! 😊"
+    ],
+    "id": [
+     "Senang mendengarnya! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "T04",
+   "intent": "user_condition_bad",
+   "patterns": {
+    "en": [
+     "i am not good",
+     "i feel bad",
+     "not so great",
+     "i'm feeling terrible"
+    ],
+    "id": [
+     "aku tidak baik",
+     "lagi buruk",
+     "aku sedang tidak enak badan",
+     "kurang baik"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh no, I'm sorry to hear that. 💙"
+    ],
+    "id": [
+     "Yah, aku ikut sedih mendengarnya. 💙"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you want to talk about it?"
+    ],
+    "id": [
+     "Mau cerita?"
+    ]
+   },
+   "context_set": "awaiting_yes_no",
+   "context_required": "awaiting_user_condition"
+  },
+  {
+   "id": "T05",
+   "intent": "thanks",
+   "patterns": {
+    "en": [
+     "thank you",
+     "thanks a lot",
+     "thx",
+     "i appreciate it"
+    ],
+    "id": [
+     "terima kasih",
+     "makasih ya",
+     "makasih banyak",
+     "trims"
+    ]
+   },
+   "responses": {
+    "en": [
+     "You're welcome! 😊"
+    ],
+    "id": [
+     "Sama-sama! 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "T06",
+   "intent": "goodbye",
+   "patterns": {
+    "en": [
+     "goodbye",
+     "bye",
+     "see you later",
+     "i have to go now"
+    ],
+    "id": [
+     "dadah",
+     "sampai jumpa",
+     "aku pergi dulu",
+     "selamat tinggal"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Goodbye! Take care! 👋"
+    ],
+    "id": [
+     "Dadah! Jaga diri ya! 👋"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "T07",
+   "intent": "bot_name",
+   "patterns": {
+    "en": [
+     "what is your name",
+     "who are you",
+     "tell me your name",
+     "do you have a name"
+    ],
+    "id": [
+     "siapa nama kamu",
+     "kamu siapa",
+     "namamu siapa",
+     "kamu punya nama"
+    ]
+   },
+   "responses": {
+    "en": [
+     "I'm Vito, your friendly chat buddy! 🤖"
+    ],
+    "id": [
+     "Aku Vito, teman ngobrolmu! 🤖"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "What's your name?"
+    ],
+    "id": [
+     "Nama kamu siapa?"
+    ]
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "T08",
+   "intent": "likes_food_pizza",
+   "patterns": {
+    "en": [
+     "do you like pizza",
+     "is pizza good",
+     "what do you think about pizza",
+     "pizza or not"
+    ],
+    "id": [
+     "kamu suka pizza",
+     "pizza enak tidak",
+     "pendapatmu tentang pizza",
+     "suka makan pizza"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Pizza? Absolutely! Cheesy, warm and perfect for sharing. 🍕"
+    ],
+    "id": [
+     "Pizza? Suka banget! Keju yang meleleh itu juara. 🍕"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [
+     "Do you like pizza too?"
+    ],
+    "id": [
+     "Kamu suka pizza juga?"
+    ]
+   },
+   "context_set": "awaiting_yes_no",
+   "context_required": null
+  },
+  {
+   "id": "T09",
+   "intent": "affirm_yes",
+   "patterns": {
+    "en": [
+     "yes",
+     "yeah sure",
+     "of course",
+     "yes i do"
+    ],
+    "id": [
+     "iya",
+     "ya dong",
+     "tentu saja",
+     "iya aku mau"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Awesome! 😄"
+    ],
+    "id": [
+     "Asyik! 😄"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": "awaiting_yes_no"
+  },
+  {
+   "id": "M_TIRED",
+   "intent": "user_condition_tired",
+   "patterns": {
+    "en": [
+     "i am tired",
+     "i feel exhausted",
+     "so tired today"
+    ],
+    "id": [
+     "aku capek",
+     "aku lelah",
+     "capek banget hari ini"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Oh, you sound really tired. 😴 Make sure to rest."
+    ],
+    "id": [
+     "Kedengarannya kamu capek sekali. 😴 Jangan lupa istirahat ya."
+    ]
+   },
+   "responses_casual": {
+    "en": [
+     "Oof, sounds exhausting 😅 Go lie down for a bit."
+    ],
+    "id": [
+     "Wah capek bgt ya 😅 Rebahan dulu gih."
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  },
+  {
+   "id": "M_KNOWME",
+   "intent": "do_you_know_me",
+   "patterns": {
+    "en": [
+     "what is my name",
+     "do you know my name"
+    ],
+    "id": [
+     "siapa namaku",
+     "siapa nama saya",
+     "kamu tahu namaku"
+    ]
+   },
+   "responses": {
+    "en": [
+     "Of course! Your name is {user_name} 😊",
+     "I don't think you've told me your name yet. What's your name? 😊"
+    ],
+    "id": [
+     "Tentu! Nama kamu {user_name} 😊",
+     "Kamu belum kasih tahu namamu. Siapa namamu? 😊"
+    ]
+   },
+   "acknowledgments": {
+    "en": [],
+    "id": []
+   },
+   "follow_up": {
+    "en": [],
+    "id": []
+   },
+   "context_set": null,
+   "context_required": null
+  }
+ ]
 }

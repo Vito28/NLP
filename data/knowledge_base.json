@@ -68,7 +68,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Heyy! 👋 What's up?",
+     "Yo! 👋 Good to see ya."
+    ],
+    "id": [
+     "Haii! 👋 Gimana nih?",
+     "Halo halo! 👋 Seneng kamu mampir."
+    ]
+   }
   },
   {
    "id": "C002",
@@ -120,7 +130,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Mornin'! ☀️ Slept okay?",
+     "Morning! ☀️ Coffee time yet?"
+    ],
+    "id": [
+     "Pagi juga! ☀️ Udah bangun beneran belum nih?",
+     "Pagiii! ☀️ Semangat ya hari ini."
+    ]
+   }
   },
   {
    "id": "C003",
@@ -170,7 +190,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Hey, good afternoon! 🌤️ How's the day going?",
+     "Afternoon! 🌤️ Surviving so far?"
+    ],
+    "id": [
+     "Siang juga! 🌤️ Udah makan siang belum?",
+     "Siang! 🌤️ Panas ya hari ini."
+    ]
+   }
   },
   {
    "id": "C004",
@@ -218,7 +248,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Evening! 🌙 Chill night ahead?",
+     "Hey, good evening! 🌙 Done for the day?"
+    ],
+    "id": [
+     "Malem juga! 🌙 Udah santai belum?",
+     "Sore-malem! 🌙 Capek nggak hari ini?"
+    ]
+   }
   },
   {
    "id": "C005",
@@ -807,7 +847,17 @@
     ]
    },
    "context_set": "awaiting_user_condition",
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "I'm good, thx! 😄 You?",
+     "Doing great tbh! 😄 What about you?"
+    ],
+    "id": [
+     "Aku baik dong! 😄 Kamu gimana?",
+     "Aman kok aku! 😄 Kamu sendiri gimana?"
+    ]
+   }
   },
   {
    "id": "C017",
@@ -1181,7 +1231,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Nice, love that! 😄",
+     "Ayy, glad to hear it! 😄"
+    ],
+    "id": [
+     "Asik, ikut seneng! 😄",
+     "Mantap, semoga terus gitu ya! 😄"
+    ]
+   }
   },
   {
    "id": "C025",
@@ -1231,7 +1291,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Yesss, awesome! 🎉",
+     "Love the energy! 🎉"
+    ],
+    "id": [
+     "Wih keren! 🎉",
+     "Mantul, ikut happy nih! 🎉"
+    ]
+   }
   },
   {
    "id": "C026",
@@ -1281,7 +1351,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Okay is okay 🙂 Anything up?",
+     "Fair enough 🙂 Just a regular day, huh?"
+    ],
+    "id": [
+     "Biasa aja ya 🙂 Ada cerita nggak?",
+     "Oke, santai aja 🙂"
+    ]
+   }
   },
   {
    "id": "C027",
@@ -1331,7 +1411,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Aw, that sucks 😕 Wanna talk about it?",
+     "Oof, sorry it's a rough one 😕"
+    ],
+    "id": [
+     "Yah, kenapa nih? 😕 Cerita aja.",
+     "Waduh, lagi nggak enak ya 😕 Aku dengerin kok."
+    ]
+   }
   },
   {
    "id": "C028",
@@ -1381,7 +1471,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Oof, sounds exhausting 😅 Go lie down for a bit.",
+     "Same energy as a dead phone 😅 Rest up!"
+    ],
+    "id": [
+     "Wah capek bgt ya 😅 Rebahan dulu gih.",
+     "Duh, kayaknya butuh rebahan nih 😅 Istirahat dulu ya."
+    ]
+   }
   },
   {
    "id": "C029",
@@ -1427,7 +1527,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Oh no 🤒 Gws! Drink lots of water.",
+     "Aw, rest up 🤒 Get well soon!"
+    ],
+    "id": [
+     "Yah sakit 🤒 Gws ya, banyakin minum air.",
+     "Duh, cepet sembuh ya 🤒 Jangan lupa istirahat."
+    ]
+   }
   },
   {
    "id": "C030",
@@ -1477,7 +1587,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Aw, I'm here for you 🫂",
+     "Sending a big virtual hug 🫂 Wanna talk?"
+    ],
+    "id": [
+     "Peluk jauh dulu 🫂 Mau cerita?",
+     "Yah, jangan sedih sendirian ya 🫂 Aku di sini."
+    ]
+   }
   },
   {
    "id": "C031",
@@ -1527,7 +1647,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Yay, love that for you! 😄",
+     "Happy vibes! 😄 What happened?"
+    ],
+    "id": [
+     "Asik, ikut seneng! 😄",
+     "Cieee lagi happy 😄 Ada apa nih?"
+    ]
+   }
   },
   {
    "id": "C032",
@@ -1571,7 +1701,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Bored, huh? 😜 Wanna hear a joke?",
+     "Same tbh 😜 Let's do something fun."
+    ],
+    "id": [
+     "Gabut ya? 😜 Mau aku kasih tebak-tebakan?",
+     "Bosen ya 😜 Yuk ngobrol aja sama aku."
+    ]
+   }
   },
   {
    "id": "C033",
@@ -1621,7 +1761,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Deep breath, you got this 💪",
+     "Ugh, stress is the worst 😣 One step at a time."
+    ],
+    "id": [
+     "Tarik napas dulu, kamu pasti bisa 💪",
+     "Duh, lagi banyak pikiran ya 😣 Pelan-pelan aja."
+    ]
+   }
   },
   {
    "id": "C034",
@@ -1665,7 +1815,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Busy busy! 🏃 Don't forget to eat tho.",
+     "Grind mode, huh 🏃 Take a breather sometimes."
+    ],
+    "id": [
+     "Sibuk bgt ya 🏃 Jangan lupa makan tapi.",
+     "Wih lagi produktif 🏃 Sempetin istirahat ya."
+    ]
+   }
   },
   {
    "id": "C035",
@@ -1713,7 +1873,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Snack time! 🍔 What are you craving?",
+     "Hungry? Go grab some food 🍔"
+    ],
+    "id": [
+     "Laper ya 🍔 Pengen makan apa?",
+     "Yuk makan dulu 🍔 Jangan ditahan."
+    ]
+   }
   },
   {
    "id": "C036",
@@ -1761,7 +1931,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Ooh, spill! 🤩",
+     "Love the hype! 🤩 What's up?"
+    ],
+    "id": [
+     "Wih semangat bgt 🤩 Ada apa nih?",
+     "Cerita dong 🤩 Penasaran!"
+    ]
+   }
   },
   {
    "id": "C037",
@@ -1809,7 +1989,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Hey, you've got me 🤗 Let's chat.",
+     "I'm right here 🤗 Talk to me."
+    ],
+    "id": [
+     "Ada aku kok 🤗 Yuk ngobrol.",
+     "Jangan ngerasa sendirian ya 🤗 Aku temenin."
+    ]
+   }
   },
   {
    "id": "C038",
@@ -1859,7 +2049,17 @@
     ]
    },
    "context_set": "awaiting_user_name",
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "I'm Vito! 😄 Nice to meet ya.",
+     "Vito here! 😄"
+    ],
+    "id": [
+     "Aku Vito! 😄 Salam kenal ya.",
+     "Panggil aja Vito 😄"
+    ]
+   }
   },
   {
    "id": "C039",
@@ -2629,7 +2829,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Np! 😊",
+     "Anytime! 😊"
+    ],
+    "id": [
+     "Sama-sama! 😊",
+     "Santuy, sama-sama 😊"
+    ]
+   }
   },
   {
    "id": "C056",
@@ -2913,7 +3123,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Cya! 👋 Take care.",
+     "Bye bye! 👋 Talk soon."
+    ],
+    "id": [
+     "Dadah! 👋 Hati-hati ya.",
+     "Bye! 👋 Ngobrol lagi nanti ya."
+    ]
+   }
   },
   {
    "id": "C062",
@@ -2963,7 +3183,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Night night! 🌙 Sweet dreams.",
+     "Gn! 🌙 Sleep tight."
+    ],
+    "id": [
+     "Met bobo! 🌙 Mimpi indah ya.",
+     "Gn! 🌙 Tidur yang nyenyak."
+    ]
+   }
   },
   {
    "id": "C063",
@@ -6142,7 +6372,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Lazy day vibes 😴 Totally valid.",
+     "Sometimes doing nothing is the plan 😴"
+    ],
+    "id": [
+     "Mager ya 😴 Wajar kok sesekali.",
+     "Hari rebahan nasional 😴 Gapapa kok."
+    ]
+   }
   },
   {
    "id": "C135",
@@ -6190,7 +6430,17 @@
     ]
    },
    "context_set": "awaiting_joke",
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Why don't eggs tell jokes? They'd crack up 😂",
+     "I told my phone a joke… it didn't laugh, no sense of humor 😂"
+    ],
+    "id": [
+     "Kenapa ayam nyebrang jalan? Biar sampai seberang lah 😂",
+     "Ikan apa yang bisa terbang? Lele-lawar 😂"
+    ]
+   }
   },
   {
    "id": "C136",
@@ -8164,7 +8414,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Haha glad that got you 😆",
+     "Lol same 😆"
+    ],
+    "id": [
+     "Wkwk ikut ngakak 😆",
+     "Hahaha, receh ya aku 😆"
+    ]
+   }
   },
   {
    "id": "C184",
@@ -8910,6 +9170,10 @@
      "Tentu! Payung adalah pelindung lipat yang dipegang di atas kepala agar tidak kehujanan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -8962,6 +9226,10 @@
      "Pertanyaan bagus! Kursi adalah perabot dengan dudukan dan sandaran untuk diduduki satu orang. 📘",
      "Tentu! Kursi adalah perabot dengan dudukan dan sandaran untuk diduduki satu orang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9016,6 +9284,10 @@
      "Tentu! Meja adalah perabot berpermukaan datar dengan kaki, dipakai untuk makan, bekerja, atau menaruh barang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9068,6 +9340,10 @@
      "Pertanyaan bagus! Bantal adalah alas empuk untuk menopang kepala saat tidur. 📘",
      "Tentu! Bantal adalah alas empuk untuk menopang kepala saat tidur. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9122,6 +9398,10 @@
      "Tentu! Selimut adalah kain lebar dan lembut yang menghangatkan tubuh, terutama saat tidur. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9174,6 +9454,10 @@
      "Pertanyaan bagus! Sikat gigi adalah sikat kecil bergagang untuk membersihkan gigi. 📘",
      "Tentu! Sikat gigi adalah sikat kecil bergagang untuk membersihkan gigi. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9228,6 +9512,10 @@
      "Tentu! Pasta gigi adalah pasta yang dioleskan ke sikat gigi untuk membersihkan gigi dan menyegarkan napas. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9280,6 +9568,10 @@
      "Pertanyaan bagus! Sabun adalah bahan pembersih yang mengangkat kotoran dan kuman bila dipakai dengan air. 📘",
      "Tentu! Sabun adalah bahan pembersih yang mengangkat kotoran dan kuman bila dipakai dengan air. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9334,6 +9626,10 @@
      "Tentu! Sampo adalah sabun cair yang dibuat khusus untuk mencuci rambut. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9386,6 +9682,10 @@
      "Pertanyaan bagus! Handuk adalah kain penyerap air untuk mengeringkan badan atau tangan. 📘",
      "Tentu! Handuk adalah kain penyerap air untuk mengeringkan badan atau tangan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9440,6 +9740,10 @@
      "Tentu! Cermin adalah permukaan kaca yang memantulkan bayangan kita. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9492,6 +9796,10 @@
      "Pertanyaan bagus! Sisir adalah alat bergerigi untuk merapikan dan menata rambut. 📘",
      "Tentu! Sisir adalah alat bergerigi untuk merapikan dan menata rambut. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9546,6 +9854,10 @@
      "Tentu! Jam dinding adalah alat penunjuk waktu yang biasanya digantung di dinding. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9598,6 +9910,10 @@
      "Pertanyaan bagus! Kunci adalah logam kecil berbentuk khusus untuk membuka atau mengunci pintu atau gembok. 📘",
      "Tentu! Kunci adalah logam kecil berbentuk khusus untuk membuka atau mengunci pintu atau gembok. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9652,6 +9968,10 @@
      "Tentu! Dompet adalah wadah kecil dan pipih untuk membawa uang dan kartu. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9704,6 +10024,10 @@
      "Pertanyaan bagus! Ransel adalah tas bertali dua yang dibawa di punggung. 📘",
      "Tentu! Ransel adalah tas bertali dua yang dibawa di punggung. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9758,6 +10082,10 @@
      "Tentu! Sendok adalah alat makan dengan cekungan kecil untuk makan atau mengaduk. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9810,6 +10138,10 @@
      "Pertanyaan bagus! Garpu adalah alat makan bergigi untuk mengambil makanan. 📘",
      "Tentu! Garpu adalah alat makan bergigi untuk mengambil makanan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9864,6 +10196,10 @@
      "Tentu! Pisau adalah alat berbilah tajam untuk memotong. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -9916,6 +10252,10 @@
      "Pertanyaan bagus! Piring adalah wadah datar tempat menyajikan makanan. 📘",
      "Tentu! Piring adalah wadah datar tempat menyajikan makanan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -9970,6 +10310,10 @@
      "Tentu! Mangkuk adalah wadah bundar dan dalam untuk sup, nasi, atau sereal. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10022,6 +10366,10 @@
      "Pertanyaan bagus! Cangkir adalah wadah kecil bergagang untuk minuman hangat. 📘",
      "Tentu! Cangkir adalah wadah kecil bergagang untuk minuman hangat. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10076,6 +10424,10 @@
      "Tentu! Wajan adalah alat masak bergagang untuk menggoreng makanan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10128,6 +10480,10 @@
      "Pertanyaan bagus! Kompor adalah alat dapur dengan tungku api untuk memasak. 📘",
      "Tentu! Kompor adalah alat dapur dengan tungku api untuk memasak. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10182,6 +10538,10 @@
      "Tentu! Kulkas adalah alat yang menjaga makanan dan minuman tetap dingin dan segar. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10234,6 +10594,10 @@
      "Pertanyaan bagus! Microwave adalah alat yang memanaskan makanan dengan cepat menggunakan gelombang mikro. 📘",
      "Tentu! Microwave adalah alat yang memanaskan makanan dengan cepat menggunakan gelombang mikro. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10288,6 +10652,10 @@
      "Tentu! Oven adalah alat tertutup untuk memanggang makanan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10340,6 +10708,10 @@
      "Pertanyaan bagus! Teko listrik adalah wadah untuk merebus air. 📘",
      "Tentu! Teko listrik adalah wadah untuk merebus air. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10394,6 +10766,10 @@
      "Tentu! Blender adalah mesin dapur yang menghaluskan atau mencampur bahan menjadi cair. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10446,6 +10822,10 @@
      "Pertanyaan bagus! Kipas angin adalah alat berbaling-baling yang menggerakkan udara agar terasa sejuk. 📘",
      "Tentu! Kipas angin adalah alat berbaling-baling yang menggerakkan udara agar terasa sejuk. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10500,6 +10880,10 @@
      "Tentu! AC adalah mesin yang mendinginkan udara di dalam ruangan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10552,6 +10936,10 @@
      "Pertanyaan bagus! Lampu adalah alat yang memberikan cahaya. 📘",
      "Tentu! Lampu adalah alat yang memberikan cahaya. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10606,6 +10994,10 @@
      "Tentu! Remote adalah alat kecil untuk mengendalikan TV atau perangkat lain dari jarak jauh. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10658,6 +11050,10 @@
      "Pertanyaan bagus! Pintu adalah panel yang bisa dibuka dan ditutup sebagai jalan masuk. 📘",
      "Tentu! Pintu adalah panel yang bisa dibuka dan ditutup sebagai jalan masuk. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10712,6 +11108,10 @@
      "Tentu! Jendela adalah bukaan di dinding, biasanya berkaca, untuk masuknya cahaya dan udara. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10764,6 +11164,10 @@
      "Pertanyaan bagus! Atap adalah penutup bagian atas bangunan yang melindungi dari hujan dan panas. 📘",
      "Tentu! Atap adalah penutup bagian atas bangunan yang melindungi dari hujan dan panas. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10818,6 +11222,10 @@
      "Tentu! Tangga adalah rangkaian anak tangga untuk naik atau turun antar lantai. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10870,6 +11278,10 @@
      "Pertanyaan bagus! Dapur adalah ruangan tempat menyiapkan dan memasak makanan. 📘",
      "Tentu! Dapur adalah ruangan tempat menyiapkan dan memasak makanan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -10924,6 +11336,10 @@
      "Tentu! Kamar tidur adalah ruangan untuk tidur. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -10976,6 +11392,10 @@
      "Pertanyaan bagus! Kamar mandi adalah ruangan dengan toilet, wastafel, dan pancuran atau bak mandi. 📘",
      "Tentu! Kamar mandi adalah ruangan dengan toilet, wastafel, dan pancuran atau bak mandi. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11030,6 +11450,10 @@
      "Tentu! Ruang tamu adalah ruangan untuk bersantai, mengobrol, dan menonton TV bersama. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11082,6 +11506,10 @@
      "Pertanyaan bagus! Garasi adalah bangunan atau ruangan untuk menyimpan mobil atau motor. 📘",
      "Tentu! Garasi adalah bangunan atau ruangan untuk menyimpan mobil atau motor. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11136,6 +11564,10 @@
      "Tentu! Balkon adalah teras di sisi luar bangunan yang berpagar. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11188,6 +11620,10 @@
      "Pertanyaan bagus! Sofa adalah tempat duduk panjang dan empuk untuk dua orang atau lebih. 📘",
      "Tentu! Sofa adalah tempat duduk panjang dan empuk untuk dua orang atau lebih. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11242,6 +11678,10 @@
      "Tentu! Kasur adalah perabot untuk tidur atau beristirahat. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11294,6 +11734,10 @@
      "Pertanyaan bagus! Lemari pakaian adalah lemari tinggi untuk menyimpan baju. 📘",
      "Tentu! Lemari pakaian adalah lemari tinggi untuk menyimpan baju. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11348,6 +11792,10 @@
      "Tentu! Rak adalah papan datar yang dipasang di dinding atau lemari untuk menaruh barang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11400,6 +11848,10 @@
      "Pertanyaan bagus! Karpet adalah kain tebal penutup lantai. 📘",
      "Tentu! Karpet adalah kain tebal penutup lantai. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11454,6 +11906,10 @@
      "Tentu! Gorden adalah kain yang digantung di jendela untuk menghalangi cahaya. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11506,6 +11962,10 @@
      "Pertanyaan bagus! Wastafel adalah bak dengan keran untuk mencuci tangan atau piring. 📘",
      "Tentu! Wastafel adalah bak dengan keran untuk mencuci tangan atau piring. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11560,6 +12020,10 @@
      "Tentu! Toilet adalah kloset yang terhubung ke saluran pembuangan untuk buang air. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11612,6 +12076,10 @@
      "Pertanyaan bagus! Pancuran adalah alat yang menyemprotkan air ke tubuh untuk mandi. 📘",
      "Tentu! Pancuran adalah alat yang menyemprotkan air ke tubuh untuk mandi. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11666,6 +12134,10 @@
      "Tentu! Ember adalah wadah terbuka bergagang untuk membawa air. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11718,6 +12190,10 @@
      "Pertanyaan bagus! Sapu adalah sikat bergagang panjang untuk membersihkan lantai. 📘",
      "Tentu! Sapu adalah sikat bergagang panjang untuk membersihkan lantai. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11772,6 +12248,10 @@
      "Tentu! Tempat sampah adalah wadah untuk membuang sampah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11824,6 +12304,10 @@
      "Pertanyaan bagus! Penyedot debu adalah mesin yang mengisap debu dan kotoran dari lantai. 📘",
      "Tentu! Penyedot debu adalah mesin yang mengisap debu dan kotoran dari lantai. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11878,6 +12362,10 @@
      "Tentu! Mesin cuci adalah alat yang mencuci pakaian secara otomatis. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -11930,6 +12418,10 @@
      "Pertanyaan bagus! Lilin adalah batang lilin bersumbu yang menyala saat dibakar. 📘",
      "Tentu! Lilin adalah batang lilin bersumbu yang menyala saat dibakar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -11984,6 +12476,10 @@
      "Tentu! Senter adalah lampu kecil bertenaga baterai yang bisa digenggam. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12036,6 +12532,10 @@
      "Pertanyaan bagus! Gunting adalah alat potong dengan dua bilah yang tersambung di tengah. 📘",
      "Tentu! Gunting adalah alat potong dengan dua bilah yang tersambung di tengah. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12090,6 +12590,10 @@
      "Tentu! Smartphone adalah ponsel yang bisa menjalankan aplikasi, berselancar di internet, dan memotret. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12142,6 +12646,10 @@
      "Pertanyaan bagus! Laptop adalah komputer jinjing yang bisa dibawa ke mana-mana. 📘",
      "Tentu! Laptop adalah komputer jinjing yang bisa dibawa ke mana-mana. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12196,6 +12704,10 @@
      "Tentu! Komputer adalah mesin elektronik yang mengolah informasi dan menjalankan program. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12248,6 +12760,10 @@
      "Pertanyaan bagus! Keyboard adalah papan tombol untuk mengetik huruf dan angka ke komputer. 📘",
      "Tentu! Keyboard adalah papan tombol untuk mengetik huruf dan angka ke komputer. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12302,6 +12818,10 @@
      "Tentu! Mouse adalah alat genggam kecil untuk menggerakkan kursor di layar. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12354,6 +12874,10 @@
      "Pertanyaan bagus! Printer adalah mesin yang mencetak tulisan atau gambar dari komputer ke kertas. 📘",
      "Tentu! Printer adalah mesin yang mencetak tulisan atau gambar dari komputer ke kertas. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12408,6 +12932,10 @@
      "Tentu! Kamera adalah alat untuk memotret atau merekam video. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12460,6 +12988,10 @@
      "Pertanyaan bagus! Headphone adalah sepasang pengeras suara kecil yang dipakai di telinga untuk mendengar secara pribadi. 📘",
      "Tentu! Headphone adalah sepasang pengeras suara kecil yang dipakai di telinga untuk mendengar secara pribadi. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12514,6 +13046,10 @@
      "Tentu! Charger adalah alat untuk mengisi ulang daya baterai. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12566,6 +13102,10 @@
      "Pertanyaan bagus! Baterai adalah wadah kecil penyimpan listrik untuk menyalakan perangkat. 📘",
      "Tentu! Baterai adalah wadah kecil penyimpan listrik untuk menyalakan perangkat. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12620,6 +13160,10 @@
      "Tentu! Internet adalah jaringan dunia yang menghubungkan komputer agar bisa berbagi informasi. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12672,6 +13216,10 @@
      "Pertanyaan bagus! Wifi adalah teknologi nirkabel yang menghubungkan perangkat ke internet tanpa kabel. 📘",
      "Tentu! Wifi adalah teknologi nirkabel yang menghubungkan perangkat ke internet tanpa kabel. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12726,6 +13274,10 @@
      "Tentu! Email adalah pesan elektronik yang dikirim lewat internet. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12778,6 +13330,10 @@
      "Pertanyaan bagus! Kata sandi adalah kata atau kode rahasia untuk melindungi akun. 📘",
      "Tentu! Kata sandi adalah kata atau kode rahasia untuk melindungi akun. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12832,6 +13388,10 @@
      "Tentu! Situs web adalah kumpulan halaman yang bisa dikunjungi di internet. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12884,6 +13444,10 @@
      "Pertanyaan bagus! Aplikasi adalah program yang dipasang di ponsel atau komputer untuk tugas tertentu. 📘",
      "Tentu! Aplikasi adalah program yang dipasang di ponsel atau komputer untuk tugas tertentu. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -12938,6 +13502,10 @@
      "Tentu! Media sosial adalah aplikasi dan situs tempat orang berbagi unggahan, foto, dan pesan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -12990,6 +13558,10 @@
      "Pertanyaan bagus! Swafoto adalah foto diri sendiri, biasanya diambil dengan ponsel. 📘",
      "Tentu! Swafoto adalah foto diri sendiri, biasanya diambil dengan ponsel. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13044,6 +13616,10 @@
      "Tentu! Emoji adalah gambar atau simbol kecil dalam pesan untuk menunjukkan perasaan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13096,6 +13672,10 @@
      "Pertanyaan bagus! Panggilan video adalah panggilan yang memungkinkan orang saling melihat dan mendengar lewat layar. 📘",
      "Tentu! Panggilan video adalah panggilan yang memungkinkan orang saling melihat dan mendengar lewat layar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13150,6 +13730,10 @@
      "Tentu! Televisi adalah perangkat berlayar yang menayangkan acara, berita, dan film. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13202,6 +13786,10 @@
      "Pertanyaan bagus! Radio adalah perangkat penerima siaran suara seperti musik dan berita. 📘",
      "Tentu! Radio adalah perangkat penerima siaran suara seperti musik dan berita. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13256,6 +13844,10 @@
      "Tentu! Bluetooth adalah teknologi nirkabel jarak dekat untuk menghubungkan perangkat seperti earphone dan ponsel. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13308,6 +13900,10 @@
      "Pertanyaan bagus! Kode QR adalah pola persegi yang bisa dipindai kamera ponsel untuk membuka tautan atau membayar. 📘",
      "Tentu! Kode QR adalah pola persegi yang bisa dipindai kamera ponsel untuk membuka tautan atau membayar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13362,6 +13958,10 @@
      "Tentu! GPS adalah sistem satelit yang memberi tahu posisi tepat perangkatmu. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13414,6 +14014,10 @@
      "Pertanyaan bagus! Robot adalah mesin yang bisa melakukan tugas secara otomatis. 📘",
      "Tentu! Robot adalah mesin yang bisa melakukan tugas secara otomatis. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13468,6 +14072,10 @@
      "Tentu! Kecerdasan buatan adalah teknologi yang membuat komputer bisa belajar dan mengambil keputusan seperti manusia. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13520,6 +14128,10 @@
      "Pertanyaan bagus! Chatbot adalah program komputer yang bisa diajak bercakap-cakap, seperti aku! 📘",
      "Tentu! Chatbot adalah program komputer yang bisa diajak bercakap-cakap, seperti aku! 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13574,6 +14186,10 @@
      "Tentu! Tagar adalah kata bertanda # di media sosial untuk mengelompokkan unggahan berdasarkan topik. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13626,6 +14242,10 @@
      "Pertanyaan bagus! Podcast adalah acara audio yang bisa didengarkan secara online, biasanya berepisode. 📘",
      "Tentu! Podcast adalah acara audio yang bisa didengarkan secara online, biasanya berepisode. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13680,6 +14300,10 @@
      "Tentu! Belanja online adalah membeli barang lewat situs atau aplikasi lalu dikirim ke rumah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13732,6 +14356,10 @@
      "Pertanyaan bagus! Dompet digital adalah aplikasi penyimpan uang digital untuk membayar dengan ponsel. 📘",
      "Tentu! Dompet digital adalah aplikasi penyimpan uang digital untuk membayar dengan ponsel. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13786,6 +14414,10 @@
      "Tentu! ATM adalah mesin untuk menarik uang tunai atau mengecek saldo bank. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13838,6 +14470,10 @@
      "Pertanyaan bagus! Peta adalah gambar yang menunjukkan tempat, jalan, dan arah. 📘",
      "Tentu! Peta adalah gambar yang menunjukkan tempat, jalan, dan arah. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13892,6 +14528,10 @@
      "Tentu! Kompas adalah alat dengan jarum yang selalu menunjuk ke utara. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -13944,6 +14584,10 @@
      "Pertanyaan bagus! Paspor adalah dokumen resmi untuk bepergian ke luar negeri. 📘",
      "Tentu! Paspor adalah dokumen resmi untuk bepergian ke luar negeri. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -13998,6 +14642,10 @@
      "Tentu! Tiket adalah tanda masuk kertas atau digital untuk bepergian atau masuk ke acara. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14050,6 +14698,10 @@
      "Pertanyaan bagus! Bandara adalah tempat pesawat lepas landas dan mendarat. 📘",
      "Tentu! Bandara adalah tempat pesawat lepas landas dan mendarat. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14104,6 +14756,10 @@
      "Tentu! Stasiun adalah tempat kereta berhenti untuk menaikkan dan menurunkan penumpang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14156,6 +14812,10 @@
      "Pertanyaan bagus! Halte adalah tempat bus berhenti untuk menjemput penumpang. 📘",
      "Tentu! Halte adalah tempat bus berhenti untuk menjemput penumpang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14210,6 +14870,10 @@
      "Tentu! Sepeda adalah kendaraan roda dua yang digerakkan dengan mengayuh pedal. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14262,6 +14926,10 @@
      "Pertanyaan bagus! Mobil adalah kendaraan roda empat bermesin untuk mengangkut orang. 📘",
      "Tentu! Mobil adalah kendaraan roda empat bermesin untuk mengangkut orang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14316,6 +14984,10 @@
      "Tentu! Bus adalah kendaraan besar yang mengangkut banyak penumpang di rute tertentu. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14368,6 +15040,10 @@
      "Pertanyaan bagus! Kereta api adalah rangkaian gerbong yang berjalan di atas rel. 📘",
      "Tentu! Kereta api adalah rangkaian gerbong yang berjalan di atas rel. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14422,6 +15098,10 @@
      "Tentu! Pesawat terbang adalah kendaraan bersayap dan bermesin yang terbang di udara. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14474,6 +15154,10 @@
      "Pertanyaan bagus! Kapal adalah perahu besar yang berlayar di laut. 📘",
      "Tentu! Kapal adalah perahu besar yang berlayar di laut. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14528,6 +15212,10 @@
      "Tentu! Sepeda motor adalah kendaraan roda dua bermesin. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14580,6 +15268,10 @@
      "Pertanyaan bagus! Taksi adalah mobil dengan sopir yang dibayar untuk mengantar ke tujuan. 📘",
      "Tentu! Taksi adalah mobil dengan sopir yang dibayar untuk mengantar ke tujuan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14634,6 +15326,10 @@
      "Tentu! Jembatan adalah bangunan di atas sungai atau jalan agar orang bisa menyeberang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14686,6 +15382,10 @@
      "Pertanyaan bagus! Lampu lalu lintas adalah sinyal merah, kuning, dan hijau yang mengatur kendaraan. 📘",
      "Tentu! Lampu lalu lintas adalah sinyal merah, kuning, dan hijau yang mengatur kendaraan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14740,6 +15440,10 @@
      "Tentu! Rumah sakit adalah tempat orang sakit atau terluka mendapat perawatan medis. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14792,6 +15496,10 @@
      "Pertanyaan bagus! Sekolah adalah tempat anak-anak dan remaja belajar. 📘",
      "Tentu! Sekolah adalah tempat anak-anak dan remaja belajar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14846,6 +15554,10 @@
      "Tentu! Perpustakaan adalah tempat meminjam atau membaca buku secara gratis. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -14898,6 +15610,10 @@
      "Pertanyaan bagus! Pasar adalah tempat orang membeli dan menjual makanan serta barang. 📘",
      "Tentu! Pasar adalah tempat orang membeli dan menjual makanan serta barang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -14952,6 +15668,10 @@
      "Tentu! Supermarket adalah toko besar yang menjual makanan dan kebutuhan rumah tangga. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15004,6 +15724,10 @@
      "Pertanyaan bagus! Bank adalah lembaga yang menyimpan uang nasabah dengan aman dan memberi pinjaman. 📘",
      "Tentu! Bank adalah lembaga yang menyimpan uang nasabah dengan aman dan memberi pinjaman. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15058,6 +15782,10 @@
      "Tentu! Kantor pos adalah tempat mengirim surat dan paket. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15110,6 +15838,10 @@
      "Pertanyaan bagus! Restoran adalah tempat makan yang menyajikan hidangan dengan membayar. 📘",
      "Tentu! Restoran adalah tempat makan yang menyajikan hidangan dengan membayar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15164,6 +15896,10 @@
      "Tentu! Kafe adalah tempat kecil yang menyajikan minuman seperti kopi dan makanan ringan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15216,6 +15952,10 @@
      "Pertanyaan bagus! Taman kota adalah area hijau umum untuk berjalan, bermain, dan bersantai. 📘",
      "Tentu! Taman kota adalah area hijau umum untuk berjalan, bermain, dan bersantai. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15270,6 +16010,10 @@
      "Tentu! Museum adalah gedung yang memamerkan benda bersejarah, seni, atau ilmu pengetahuan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15322,6 +16066,10 @@
      "Pertanyaan bagus! Kebun binatang adalah tempat hewan liar dipelihara agar bisa dilihat pengunjung. 📘",
      "Tentu! Kebun binatang adalah tempat hewan liar dipelihara agar bisa dilihat pengunjung. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15376,6 +16124,10 @@
      "Tentu! Hotel adalah bangunan tempat pelancong menginap dengan membayar. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15428,6 +16180,10 @@
      "Pertanyaan bagus! Bioskop adalah tempat menonton film di layar lebar. 📘",
      "Tentu! Bioskop adalah tempat menonton film di layar lebar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15482,6 +16238,10 @@
      "Tentu! Mal adalah gedung besar berisi banyak toko, restoran, dan kadang bioskop. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15534,6 +16294,10 @@
      "Pertanyaan bagus! Masjid adalah bangunan tempat umat Islam beribadah. 📘",
      "Tentu! Masjid adalah bangunan tempat umat Islam beribadah. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15588,6 +16352,10 @@
      "Tentu! Gereja adalah bangunan tempat umat Kristen beribadah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15640,6 +16408,10 @@
      "Pertanyaan bagus! Kuil adalah bangunan untuk beribadah, misalnya dalam agama Hindu atau Buddha. 📘",
      "Tentu! Kuil adalah bangunan untuk beribadah, misalnya dalam agama Hindu atau Buddha. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15694,6 +16466,10 @@
      "Tentu! Apotek adalah toko tempat membeli obat. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15746,6 +16522,10 @@
      "Pertanyaan bagus! Kantor polisi adalah kantor tempat polisi bertugas. 📘",
      "Tentu! Kantor polisi adalah kantor tempat polisi bertugas. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15800,6 +16580,10 @@
      "Tentu! Pom bensin adalah tempat mengisi bahan bakar kendaraan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15852,6 +16636,10 @@
      "Pertanyaan bagus! Tempat parkir adalah area untuk menaruh mobil dan motor. 📘",
      "Tentu! Tempat parkir adalah area untuk menaruh mobil dan motor. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -15906,6 +16694,10 @@
      "Tentu! Trotoar adalah jalur di pinggir jalan untuk pejalan kaki. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -15958,6 +16750,10 @@
      "Pertanyaan bagus! Pantai adalah daerah berpasir atau berkerikil di tepi laut. 📘",
      "Tentu! Pantai adalah daerah berpasir atau berkerikil di tepi laut. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16012,6 +16808,10 @@
      "Tentu! Gunung adalah daratan alami yang menjulang sangat tinggi. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16064,6 +16864,10 @@
      "Pertanyaan bagus! Sungai adalah aliran air alami yang besar menuju laut atau danau. 📘",
      "Tentu! Sungai adalah aliran air alami yang besar menuju laut atau danau. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16118,6 +16922,10 @@
      "Tentu! Danau adalah genangan air luas yang dikelilingi daratan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16170,6 +16978,10 @@
      "Pertanyaan bagus! Hutan adalah area luas yang ditumbuhi banyak pohon. 📘",
      "Tentu! Hutan adalah area luas yang ditumbuhi banyak pohon. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16224,6 +17036,10 @@
      "Tentu! Pulau adalah daratan yang seluruhnya dikelilingi air. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16276,6 +17092,10 @@
      "Pertanyaan bagus! Gurun adalah daerah sangat kering dengan sedikit hujan dan tanaman. 📘",
      "Tentu! Gurun adalah daerah sangat kering dengan sedikit hujan dan tanaman. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16330,6 +17150,10 @@
      "Tentu! Gunung berapi adalah gunung yang bisa memuntahkan lava panas, abu, dan gas. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16382,6 +17206,10 @@
      "Pertanyaan bagus! Air terjun adalah tempat aliran sungai jatuh dari tebing. 📘",
      "Tentu! Air terjun adalah tempat aliran sungai jatuh dari tebing. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16436,6 +17264,10 @@
      "Tentu! Gua adalah ruang alami berongga di batu atau di bawah tanah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16488,6 +17320,10 @@
      "Pertanyaan bagus! Hujan adalah air yang jatuh dari awan berupa tetesan. 📘",
      "Tentu! Hujan adalah air yang jatuh dari awan berupa tetesan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16542,6 +17378,10 @@
      "Tentu! Salju adalah air beku yang turun dari langit berupa butiran putih lembut. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16594,6 +17434,10 @@
      "Pertanyaan bagus! Angin adalah udara yang bergerak. 📘",
      "Tentu! Angin adalah udara yang bergerak. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16648,6 +17492,10 @@
      "Tentu! Awan adalah kumpulan titik air kecil berwarna putih atau abu-abu yang melayang di langit. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16700,6 +17548,10 @@
      "Pertanyaan bagus! Pelangi adalah lengkungan warna di langit saat sinar matahari menembus hujan. 📘",
      "Tentu! Pelangi adalah lengkungan warna di langit saat sinar matahari menembus hujan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16754,6 +17606,10 @@
      "Tentu! Guntur adalah suara gemuruh keras saat badai. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16806,6 +17662,10 @@
      "Pertanyaan bagus! Petir adalah kilatan listrik terang di langit saat badai. 📘",
      "Tentu! Petir adalah kilatan listrik terang di langit saat badai. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16860,6 +17720,10 @@
      "Tentu! Matahari adalah bintang di pusat tata surya yang memberi cahaya dan panas. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -16912,6 +17776,10 @@
      "Pertanyaan bagus! Bulan adalah satelit alami yang mengelilingi Bumi dan bersinar di malam hari. 📘",
      "Tentu! Bulan adalah satelit alami yang mengelilingi Bumi dan bersinar di malam hari. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -16966,6 +17834,10 @@
      "Tentu! Bintang adalah bola gas raksasa yang terbakar dan tampak seperti titik cahaya di langit malam. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17018,6 +17890,10 @@
      "Pertanyaan bagus! Langit adalah ruang di atas Bumi yang terlihat saat kita mendongak. 📘",
      "Tentu! Langit adalah ruang di atas Bumi yang terlihat saat kita mendongak. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17072,6 +17948,10 @@
      "Tentu! Samudra adalah perairan asin yang sangat luas dan menutupi sebagian besar Bumi. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17124,6 +18004,10 @@
      "Pertanyaan bagus! Gempa bumi adalah guncangan tanah yang terjadi secara tiba-tiba. 📘",
      "Tentu! Gempa bumi adalah guncangan tanah yang terjadi secara tiba-tiba. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17178,6 +18062,10 @@
      "Tentu! Banjir adalah keadaan ketika air menggenangi daratan yang biasanya kering. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17230,6 +18118,10 @@
      "Pertanyaan bagus! Api adalah panas dan cahaya yang muncul saat sesuatu terbakar. 📘",
      "Tentu! Api adalah panas dan cahaya yang muncul saat sesuatu terbakar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17284,6 +18176,10 @@
      "Tentu! Air adalah cairan bening yang dibutuhkan semua makhluk hidup. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17336,6 +18232,10 @@
      "Pertanyaan bagus! Es adalah air yang membeku menjadi padat. 📘",
      "Tentu! Es adalah air yang membeku menjadi padat. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17390,6 +18290,10 @@
      "Tentu! Pohon adalah tumbuhan tinggi dengan batang kayu, cabang, dan daun. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17442,6 +18346,10 @@
      "Pertanyaan bagus! Bunga adalah bagian tumbuhan yang berwarna-warni dan sering harum. 📘",
      "Tentu! Bunga adalah bagian tumbuhan yang berwarna-warni dan sering harum. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17496,6 +18404,10 @@
      "Tentu! Daun adalah bagian tumbuhan yang pipih dan hijau, tumbuh dari batang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17548,6 +18460,10 @@
      "Pertanyaan bagus! Rumput adalah tanaman hijau berdaun tipis yang menutupi lapangan dan halaman. 📘",
      "Tentu! Rumput adalah tanaman hijau berdaun tipis yang menutupi lapangan dan halaman. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17602,6 +18518,10 @@
      "Tentu! Biji adalah bagian kecil tumbuhan yang bisa tumbuh menjadi tanaman baru. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17654,6 +18574,10 @@
      "Pertanyaan bagus! Tanah adalah lapisan atas bumi tempat tanaman tumbuh. 📘",
      "Tentu! Tanah adalah lapisan atas bumi tempat tanaman tumbuh. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17708,6 +18632,10 @@
      "Tentu! Pasir adalah butiran batu yang sangat kecil, ada di pantai dan gurun. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17760,6 +18688,10 @@
      "Pertanyaan bagus! Kebun adalah lahan tempat menanam bunga, buah, atau sayuran. 📘",
      "Tentu! Kebun adalah lahan tempat menanam bunga, buah, atau sayuran. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17814,6 +18746,10 @@
      "Tentu! Matahari terbit adalah saat pagi ketika matahari muncul. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17866,6 +18802,10 @@
      "Pertanyaan bagus! Matahari terbenam adalah saat sore ketika matahari tenggelam. 📘",
      "Tentu! Matahari terbenam adalah saat sore ketika matahari tenggelam. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -17920,6 +18860,10 @@
      "Tentu! Kabut adalah awan tebal dekat permukaan tanah yang membuat pandangan terbatas. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -17972,6 +18916,10 @@
      "Pertanyaan bagus! Badai adalah cuaca buruk dengan angin kencang, hujan lebat, dan kadang petir. 📘",
      "Tentu! Badai adalah cuaca buruk dengan angin kencang, hujan lebat, dan kadang petir. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18026,6 +18974,10 @@
      "Tentu! Nasi adalah beras yang dimasak dan menjadi makanan pokok di Asia. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18078,6 +19030,10 @@
      "Pertanyaan bagus! Roti adalah makanan dari tepung, air, dan ragi yang dipanggang. 📘",
      "Tentu! Roti adalah makanan dari tepung, air, dan ragi yang dipanggang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18132,6 +19088,10 @@
      "Tentu! Telur adalah makanan lonjong yang dihasilkan unggas seperti ayam. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18184,6 +19144,10 @@
      "Pertanyaan bagus! Susu adalah cairan putih dari sapi atau hewan lain yang diminum manusia. 📘",
      "Tentu! Susu adalah cairan putih dari sapi atau hewan lain yang diminum manusia. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18238,6 +19202,10 @@
      "Tentu! Mentega adalah lemak kuning lembut dari krim susu untuk memasak dan olesan roti. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18290,6 +19258,10 @@
      "Pertanyaan bagus! Gula adalah bahan manis untuk makanan dan minuman. 📘",
      "Tentu! Gula adalah bahan manis untuk makanan dan minuman. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18344,6 +19316,10 @@
      "Tentu! Garam adalah mineral putih untuk memberi rasa asin pada makanan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18396,6 +19372,10 @@
      "Pertanyaan bagus! Merica adalah bumbu pedas dari biji kering untuk menyedapkan makanan. 📘",
      "Tentu! Merica adalah bumbu pedas dari biji kering untuk menyedapkan makanan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18450,6 +19430,10 @@
      "Tentu! Madu adalah makanan manis dan kental yang dibuat lebah dari nektar bunga. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18502,6 +19486,10 @@
      "Pertanyaan bagus! Tepung adalah bubuk dari biji-bijian yang digiling untuk membuat roti dan kue. 📘",
      "Tentu! Tepung adalah bubuk dari biji-bijian yang digiling untuk membuat roti dan kue. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18556,6 +19544,10 @@
      "Tentu! Kecap adalah saus gelap yang asin atau manis dari kedelai. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18608,6 +19600,10 @@
      "Pertanyaan bagus! Minyak goreng adalah lemak cair untuk menggoreng dan memasak. 📘",
      "Tentu! Minyak goreng adalah lemak cair untuk menggoreng dan memasak. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18662,6 +19658,10 @@
      "Tentu! Sarapan adalah makanan pertama di pagi hari. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18714,6 +19714,10 @@
      "Pertanyaan bagus! Makan siang adalah makanan yang disantap di tengah hari. 📘",
      "Tentu! Makan siang adalah makanan yang disantap di tengah hari. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18768,6 +19772,10 @@
      "Tentu! Makan malam adalah makanan utama di malam hari. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18820,6 +19828,10 @@
      "Pertanyaan bagus! Camilan adalah makanan ringan di antara waktu makan. 📘",
      "Tentu! Camilan adalah makanan ringan di antara waktu makan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18874,6 +19886,10 @@
      "Tentu! Resep adalah petunjuk langkah demi langkah untuk memasak hidangan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -18926,6 +19942,10 @@
      "Pertanyaan bagus! Vitamin adalah zat alami yang dibutuhkan tubuh dalam jumlah kecil agar tetap sehat. 📘",
      "Tentu! Vitamin adalah zat alami yang dibutuhkan tubuh dalam jumlah kecil agar tetap sehat. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -18980,6 +20000,10 @@
      "Tentu! Protein adalah zat gizi dalam telur, daging, dan kacang yang membantu membentuk otot. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19032,6 +20056,10 @@
      "Pertanyaan bagus! Obat adalah sesuatu yang dikonsumsi untuk mengobati atau mencegah penyakit. 📘",
      "Tentu! Obat adalah sesuatu yang dikonsumsi untuk mengobati atau mencegah penyakit. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19086,6 +20114,10 @@
      "Tentu! Vaksin adalah obat yang melatih tubuh untuk melawan penyakit. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19138,6 +20170,10 @@
      "Pertanyaan bagus! Ulang tahun adalah peringatan tahunan hari kelahiran seseorang. 📘",
      "Tentu! Ulang tahun adalah peringatan tahunan hari kelahiran seseorang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19192,6 +20228,10 @@
      "Tentu! Pernikahan adalah upacara ketika dua orang menikah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19244,6 +20284,10 @@
      "Pertanyaan bagus! Hari libur adalah hari ketika orang tidak bekerja atau bersekolah. 📘",
      "Tentu! Hari libur adalah hari ketika orang tidak bekerja atau bersekolah. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19298,6 +20342,10 @@
      "Tentu! Akhir pekan adalah hari Sabtu dan Minggu, saat banyak orang beristirahat. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19350,6 +20398,10 @@
      "Pertanyaan bagus! Kebiasaan adalah sesuatu yang dilakukan berulang kali, sering tanpa disadari. 📘",
      "Tentu! Kebiasaan adalah sesuatu yang dilakukan berulang kali, sering tanpa disadari. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19404,6 +20456,10 @@
      "Tentu! Persahabatan adalah hubungan dekat antara orang yang saling menyukai dan percaya. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19456,6 +20512,10 @@
      "Pertanyaan bagus! Tetangga adalah orang yang tinggal di dekat rumah kita. 📘",
      "Tentu! Tetangga adalah orang yang tinggal di dekat rumah kita. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19510,6 +20570,10 @@
      "Tentu! Pekerjaan rumah adalah tugas sekolah yang dikerjakan di rumah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19562,6 +20626,10 @@
      "Pertanyaan bagus! Ujian adalah tes resmi untuk mengukur pengetahuan atau kemampuan. 📘",
      "Tentu! Ujian adalah tes resmi untuk mengukur pengetahuan atau kemampuan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19616,6 +20684,10 @@
      "Tentu! Gaji adalah uang yang diterima secara rutin dari pekerjaan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19668,6 +20740,10 @@
      "Pertanyaan bagus! Anggaran adalah rencana penggunaan uang. 📘",
      "Tentu! Anggaran adalah rencana penggunaan uang. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19722,6 +20798,10 @@
      "Tentu! Diskon adalah potongan dari harga normal suatu barang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19774,6 +20854,10 @@
      "Pertanyaan bagus! Struk adalah kertas bukti barang yang dibeli dan jumlah yang dibayar. 📘",
      "Tentu! Struk adalah kertas bukti barang yang dibeli dan jumlah yang dibayar. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19828,6 +20912,10 @@
      "Tentu! Koin adalah logam kecil bundar yang dipakai sebagai uang. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19880,6 +20968,10 @@
      "Pertanyaan bagus! Kartu kredit adalah kartu plastik untuk berbelanja sekarang dan membayar ke bank nanti. 📘",
      "Tentu! Kartu kredit adalah kartu plastik untuk berbelanja sekarang dan membayar ke bank nanti. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -19934,6 +21026,10 @@
      "Tentu! Hadiah adalah sesuatu yang diberikan kepada orang lain tanpa meminta bayaran. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -19986,6 +21082,10 @@
      "Pertanyaan bagus! Tidur siang adalah tidur singkat di siang hari. 📘",
      "Tentu! Tidur siang adalah tidur singkat di siang hari. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20040,6 +21140,10 @@
      "Tentu! Jam weker adalah jam yang berbunyi pada waktu tertentu untuk membangunkan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20092,6 +21196,10 @@
      "Pertanyaan bagus! Kebaikan adalah sikap ramah, murah hati, dan peduli pada orang lain. 📘",
      "Tentu! Kebaikan adalah sikap ramah, murah hati, dan peduli pada orang lain. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20146,6 +21254,10 @@
      "Tentu! Kesabaran adalah kemampuan menunggu atau tetap tenang tanpa marah. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20198,6 +21310,10 @@
      "Pertanyaan bagus! Rasa syukur adalah perasaan berterima kasih atas apa yang dimiliki. 📘",
      "Tentu! Rasa syukur adalah perasaan berterima kasih atas apa yang dimiliki. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20252,6 +21368,10 @@
      "Tentu! Empati adalah kemampuan memahami dan ikut merasakan perasaan orang lain. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20304,6 +21424,10 @@
      "Pertanyaan bagus! Stres adalah perasaan tertekan atau khawatir karena situasi yang sulit. 📘",
      "Tentu! Stres adalah perasaan tertekan atau khawatir karena situasi yang sulit. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20358,6 +21482,10 @@
      "Tentu! Motivasi adalah alasan atau dorongan yang membuat seseorang ingin melakukan sesuatu. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20410,6 +21538,10 @@
      "Pertanyaan bagus! Tenggat waktu adalah batas waktu terakhir sesuatu harus selesai. 📘",
      "Tentu! Tenggat waktu adalah batas waktu terakhir sesuatu harus selesai. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20464,6 +21596,10 @@
      "Tentu! Pensil adalah alat tulis berisi grafit di dalam batang kayu. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20516,6 +21652,10 @@
      "Pertanyaan bagus! Buku catatan adalah buku berhalaman kosong untuk menulis catatan. 📘",
      "Tentu! Buku catatan adalah buku berhalaman kosong untuk menulis catatan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20570,6 +21710,10 @@
      "Tentu! Koran adalah terbitan cetak berisi berita yang terbit harian atau mingguan. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20622,6 +21766,10 @@
      "Pertanyaan bagus! Kamus adalah buku atau aplikasi yang memuat kata-kata beserta artinya. 📘",
      "Tentu! Kamus adalah buku atau aplikasi yang memuat kata-kata beserta artinya. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],
@@ -20676,6 +21824,10 @@
      "Tentu! Puisi adalah karya tulis berirama dan penuh rasa, biasanya tersusun dalam baris. 📘"
     ]
    },
+   "responses_casual": {
+    "en": [],
+    "id": []
+   },
    "acknowledgments": {
     "en": [],
     "id": []
@@ -20728,6 +21880,10 @@
      "Pertanyaan bagus! Kartun adalah gambar lucu atau film animasi untuk hiburan. 📘",
      "Tentu! Kartun adalah gambar lucu atau film animasi untuk hiburan. 📘"
     ]
+   },
+   "responses_casual": {
+    "en": [],
+    "id": []
    },
    "acknowledgments": {
     "en": [],

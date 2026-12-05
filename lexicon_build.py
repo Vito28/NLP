@@ -44,6 +44,8 @@ def _insert_seed(db: sqlite3.Connection, seed: dict) -> None:
                     json.dumps(opener, ensure_ascii=False) if opener is not None else None, None, None, "seed"))
         for target in c.get("related_to", []):
             db.execute("INSERT INTO relation VALUES (?,?,?)", (cid, "related_to", target))
+        if c.get("antonym"):
+            db.execute("INSERT INTO relation VALUES (?,?,?)", (cid, "antonym", c["antonym"]))
         if c.get("wordnet"):
             db.execute("INSERT INTO relation VALUES (?,?,?)", (cid, "synonym", wordnet_id(c["wordnet"])))
     for f in seed["forms"]:

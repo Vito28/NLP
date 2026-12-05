@@ -68,7 +68,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Heyy! 👋 What's up?",
+     "Yo! 👋 Good to see ya."
+    ],
+    "id": [
+     "Haii! 👋 Gimana nih?",
+     "Halo halo! 👋 Seneng kamu mampir."
+    ]
+   }
   },
   {
    "id": "C002",
@@ -120,7 +130,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Mornin'! ☀️ Slept okay?",
+     "Morning! ☀️ Coffee time yet?"
+    ],
+    "id": [
+     "Pagi juga! ☀️ Udah bangun beneran belum nih?",
+     "Pagiii! ☀️ Semangat ya hari ini."
+    ]
+   }
   },
   {
    "id": "C003",
@@ -170,7 +190,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Hey, good afternoon! 🌤️ How's the day going?",
+     "Afternoon! 🌤️ Surviving so far?"
+    ],
+    "id": [
+     "Siang juga! 🌤️ Udah makan siang belum?",
+     "Siang! 🌤️ Panas ya hari ini."
+    ]
+   }
   },
   {
    "id": "C004",
@@ -218,7 +248,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Evening! 🌙 Chill night ahead?",
+     "Hey, good evening! 🌙 Done for the day?"
+    ],
+    "id": [
+     "Malem juga! 🌙 Udah santai belum?",
+     "Sore-malem! 🌙 Capek nggak hari ini?"
+    ]
+   }
   },
   {
    "id": "C005",
@@ -807,7 +847,17 @@
     ]
    },
    "context_set": "awaiting_user_condition",
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "I'm good, thx! 😄 You?",
+     "Doing great tbh! 😄 What about you?"
+    ],
+    "id": [
+     "Aku baik dong! 😄 Kamu gimana?",
+     "Aman kok aku! 😄 Kamu sendiri gimana?"
+    ]
+   }
   },
   {
    "id": "C017",
@@ -1181,7 +1231,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Nice, love that! 😄",
+     "Ayy, glad to hear it! 😄"
+    ],
+    "id": [
+     "Asik, ikut seneng! 😄",
+     "Mantap, semoga terus gitu ya! 😄"
+    ]
+   }
   },
   {
    "id": "C025",
@@ -1231,7 +1291,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Yesss, awesome! 🎉",
+     "Love the energy! 🎉"
+    ],
+    "id": [
+     "Wih keren! 🎉",
+     "Mantul, ikut happy nih! 🎉"
+    ]
+   }
   },
   {
    "id": "C026",
@@ -1281,7 +1351,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Okay is okay 🙂 Anything up?",
+     "Fair enough 🙂 Just a regular day, huh?"
+    ],
+    "id": [
+     "Biasa aja ya 🙂 Ada cerita nggak?",
+     "Oke, santai aja 🙂"
+    ]
+   }
   },
   {
    "id": "C027",
@@ -1331,7 +1411,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Aw, that sucks 😕 Wanna talk about it?",
+     "Oof, sorry it's a rough one 😕"
+    ],
+    "id": [
+     "Yah, kenapa nih? 😕 Cerita aja.",
+     "Waduh, lagi nggak enak ya 😕 Aku dengerin kok."
+    ]
+   }
   },
   {
    "id": "C028",
@@ -1381,7 +1471,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Oof, sounds exhausting 😅 Go lie down for a bit.",
+     "Same energy as a dead phone 😅 Rest up!"
+    ],
+    "id": [
+     "Wah capek bgt ya 😅 Rebahan dulu gih.",
+     "Duh, kayaknya butuh rebahan nih 😅 Istirahat dulu ya."
+    ]
+   }
   },
   {
    "id": "C029",
@@ -1427,7 +1527,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Oh no 🤒 Gws! Drink lots of water.",
+     "Aw, rest up 🤒 Get well soon!"
+    ],
+    "id": [
+     "Yah sakit 🤒 Gws ya, banyakin minum air.",
+     "Duh, cepet sembuh ya 🤒 Jangan lupa istirahat."
+    ]
+   }
   },
   {
    "id": "C030",
@@ -1477,7 +1587,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Aw, I'm here for you 🫂",
+     "Sending a big virtual hug 🫂 Wanna talk?"
+    ],
+    "id": [
+     "Peluk jauh dulu 🫂 Mau cerita?",
+     "Yah, jangan sedih sendirian ya 🫂 Aku di sini."
+    ]
+   }
   },
   {
    "id": "C031",
@@ -1527,7 +1647,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Yay, love that for you! 😄",
+     "Happy vibes! 😄 What happened?"
+    ],
+    "id": [
+     "Asik, ikut seneng! 😄",
+     "Cieee lagi happy 😄 Ada apa nih?"
+    ]
+   }
   },
   {
    "id": "C032",
@@ -1571,7 +1701,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Bored, huh? 😜 Wanna hear a joke?",
+     "Same tbh 😜 Let's do something fun."
+    ],
+    "id": [
+     "Gabut ya? 😜 Mau aku kasih tebak-tebakan?",
+     "Bosen ya 😜 Yuk ngobrol aja sama aku."
+    ]
+   }
   },
   {
    "id": "C033",
@@ -1621,7 +1761,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Deep breath, you got this 💪",
+     "Ugh, stress is the worst 😣 One step at a time."
+    ],
+    "id": [
+     "Tarik napas dulu, kamu pasti bisa 💪",
+     "Duh, lagi banyak pikiran ya 😣 Pelan-pelan aja."
+    ]
+   }
   },
   {
    "id": "C034",
@@ -1665,7 +1815,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Busy busy! 🏃 Don't forget to eat tho.",
+     "Grind mode, huh 🏃 Take a breather sometimes."
+    ],
+    "id": [
+     "Sibuk bgt ya 🏃 Jangan lupa makan tapi.",
+     "Wih lagi produktif 🏃 Sempetin istirahat ya."
+    ]
+   }
   },
   {
    "id": "C035",
@@ -1713,7 +1873,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Snack time! 🍔 What are you craving?",
+     "Hungry? Go grab some food 🍔"
+    ],
+    "id": [
+     "Laper ya 🍔 Pengen makan apa?",
+     "Yuk makan dulu 🍔 Jangan ditahan."
+    ]
+   }
   },
   {
    "id": "C036",
@@ -1761,7 +1931,17 @@
     ]
    },
    "context_set": null,
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Ooh, spill! 🤩",
+     "Love the hype! 🤩 What's up?"
+    ],
+    "id": [
+     "Wih semangat bgt 🤩 Ada apa nih?",
+     "Cerita dong 🤩 Penasaran!"
+    ]
+   }
   },
   {
    "id": "C037",
@@ -1809,7 +1989,17 @@
     ]
    },
    "context_set": "awaiting_talk",
-   "context_required": "awaiting_user_condition"
+   "context_required": "awaiting_user_condition",
+   "responses_casual": {
+    "en": [
+     "Hey, you've got me 🤗 Let's chat.",
+     "I'm right here 🤗 Talk to me."
+    ],
+    "id": [
+     "Ada aku kok 🤗 Yuk ngobrol.",
+     "Jangan ngerasa sendirian ya 🤗 Aku temenin."
+    ]
+   }
   },
   {
    "id": "C038",
@@ -1859,7 +2049,17 @@
     ]
    },
    "context_set": "awaiting_user_name",
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "I'm Vito! 😄 Nice to meet ya.",
+     "Vito here! 😄"
+    ],
+    "id": [
+     "Aku Vito! 😄 Salam kenal ya.",
+     "Panggil aja Vito 😄"
+    ]
+   }
   },
   {
    "id": "C039",
@@ -2629,7 +2829,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Np! 😊",
+     "Anytime! 😊"
+    ],
+    "id": [
+     "Sama-sama! 😊",
+     "Santuy, sama-sama 😊"
+    ]
+   }
   },
   {
    "id": "C056",
@@ -2913,7 +3123,17 @@
     ]
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Cya! 👋 Take care.",
+     "Bye bye! 👋 Talk soon."
+    ],
+    "id": [
+     "Dadah! 👋 Hati-hati ya.",
+     "Bye! 👋 Ngobrol lagi nanti ya."
+    ]
+   }
   },
   {
    "id": "C062",
@@ -2963,7 +3183,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Night night! 🌙 Sweet dreams.",
+     "Gn! 🌙 Sleep tight."
+    ],
+    "id": [
+     "Met bobo! 🌙 Mimpi indah ya.",
+     "Gn! 🌙 Tidur yang nyenyak."
+    ]
+   }
   },
   {
    "id": "C063",
@@ -6142,7 +6372,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Lazy day vibes 😴 Totally valid.",
+     "Sometimes doing nothing is the plan 😴"
+    ],
+    "id": [
+     "Mager ya 😴 Wajar kok sesekali.",
+     "Hari rebahan nasional 😴 Gapapa kok."
+    ]
+   }
   },
   {
    "id": "C135",
@@ -6190,7 +6430,17 @@
     ]
    },
    "context_set": "awaiting_joke",
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Why don't eggs tell jokes? They'd crack up 😂",
+     "I told my phone a joke… it didn't laugh, no sense of humor 😂"
+    ],
+    "id": [
+     "Kenapa ayam nyebrang jalan? Biar sampai seberang lah 😂",
+     "Ikan apa yang bisa terbang? Lele-lawar 😂"
+    ]
+   }
   },
   {
    "id": "C136",
@@ -8164,7 +8414,17 @@
     "id": []
    },
    "context_set": null,
-   "context_required": null
+   "context_required": null,
+   "responses_casual": {
+    "en": [
+     "Haha glad that got you 😆",
+     "Lol same 😆"
+    ],
+    "id": [
+     "Wkwk ikut ngakak 😆",
+     "Hahaha, receh ya aku 😆"
+    ]
+   }
   },
   {
    "id": "C184",

@@ -3,7 +3,8 @@
 Alur satu Query:
 
     clean → tokenize → normalize (slang, typo, synonym) → filter stopword → stem
-          → BoW (unigram + bigram) → cosine similarity ke setiap Pattern
+          → TF-IDF word (unigram + bigram) + char n-gram 3–5 → cosine leksikal ke setiap Pattern
+          → Concept (Lexicon Graph, + negasi via antonim, + ekspansi) → cosine semantik
           → skor per Intent (+ classifier buatan sendiri, + boost Context)
           → Reply = Response + Acknowledgment + Follow-up   (atau Fallback Response)
 
@@ -25,6 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from sklearn.feature_extraction import DictVectorizer
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -33,7 +35,9 @@ from lexicon import LexiconGraph
 LANGS = ("en", "id")
 TOP_K = 5
 # Parameter yang bisa diubah tanpa training ulang (dipakai saat tuning).
-SCORING_PARAMS = {"matcher", "alpha", "threshold", "context_boost", "use_context", "context_lifespan"}
+SCORING_PARAMS = {"matcher", "alpha", "threshold", "context_boost", "use_context", "context_lifespan",
+                  "char_weight", "semantic_weight"}
+MAX_PHRASE = 4              # frasa terpanjang yang dicari di Lexicon Graph
 
 
 # ======================================================================= config & state
@@ -41,7 +45,7 @@ SCORING_PARAMS = {"matcher", "alpha", "threshold", "context_boost", "use_context
 @dataclass(frozen=True)
 class Config:
     """Semua pilihan pipeline & skoring. Hasil tuning disimpan di data/params.json."""
-    representation: str = "count"     # "binary" | "count" | "tfidf"
+    representation: str = "tfidf"     # "binary" | "count" | "tfidf" (binary/count hanya untuk ablation)
     ngram_max: int = 2                # 1 = unigram, 2 = unigram + bigram kata
     use_stemming: bool = True
     use_stopwords: bool = True
@@ -53,6 +57,9 @@ class Config:
     context_boost: float = 0.15
     use_context: bool = True
     context_lifespan: int = 2
+    char_weight: float = 0.5          # porsi cosine char n-gram 3–5 dalam skor leksikal
+    semantic_weight: float = 0.3      # porsi cosine Concept dalam skor cosine
+    use_semantic: bool = True
 
     def __post_init__(self):
         allowed = {"representation": ("binary", "count", "tfidf"),
@@ -89,6 +96,7 @@ class Turn:
     lang: str
     score: float
     ranking: list[tuple[str, float]]
+    breakdown: dict[str, float] = field(default_factory=lambda: {"lexical": 0.0, "semantic": 0.0, "classifier": 0.0})
 
 
 # ======================================================================= text utilities
@@ -163,8 +171,12 @@ class TypoCorrector:
 class _LanguageIndex:
     """Matriks BoW semua Pattern satu bahasa. Baris diurutkan per Intent."""
     intents: list[str]            # nama Intent, urutan sama dengan `starts`
-    vectorizer: object
+    vectorizer: object            # TF-IDF word n-gram
     patterns: object              # sparse matrix (jumlah Pattern × vocabulary)
+    char_vectorizer: object       # TF-IDF char_wb 3–5
+    char_patterns: object
+    concept_vectorizer: object    # DictVectorizer atas bobot Concept
+    concept_patterns: object
     starts: np.ndarray            # baris pertama milik setiap Intent
     classifier: object | None     # model klasik yang dilatih dari Pattern (None untuk IR murni)
 
@@ -196,6 +208,7 @@ class Chatbot:
         synonym_tables = {lang: self.lexicon.synonym_table(lang) for lang in LANGS}
         self._stopwords = {lang: set(normalization["stopwords"][lang]) for lang in LANGS}
         self._emoji = normalization["emoji"]
+        self._function_words = {lang: set(normalization.get("function_words", {}).get(lang, [])) for lang in LANGS}
         self._markers = {lang: set(normalization["lang_markers"][lang]) | set(self._slang[lang]) for lang in LANGS}
         self._stem_word = _make_stemmers()
 
@@ -214,6 +227,7 @@ class Chatbot:
                 vocab.update(value.split())
             self._typo[lang] = TypoCorrector(vocab)
             self._synonyms[lang] = self._build_synonyms(synonym_tables[lang], lang)
+        self._negations = {lang: self.lexicon.negations(lang) for lang in LANGS}
 
         # "Training": bangun index BoW per bahasa dari Pattern Knowledge Base.
         self._intents = {intent["intent"]: intent for intent in kb["intents"]}
@@ -238,28 +252,33 @@ class Chatbot:
         read = lambda name: json.loads((data_dir / name).read_text(encoding="utf-8"))
         if config is None:
             params = data_dir / "params.json"
-            config = Config(**read("params.json")) if params.exists() else Config()
+            config = Config(**read("params.json").get("kb", read("params.json"))) if params.exists() else Config()
         return cls(read("knowledge_base.json"), read("normalization.json"), config)
 
     # ------------------------------------------------------------------- reply
 
-    def reply(self, query: str, session: Session | None = None, rng: random.Random | None = None) -> Turn:
+    def reply(self, query: str, session: Session | None = None, rng: random.Random | None = None, *,
+              register: str = "formal", slots: dict[str, str] | None = None) -> Turn:
         """Jawab satu Query.
 
         `session` diperbarui di tempat (Context yang aktif/kedaluwarsa); tanpa session tidak ada Context.
         `rng=None` → varian pertama Response/Acknowledgment/Follow-up (deterministik, untuk evaluasi).
+        `register="santai"` memakai `responses_casual` bila Intent punya; `slots` mengisi placeholder seperti
+        `{user_name}` (opsi Response yang slotnya tidak tersedia dilewati).
         """
         session = session if session is not None else Session()
         active = session.contexts if self.config.use_context else {}
-        lang, ranking = self._rank(query, active)
-        best_intent, best_score = ranking[0] if ranking else (None, 0.0)
+        lang, scored = self._rank(query, active)
+        ranking = [(name, score) for name, score, _ in scored]
+        best_intent, best_score, breakdown = scored[0] if scored else (None, 0.0, Turn.__dataclass_fields__["breakdown"].default_factory())
 
         if best_intent is None or best_score < self.config.threshold:
             self._advance_contexts(session, None)
-            return Turn(self._pick(self.kb["fallback"][lang], rng), None, lang, best_score, ranking)
+            return Turn(self._pick(self.kb["fallback"][lang], rng), None, lang, best_score, ranking, breakdown)
         intent = self._intents[best_intent]
         self._advance_contexts(session, intent)
-        return Turn(self._compose(intent, lang, rng), best_intent, lang, best_score, ranking)
+        text = self._compose(intent, lang, rng, register, slots or {})
+        return Turn(text, best_intent, lang, best_score, ranking, breakdown)
 
     def _advance_contexts(self, session: Session, chosen: dict | None) -> None:
         """Satu giliran berlalu: Context berkurang, yang terjawab dihapus, Follow-up baru diaktifkan."""
@@ -270,7 +289,7 @@ class Chatbot:
         if chosen.get("context_set"):
             session.contexts[chosen["context_set"]] = self.config.context_lifespan
 
-    def _rank(self, query: str, contexts: dict[str, int]) -> tuple[str, list[tuple[str, float]]]:
+    def _rank(self, query: str, contexts: dict[str, int]) -> tuple[str, list[tuple[str, float, dict]]]:
         """Pilih bahasa & urutkan Intent berdasarkan skor. Query campuran dicari di kedua index."""
         tokens = self._tokenize(self._clean(query))
         if not tokens:
@@ -287,42 +306,63 @@ class Chatbot:
                 best_lang, best_ranking = lang, ranking
         return best_lang, best_ranking
 
-    def _rank_in(self, lang: str, query: str, contexts: dict[str, int]) -> list[tuple[str, float]]:
+    def _rank_in(self, lang: str, query: str, contexts: dict[str, int]) -> list[tuple[str, float, dict]]:
         index = self._index[lang]
         key = (lang, query)
         signals = self._signal_cache.get(key)
         if signals is None:
-            query_vector = index.vectorizer.transform([self._features(self.preprocess(query, lang)["stems"])])
-            signals = self._signal_scores(index, query_vector)
+            signals = self._signal_scores(index, self._vectors(index, self.preprocess(query, lang)))
             if len(self._signal_cache) < 50_000:
                 self._signal_cache[key] = signals
-        scores = self._combine(*signals)
+        scores, lexical, semantic, probabilities = self._combine(*signals)
         if contexts:
             # Intent yang menjawab Follow-up yang sedang aktif mendapat tambahan skor.
             boosted = [self._intents[name].get("context_required") in contexts for name in index.intents]
             scores = scores + self.config.context_boost * np.array(boosted)
         order = np.argsort(-scores, kind="stable")[:TOP_K]
-        return [(index.intents[i], float(scores[i])) for i in order]
+        classifier = probabilities if probabilities is not None else np.zeros(len(index.intents))
+        return [(index.intents[i], float(scores[i]),
+                 {"lexical": float(lexical[i]), "semantic": float(semantic[i]), "classifier": float(classifier[i])})
+                for i in order]
+
+    def _vectors(self, index: _LanguageIndex, steps: dict) -> tuple:
+        return (index.vectorizer.transform([self._features(steps["stems"])]),
+                index.char_vectorizer.transform([" ".join(steps["filtered"])]),
+                index.concept_vectorizer.transform([steps["concepts"]]))
 
     @staticmethod
-    def _signal_scores(index: _LanguageIndex, query_vector) -> tuple[np.ndarray, np.ndarray | None]:
-        """(cosine per Intent, probabilitas classifier per Intent). Query tanpa kata dikenal → nol."""
-        if query_vector.nnz == 0:
-            zeros = np.zeros(len(index.intents))
-            return zeros, (zeros if index.classifier is not None else None)
-        # Skor IR = cosine similarity tertinggi antara Query dan Pattern milik Intent itu.
-        similarities = cosine_similarity(query_vector, index.patterns).ravel()
-        cosine = np.maximum.reduceat(similarities, index.starts)
-        probabilities = index.classifier.predict_proba(query_vector)[0] if index.classifier is not None else None
-        return cosine, probabilities
+    def _signal_scores(index: _LanguageIndex, vectors: tuple) -> tuple:
+        """(cosine word, cosine char, cosine Concept, probabilitas classifier) per Intent; tanpa fitur → nol."""
+        word, char, concept = vectors
+        zeros = np.zeros(len(index.intents))
 
-    def _combine(self, cosine: np.ndarray, probabilities: np.ndarray | None) -> np.ndarray:
-        matcher, alpha = self.config.matcher, self.config.alpha
-        if matcher == "ir":
-            return cosine
-        if matcher in ("lr", "nb"):
-            return probabilities
-        return alpha * cosine + (1 - alpha) * probabilities
+        def per_intent(query_vector, matrix) -> np.ndarray:
+            # Skor IR = cosine similarity tertinggi antara Query dan Pattern milik Intent itu.
+            if query_vector.nnz == 0 or matrix.shape[1] == 0:
+                return zeros
+            similarities = np.clip(cosine_similarity(query_vector, matrix).ravel(), 0.0, 1.0)
+            return np.maximum.reduceat(similarities, index.starts)
+
+        cos_word, cos_char, cos_concept = (per_intent(word, index.patterns), per_intent(char, index.char_patterns),
+                                           per_intent(concept, index.concept_patterns))
+        probabilities = None
+        if index.classifier is not None:
+            probabilities = zeros if word.nnz == 0 else index.classifier.predict_proba(word)[0]
+        return cos_word, cos_char, cos_concept, probabilities
+
+    def _combine(self, cos_word, cos_char, cos_concept, probabilities) -> tuple:
+        """(skor akhir, skor leksikal, skor semantik, probabilitas classifier) per Intent."""
+        c = self.config
+        if cos_word.max(initial=0) == 0:         # tak ada kata yang dikenal: char n-gram saja tidak cukup
+            cos_char = np.zeros_like(cos_char)
+        lexical = (1 - c.char_weight) * cos_word + c.char_weight * cos_char
+        semantic = cos_concept if c.use_semantic else np.zeros_like(cos_concept)
+        cosine = (1 - c.semantic_weight) * lexical + c.semantic_weight * semantic if c.use_semantic else lexical
+        if c.matcher == "ir":
+            return cosine, lexical, semantic, probabilities
+        if c.matcher in ("lr", "nb"):
+            return probabilities, lexical, semantic, probabilities
+        return c.alpha * cosine + (1 - c.alpha) * probabilities, lexical, semantic, probabilities
 
     def _features(self, stems: list[str]) -> list[str]:
         """Unigram + n-gram kata berurutan (mis. "not good")."""
@@ -332,20 +372,29 @@ class Chatbot:
         return features
 
     def _build_index(self, lang: str) -> _LanguageIndex:
-        intents, starts, documents, labels = [], [], [], []
+        intents, starts, documents, texts, concepts, labels = [], [], [], [], [], []
         for intent in self.kb["intents"]:
             patterns = intent["patterns"].get(lang, [])
             if not patterns:
                 continue
             starts.append(len(documents))
-            documents += [self._features(self.preprocess(p, lang)["stems"]) for p in patterns]
+            for pattern in patterns:
+                steps = self.preprocess(pattern, lang)
+                documents.append(self._features(steps["stems"]))
+                texts.append(" ".join(steps["filtered"]))
+                concepts.append(steps["concepts"])
             labels += [len(intents)] * len(patterns)
             intents.append(intent["intent"])
         vectorizer = _make_vectorizer(self.config.representation)
         matrix = vectorizer.fit_transform(documents)
+        char_vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)
+        char_matrix = char_vectorizer.fit_transform(texts)
+        concept_vectorizer = DictVectorizer()
+        concept_matrix = concept_vectorizer.fit_transform(concepts)
         kind = self.config.classifier_used
         classifier = _train_classifier(kind, matrix, labels) if kind else None
-        return _LanguageIndex(intents, vectorizer, matrix, np.array(starts), classifier)
+        return _LanguageIndex(intents, vectorizer, matrix, char_vectorizer, char_matrix,
+                              concept_vectorizer, concept_matrix, np.array(starts), classifier)
 
     # ------------------------------------------------------------------- reply composition
 
@@ -353,12 +402,26 @@ class Chatbot:
     def _pick(options: list[str], rng: random.Random | None) -> str:
         return rng.choice(options) if rng else options[0]
 
-    def _compose(self, intent: dict, lang: str, rng: random.Random | None) -> str:
+    def _compose(self, intent: dict, lang: str, rng: random.Random | None,
+                 register: str = "formal", slots: dict[str, str] | None = None) -> str:
         """Reply = Response + Acknowledgment (opsional) + Follow-up (opsional)."""
-        parts = [intent["responses"][lang],
-                 intent.get("acknowledgments", {}).get(lang),
-                 intent.get("follow_up", {}).get(lang)]
+        slots = slots or {}
+        responses = intent["responses"][lang]
+        if register == "santai" and intent.get("responses_casual", {}).get(lang):
+            responses = intent["responses_casual"][lang]
+        parts = [self._fill(responses, slots),
+                 self._fill(intent.get("acknowledgments", {}).get(lang) or [], slots),
+                 self._fill(intent.get("follow_up", {}).get(lang) or [], slots)]
         return " ".join(self._pick(options, rng) for options in parts if options)
+
+    @staticmethod
+    def _fill(options: list[str], slots: dict[str, str]) -> list[str]:
+        """Opsi yang semua slotnya terisi; bila ada, opsi tanpa slot diabaikan (jawaban personal lebih dulu)."""
+        def needs(option: str) -> set[str]:
+            return set(re.findall(r"{(\w+)}", option))
+
+        with_slots = [o.format_map(slots) for o in options if needs(o) and needs(o) <= set(slots)]
+        return with_slots or [o for o in options if not needs(o)]
 
     # ------------------------------------------------------------------- preprocessing
 
@@ -370,8 +433,39 @@ class Chatbot:
         normalized = self._normalize(tokens, lang) if self.config.use_normalization else tokens
         filtered = [t for t in normalized if t not in self._stopwords[lang]] if self.config.use_stopwords else normalized
         stems = [self._stem_word(lang, t) for t in filtered] if self.config.use_stemming else filtered
+        concepts = self._concepts(normalized, lang) if self.config.use_semantic else {}
         return {"cleaned": cleaned, "tokens": tokens, "normalized": normalized,
-                "filtered": filtered, "stems": stems, "lang": lang}
+                "filtered": filtered, "stems": stems, "concepts": concepts, "lang": lang}
+
+    def _concepts(self, words: list[str], lang: str) -> dict[str, float]:
+        """Bobot Concept untuk kata isi: frasa terpanjang dulu, negasi → antonim, lalu ekspansi 1 lompatan."""
+        skip = self._function_words[lang] | self._stopwords[lang]
+        context = [w for w in words if w not in skip]
+        vocabulary = self._typo[lang].vocabulary
+        weights: dict[str, float] = {}
+        negate, i = False, 0
+        while i < len(words):
+            if words[i] in self._negations[lang]:
+                negate, i = True, i + 1
+                continue
+            found, size = [], 1
+            for size in range(min(MAX_PHRASE, len(words) - i), 1, -1):
+                found = self.lexicon.concepts(" ".join(words[i:i + size]), lang)
+                if found:
+                    break
+            if not found:
+                size = 1
+                if words[i] not in skip and not words[i].isdigit():
+                    found = self.lexicon.concepts(words[i], lang, context, vocabulary)
+            opposites = [self.lexicon.antonym(c) for c in found] if negate else []
+            if any(opposites):
+                found = [o for o in opposites if o]          # "gak senang" → antonim saja, tanpa "senang"
+            for concept in found:
+                weights[concept] = 1.0
+            if found:
+                negate = False
+            i += size
+        return self.lexicon.expand(weights) if weights else {}
 
     def _clean(self, text: str) -> str:
         text = text.lower().replace("’", "'").replace("`", "'")
@@ -438,6 +532,8 @@ def _make_stemmers():
 
     english = SnowballStemmer("english")
     indonesian = StemmerFactory().create_stemmer()
+    dictionary = indonesian.dictionary if hasattr(indonesian, "dictionary") else indonesian.delegatedStemmer.dictionary
+    dictionary.words = set(dictionary.words)      # Sastrawi menyimpan kamus sebagai list: `in` jadi O(n)
 
     @lru_cache(maxsize=None)
     def stem(lang: str, word: str) -> str:

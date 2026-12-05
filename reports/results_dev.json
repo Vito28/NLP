@@ -1,7 +1,7 @@
 {
  "split": "dev",
  "config": {
-  "representation": "binary",
+  "representation": "tfidf",
   "ngram_max": 2,
   "use_stemming": true,
   "use_stopwords": true,
@@ -9,20 +9,23 @@
   "matcher": "hybrid",
   "classifier": "lr",
   "alpha": 0.7,
-  "threshold": 0.45,
-  "context_boost": 0.15,
+  "threshold": 0.35,
+  "context_boost": 0.1,
   "use_context": true,
-  "context_lifespan": 2
+  "context_lifespan": 2,
+  "char_weight": 0.5,
+  "semantic_weight": 0.0,
+  "use_semantic": true
  },
  "by_language": {
   "all": {
    "retrieval": {
     "top1": 0.8369565217391305,
-    "top3": 0.9130434782608695,
-    "mrr": 0.8771739130434782,
-    "ood_precision": 0.7647058823529411,
-    "ood_recall": 0.8125,
-    "ood_f1": 0.787878787878788,
+    "top3": 0.8913043478260869,
+    "mrr": 0.8753623188405797,
+    "ood_precision": 0.8461538461538461,
+    "ood_recall": 0.6875,
+    "ood_f1": 0.7586206896551724,
     "n": 92,
     "confusions": [
      [
@@ -32,22 +35,12 @@
      ],
      [
       "bot_creator",
-      null,
+      "i_like_you",
       1
      ],
      [
-      "see_you_tomorrow",
-      "okay_acknowledged",
-      1
-     ],
-     [
-      "tell_joke",
-      "compliment_funny",
-      1
-     ],
-     [
-      "riddle",
-      null,
+      "bot_capabilities",
+      "maybe_unsure",
       1
      ],
      [
@@ -56,13 +49,18 @@
       1
      ],
      [
-      "riddle",
-      "tell_joke",
+      "apology",
+      "what_is_taxi",
       1
      ],
      [
-      "recommend_music",
-      "what_should_i_eat",
+      "goodbye",
+      "what_is_habit",
+      1
+     ],
+     [
+      "riddle",
+      "tell_joke",
       1
      ],
      [
@@ -71,20 +69,25 @@
       1
      ],
      [
-      "user_anxious",
-      "user_condition_happy",
+      "user_cant_focus",
+      "user_cant_sleep",
+      1
+     ],
+     [
+      "user_lost_something",
+      "what_is_island",
       1
      ]
     ]
    },
    "similarity": {
-    "cosine_bow": 0.49517029891055075,
-    "cosine_tfidf": 0.4592774461845468,
-    "jaccard": 0.341146277595353,
-    "rouge1": 0.4378973221787229,
-    "rougeL": 0.4231092481859554,
-    "bleu": 0.22406304030424162,
-    "chrf": 0.4504463254398613
+    "cosine_bow": 0.4909927192621689,
+    "cosine_tfidf": 0.45625977990144984,
+    "jaccard": 0.3394310162304257,
+    "rouge1": 0.44121663395203303,
+    "rougeL": 0.42642855995926554,
+    "bleu": 0.22384934171154158,
+    "chrf": 0.45767918718532835
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -93,12 +96,12 @@
   },
   "en": {
    "retrieval": {
-    "top1": 0.8478260869565217,
+    "top1": 0.8695652173913043,
     "top3": 0.9347826086956522,
-    "mrr": 0.8956521739130435,
-    "ood_precision": 0.6363636363636364,
-    "ood_recall": 0.875,
-    "ood_f1": 0.7368421052631579,
+    "mrr": 0.9239130434782609,
+    "ood_precision": 0.75,
+    "ood_recall": 0.75,
+    "ood_f1": 0.75,
     "n": 46,
     "confusions": [
      [
@@ -108,27 +111,22 @@
      ],
      [
       "bot_creator",
-      null,
+      "i_like_you",
       1
      ],
      [
-      "see_you_tomorrow",
-      "okay_acknowledged",
-      1
-     ],
-     [
-      "tell_joke",
-      "compliment_funny",
-      1
-     ],
-     [
-      "riddle",
-      null,
+      "bot_capabilities",
+      "maybe_unsure",
       1
      ],
      [
       "user_good_news",
       null,
+      1
+     ],
+     [
+      null,
+      "user_scared",
       1
      ],
      [
@@ -139,13 +137,13 @@
     ]
    },
    "similarity": {
-    "cosine_bow": 0.49324694646325523,
-    "cosine_tfidf": 0.4544913692266615,
-    "jaccard": 0.33774730419611165,
-    "rouge1": 0.43646025204674577,
-    "rougeL": 0.4124026897975826,
-    "bleu": 0.20538518427491584,
-    "chrf": 0.42030338008803547
+    "cosine_bow": 0.5050091796740513,
+    "cosine_tfidf": 0.46651772860970936,
+    "jaccard": 0.3465935456739321,
+    "rouge1": 0.4539801983066985,
+    "rougeL": 0.42992263605753517,
+    "bleu": 0.21162637410100146,
+    "chrf": 0.43054014046150363
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -154,22 +152,27 @@
   },
   "id": {
    "retrieval": {
-    "top1": 0.8260869565217391,
-    "top3": 0.8913043478260869,
-    "mrr": 0.8586956521739131,
+    "top1": 0.8043478260869565,
+    "top3": 0.8478260869565217,
+    "mrr": 0.8268115942028985,
     "ood_precision": 1.0,
-    "ood_recall": 0.75,
-    "ood_f1": 0.8571428571428571,
+    "ood_recall": 0.625,
+    "ood_f1": 0.7692307692307693,
     "n": 46,
     "confusions": [
      [
-      "riddle",
-      "tell_joke",
+      "apology",
+      "what_is_taxi",
       1
      ],
      [
-      "recommend_music",
-      "what_should_i_eat",
+      "goodbye",
+      "what_is_habit",
+      1
+     ],
+     [
+      "riddle",
+      "tell_joke",
       1
      ],
      [
@@ -178,18 +181,18 @@
       1
      ],
      [
-      "user_anxious",
-      "user_condition_happy",
-      1
-     ],
-     [
       "user_cant_focus",
-      "user_confused",
+      "user_cant_sleep",
       1
      ],
      [
       "user_lost_something",
       "what_is_island",
+      1
+     ],
+     [
+      null,
+      "what_is_coin",
       1
      ],
      [
@@ -205,13 +208,13 @@
     ]
    },
    "similarity": {
-    "cosine_bow": 0.497093651357846,
-    "cosine_tfidf": 0.46185299616223174,
-    "jaccard": 0.3445452509945942,
-    "rouge1": 0.43933439231069993,
-    "rougeL": 0.4338158065743284,
-    "bleu": 0.24274089633356744,
-    "chrf": 0.4805892707916868
+    "cosine_bow": 0.4769762588502861,
+    "cosine_tfidf": 0.4430383294202836,
+    "jaccard": 0.3322684867869191,
+    "rouge1": 0.42845306959736756,
+    "rougeL": 0.4229344838609961,
+    "bleu": 0.2360723093220817,
+    "chrf": 0.4848182339091527
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -223,80 +226,92 @@
   {
    "variant": "sistem terpilih",
    "top1": 0.8369565217391305,
-   "ood_f1": 0.787878787878788,
+   "ood_f1": 0.7586206896551724,
    "context_accuracy": 1.0
   },
   {
    "variant": "BoW binary",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.787878787878788,
+   "top1": 0.8260869565217391,
+   "ood_f1": 0.6086956521739131,
    "context_accuracy": 1.0
   },
   {
    "variant": "BoW count",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.787878787878788,
+   "top1": 0.8260869565217391,
+   "ood_f1": 0.6086956521739131,
    "context_accuracy": 1.0
   },
   {
    "variant": "TF-IDF",
-   "top1": 0.7391304347826086,
-   "ood_f1": 0.5909090909090908,
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.7586206896551724,
    "context_accuracy": 1.0
   },
   {
    "variant": "unigram saja (tanpa bigram)",
-   "top1": 0.7934782608695652,
-   "ood_f1": 0.38095238095238093,
-   "context_accuracy": 1.0
+   "top1": 0.7608695652173914,
+   "ood_f1": 0.47619047619047616,
+   "context_accuracy": 0.9444444444444444
   },
   {
    "variant": "tanpa stemming",
-   "top1": 0.8152173913043478,
-   "ood_f1": 0.742857142857143,
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.7407407407407406,
    "context_accuracy": 1.0
   },
   {
    "variant": "tanpa stopword removal",
-   "top1": 0.8478260869565217,
-   "ood_f1": 0.7741935483870969,
+   "top1": 0.8260869565217391,
+   "ood_f1": 0.7586206896551724,
    "context_accuracy": 1.0
   },
   {
    "variant": "tanpa normalisasi (slang/typo/synonym)",
-   "top1": 0.7282608695652174,
-   "ood_f1": 0.6808510638297872,
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.823529411764706,
    "context_accuracy": 1.0
   },
   {
+   "variant": "tanpa semantic (Concept)",
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.7586206896551724,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "tanpa char n-gram",
+   "top1": 0.8043478260869565,
+   "ood_f1": 0.7999999999999999,
+   "context_accuracy": 0.9444444444444444
+  },
+  {
    "variant": "IR saja (cosine)",
-   "top1": 0.717391304347826,
-   "ood_f1": 0.6153846153846154,
-   "context_accuracy": 0.8888888888888888
+   "top1": 0.7391304347826086,
+   "ood_f1": 0.3157894736842105,
+   "context_accuracy": 1.0
   },
   {
    "variant": "Logistic Regression saja",
-   "top1": 0.7608695652173914,
-   "ood_f1": 0.5263157894736842,
-   "context_accuracy": 0.8888888888888888
+   "top1": 0.5760869565217391,
+   "ood_f1": 0.4067796610169491,
+   "context_accuracy": 0.7777777777777778
   },
   {
    "variant": "Naive Bayes saja",
-   "top1": 0.7608695652173914,
-   "ood_f1": 0.7111111111111111,
-   "context_accuracy": 0.7222222222222222
+   "top1": 0.29347826086956524,
+   "ood_f1": 0.32989690721649484,
+   "context_accuracy": 0.0
   },
   {
    "variant": "Hybrid cosine + NB",
-   "top1": 0.7934782608695652,
-   "ood_f1": 0.787878787878788,
+   "top1": 0.8369565217391305,
+   "ood_f1": 0.7741935483870969,
    "context_accuracy": 1.0
   },
   {
    "variant": "tanpa Context",
    "top1": 0.8369565217391305,
-   "ood_f1": 0.787878787878788,
-   "context_accuracy": 0.7777777777777778
+   "ood_f1": 0.7586206896551724,
+   "context_accuracy": 0.8888888888888888
   }
  ]
 }
