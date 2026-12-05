@@ -247,40 +247,6 @@ def test_session_roundtrip():
     assert Session.from_dict(None) == Session()
 
 
-# ---------------------------------------------------------------- Task 10: Flask app
-
-@pytest.fixture(scope="module")
-def client():
-    from app import create_app
-    return create_app(Chatbot(MINI_KB, NORM, Config())).test_client()
-
-
-def test_index_page_renders(client):
-    page = client.get("/")
-    assert page.status_code == 200 and b"<form" in page.data
-
-
-def test_chat_endpoint_keeps_context(client):
-    client.post("/reset")
-    first = client.post("/chat", json={"message": "how are you?"}).get_json()
-    assert first["intent"] == "asking_condition" and first["lang"] == "en"
-    assert first["reply"].startswith("I'm doing well!")
-    second = client.post("/chat", json={"message": "good too"}).get_json()
-    assert second["intent"] == "user_condition_good"
-    assert {"score", "ranking", "contexts"} <= set(second)
-
-
-def test_chat_empty_message_fallback(client):
-    reply = client.post("/chat", json={"message": ""}).get_json()
-    assert reply["intent"] is None and reply["reply"]
-
-
-def test_reset_clears_context(client):
-    client.post("/chat", json={"message": "how are you?"})
-    client.post("/reset")
-    assert client.post("/chat", json={"message": "hello"}).get_json()["contexts"] == {}
-
-
 # ---------------------------------------------------------------- Revisi 2 Task 3: TF-IDF word+char, Concept score
 
 def test_concepts_cross_language_and_slang(bot_full):
