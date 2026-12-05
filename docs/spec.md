@@ -128,3 +128,14 @@ UI (Flask + Tailwind)
 8. Evaluasi: Retrieval Accuracy, Routing Accuracy, Factual Test Set, ablation
 
 Setiap tahap selesai dengan tes hijau sebelum lanjut.
+
+## Catatan perubahan Revisi 2 (implementasi)
+
+- **Lexical Query diparse, bukan Intent Family.** Spec menyebut Family `word_meaning`/`word_relation`. Implementasinya parser pola (`lexical.py`: "artinya X", "sinonim X", "kalau X?") yang menjawab langsung dari Lexicon Graph. Alasannya, setiap kata di Lexicon akan menjadi ribuan Pattern KB yang mendominasi pencocokan.
+- **`data/params.json` bertingkat**, yaitu `{"kb": {...}, "router": {"corpus_threshold", "kb_trust"}}`. Bagian `kb` untuk Chatbot, bagian `router` untuk Vito.
+- **Factual Query** = kata tanya + ≥ 1 kata isi (tanpa kata tanya dan filler) (setelah normalisasi dan stemming) yang tidak dikenal KB. Bila KB sudah cocok dengan skor ≥ `kb_trust` (0.4), rute faktual hanya menang kalau lebih dari separuh kata isinya asing bagi KB.
+- **Topik Corpus mengalahkan Intent yang tak berkaitan.** Pertanyaan yang memuat utuh judul Passage teratas (skor ≥ `corpus_threshold`) dijawab dari Corpus bila: tidak ada Intent yang cocok; Intent yang cocok tidak membahas judul itu ("where do tigers live" → bukan `bot_location`), dengan syarat tambahan untuk Intent definisi `what_is_*` bahwa judul mencakup lebih banyak kata Query daripada Intent-nya; atau pertanyaan siapa/kapan/mengapa/bagaimana tentang topik `what_is_*`. Tanpa Passage di atas ambang, jawaban KB tetap dipakai, sehingga obrolan tidak pernah dilempar ke web.
+- **Koreksi typo tidak mengubah kata nyata.** Form Lexicon Graph dalam bahasa Query, kata judul Corpus, dan bentuk tunggal EN keduanya dibiarkan ("darah" tidak lagi menjadi "marah", "paris" tidak menjadi "park").
+- **Pencarian Corpus memakai judul.** Skor Passage = (cosine teks word 1–2 + cosine char_wb 3–5 kata isi Query terhadap judul) / 2, hanya untuk Passage yang teksnya sudah cocok. Indeks judul dibangun dari `passages.sqlite` saat dimuat, sehingga tidak perlu build ulang.
+- **Routing Accuracy** menyatukan Corpus/KBBI/web sebagai satu rute "faktual". Mana yang menjawab bergantung pada isi Corpus saat itu, bukan pada keputusan routing. Factual Top-1 mengukur Corpus-nya.
+- **Build Corpus tahan rate limit**: 429 dari Wikipedia membuat jeda adaptif, dan unduhan di-checkpoint di `data/raw/corpus_cache/` sehingga bisa dilanjutkan.
