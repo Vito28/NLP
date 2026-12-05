@@ -6,37 +6,37 @@ Konfigurasi: `{"representation": "tfidf", "ngram_max": 2, "use_stemming": true, 
 
 | Bahasa | n | Top-1 | Top-3 | MRR | OOD P | OOD R | OOD F1 | Context Acc. |
 |---|---|---|---|---|---|---|---|---|
-| all | 92 | **83.7%** | 89.1% | 0.875 | 84.6% | 68.8% | 75.9% | 100.0% |
-| en | 46 | **87.0%** | 93.5% | 0.924 | 75.0% | 75.0% | 75.0% | 100.0% |
+| all | 92 | **84.8%** | 88.0% | 0.870 | 90.9% | 62.5% | 74.1% | 100.0% |
+| en | 46 | **89.1%** | 91.3% | 0.913 | 83.3% | 62.5% | 71.4% | 100.0% |
 | id | 46 | **80.4%** | 84.8% | 0.827 | 100.0% | 62.5% | 76.9% | 100.0% |
 
 ## Answer Similarity vs Reference Answer (pembanding, bukan klaim 95%)
 
 | Bahasa | cosine BoW | cosine TF-IDF | Jaccard | ROUGE-1 | ROUGE-L | BLEU | chrF |
 |---|---|---|---|---|---|---|---|
-| all | 0.490 | 0.456 | 0.338 | 0.440 | 0.425 | 0.224 | 0.457 |
-| en | 0.503 | 0.466 | 0.345 | 0.452 | 0.428 | 0.211 | 0.430 |
-| id | 0.476 | 0.443 | 0.332 | 0.428 | 0.422 | 0.236 | 0.485 |
+| all | 0.506 | 0.471 | 0.348 | 0.451 | 0.436 | 0.228 | 0.468 |
+| en | 0.529 | 0.488 | 0.361 | 0.474 | 0.450 | 0.220 | 0.452 |
+| id | 0.483 | 0.450 | 0.336 | 0.428 | 0.422 | 0.236 | 0.485 |
 
 ## Ablation
 
 | Varian | Top-1 | OOD F1 | Context Acc. |
 |---|---|---|---|
-| sistem terpilih | 83.7% | 75.9% | 100.0% |
-| BoW binary | 82.6% | 60.9% | 100.0% |
-| BoW count | 82.6% | 60.9% | 100.0% |
-| TF-IDF | 83.7% | 75.9% | 100.0% |
-| unigram saja (tanpa bigram) | 75.0% | 47.6% | 94.4% |
-| tanpa stemming | 83.7% | 74.1% | 100.0% |
-| tanpa stopword removal | 82.6% | 75.9% | 100.0% |
+| sistem terpilih | 84.8% | 74.1% | 100.0% |
+| BoW binary | 85.9% | 76.9% | 100.0% |
+| BoW count | 85.9% | 76.9% | 100.0% |
+| TF-IDF | 84.8% | 74.1% | 100.0% |
+| unigram saja (tanpa bigram) | 78.3% | 60.9% | 94.4% |
+| tanpa stemming | 85.9% | 76.9% | 100.0% |
+| tanpa stopword removal | 84.8% | 78.6% | 100.0% |
 | tanpa normalisasi (slang/typo/synonym) | 84.8% | 84.8% | 100.0% |
-| tanpa semantic (Concept) | 83.7% | 75.9% | 100.0% |
-| tanpa char n-gram | 80.4% | 80.0% | 94.4% |
-| IR saja (cosine) | 73.9% | 31.6% | 100.0% |
-| Logistic Regression saja | 58.7% | 41.4% | 77.8% |
+| tanpa semantic (Concept) | 84.8% | 74.1% | 100.0% |
+| tanpa char n-gram | 80.4% | 74.1% | 94.4% |
+| IR saja (cosine) | 78.3% | 54.5% | 100.0% |
+| Logistic Regression saja | 59.8% | 44.1% | 77.8% |
 | Naive Bayes saja | 29.3% | 33.0% | 0.0% |
-| Hybrid cosine + NB | 83.7% | 77.4% | 100.0% |
-| tanpa Context | 83.7% | 75.9% | 88.9% |
+| Hybrid cosine + NB | 84.8% | 75.9% | 100.0% |
+| tanpa Context | 84.8% | 74.1% | 88.9% |
 
 ## Routing (Answer Source)
 
@@ -44,34 +44,35 @@ Router: `{"corpus_threshold": 0.15, "kb_trust": 0.4}`. Corpus/KBBI/web dihitung 
 
 | Bahasa | n | Routing Accuracy |
 |---|---|---|
-| all | 192 | **67.2%** |
-| en | 96 | **64.6%** |
-| id | 96 | **69.8%** |
+| all | 192 | **88.5%** |
+| en | 96 | **88.5%** |
+| id | 96 | **88.5%** |
 
-Kesalahan rute (seharusnya → terpilih): `corpus` → `kb` ×39, `corpus` → `fallback` ×10, `fallback` → `kb` ×3, `lexicon` → `kb` ×3, `kb` → `fallback` ×2, `web` → `kb` ×2, `kb` → `lexicon` ×1, `web` → `fallback` ×1, `fallback` → `web` ×1, `lexicon` → `corpus` ×1
+Kesalahan rute (seharusnya → terpilih): `corpus` → `kb` ×11, `fallback` → `kb` ×2, `lexicon` → `corpus` ×2, `lexicon` → `kb` ×2, `kb` → `fallback` ×1, `kb` → `lexicon` ×1, `fallback` → `corpus` ×1, `web` → `fallback` ×1, `corpus` → `fallback` ×1
 
 ## Factual (Corpus)
 
 | Bahasa | n | Top-1 judul | MRR@5 | Source accuracy (corpus vs web) |
 |---|---|---|---|---|
-| all | 80 | **33.8%** | 0.468 | 38.4% |
-| en | 40 | **32.5%** | 0.482 | 32.6% |
-| id | 40 | **35.0%** | 0.454 | 44.2% |
+| all | 80 | **88.8%** | 0.935 | 79.1% |
+| en | 40 | **90.0%** | 0.950 | 79.1% |
+| id | 40 | **87.5%** | 0.921 | 79.1% |
 
 | Varian Corpus | Top-1 judul |
 |---|---|
-| Corpus word 1–2 | 33.8% |
-| Corpus + char n-gram | 41.2% |
+| sistem: teks word 1–2 + judul char 3–5 | 88.8% |
+| teks saja: word 1–2 | 33.8% |
+| teks saja: word 1–2 + char 3–5 | 41.2% |
 
 ## Kesalahan terbanyak (benar → terpilih)
 
 - `greeting_long_time` → `None` ×1
 - `bot_creator` → `i_like_you` ×1
-- `bot_capabilities` → `maybe_unsure` ×1
-- `user_good_news` → `None` ×1
 - `apology` → `what_is_taxi` ×1
 - `goodbye` → `what_is_habit` ×1
 - `riddle` → `tell_joke` ×1
 - `its_hot` → `user_condition_great` ×1
 - `user_cant_focus` → `user_cant_sleep` ×1
 - `user_lost_something` → `what_is_island` ×1
+- `None` → `what_is_cup` ×1
+- `None` → `its_hot` ×1

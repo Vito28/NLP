@@ -127,7 +127,7 @@ def test_corpus_char_ablation_rows(vito):
     from evaluate import corpus_ablation
     items = [{"lang": "en", "query": "what is a cat", "expected_source": "corpus", "gold_title": "Cat"}]
     rows = corpus_ablation(vito.corpus, items)
-    assert [r["variant"] for r in rows] == ["Corpus word 1–2", "Corpus + char n-gram"]
+    assert [r["variant"] for r in rows] == ["teks saja: word 1–2", "teks saja: word 1–2 + char 3–5"]
     assert all(0 <= r["top1"] <= 1 for r in rows)
 
 

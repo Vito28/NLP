@@ -20,12 +20,12 @@
  "by_language": {
   "all": {
    "retrieval": {
-    "top1": 0.8369565217391305,
-    "top3": 0.8913043478260869,
-    "mrr": 0.8753623188405797,
-    "ood_precision": 0.8461538461538461,
-    "ood_recall": 0.6875,
-    "ood_f1": 0.7586206896551724,
+    "top1": 0.8478260869565217,
+    "top3": 0.8804347826086957,
+    "mrr": 0.869927536231884,
+    "ood_precision": 0.9090909090909091,
+    "ood_recall": 0.625,
+    "ood_f1": 0.7407407407407406,
     "n": 92,
     "confusions": [
      [
@@ -36,16 +36,6 @@
      [
       "bot_creator",
       "i_like_you",
-      1
-     ],
-     [
-      "bot_capabilities",
-      "maybe_unsure",
-      1
-     ],
-     [
-      "user_good_news",
-      null,
       1
      ],
      [
@@ -77,17 +67,27 @@
       "user_lost_something",
       "what_is_island",
       1
+     ],
+     [
+      null,
+      "what_is_cup",
+      1
+     ],
+     [
+      null,
+      "its_hot",
+      1
      ]
     ]
    },
    "similarity": {
-    "cosine_bow": 0.4899395419459161,
-    "cosine_tfidf": 0.45577211724009636,
-    "jaccard": 0.33827618175519286,
-    "rouge1": 0.44004894199486744,
-    "rougeL": 0.4252608680020999,
-    "bleu": 0.2236178934409744,
-    "chrf": 0.45735658766946036
+    "cosine_bow": 0.5062332658004685,
+    "cosine_tfidf": 0.47092140555925416,
+    "jaccard": 0.3481836018628418,
+    "rouge1": 0.451034465012939,
+    "rougeL": 0.4362463910201715,
+    "bleu": 0.227872892719048,
+    "chrf": 0.46832148370586424
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -96,12 +96,12 @@
   },
   "en": {
    "retrieval": {
-    "top1": 0.8695652173913043,
-    "top3": 0.9347826086956522,
-    "mrr": 0.9239130434782609,
-    "ood_precision": 0.75,
-    "ood_recall": 0.75,
-    "ood_f1": 0.75,
+    "top1": 0.8913043478260869,
+    "top3": 0.9130434782608695,
+    "mrr": 0.9130434782608695,
+    "ood_precision": 0.8333333333333334,
+    "ood_recall": 0.625,
+    "ood_f1": 0.7142857142857143,
     "n": 46,
     "confusions": [
      [
@@ -115,18 +115,13 @@
       1
      ],
      [
-      "bot_capabilities",
-      "maybe_unsure",
-      1
-     ],
-     [
-      "user_good_news",
       null,
+      "what_is_cup",
       1
      ],
      [
       null,
-      "user_scared",
+      "its_hot",
       1
      ],
      [
@@ -137,13 +132,13 @@
     ]
    },
    "similarity": {
-    "cosine_bow": 0.5034752413969926,
-    "cosine_tfidf": 0.4655583084256886,
-    "jaccard": 0.34457242704664287,
-    "rouge1": 0.45227138080840723,
-    "rougeL": 0.42821381855924406,
-    "bleu": 0.2113627094924924,
-    "chrf": 0.4297704158797792
+    "cosine_bow": 0.5293241867953536,
+    "cosine_tfidf": 0.48830282820357557,
+    "jaccard": 0.3606776473623895,
+    "rouge1": 0.47424242684455026,
+    "rougeL": 0.450184864595387,
+    "bleu": 0.2198727080486397,
+    "chrf": 0.4517002079525869
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -192,6 +187,11 @@
      ],
      [
       null,
+      "do_you_know_me",
+      1
+     ],
+     [
+      null,
       "what_is_coin",
       1
      ],
@@ -199,18 +199,13 @@
       null,
       "what_is_bowl",
       1
-     ],
-     [
-      null,
-      "what_is_dictionary",
-      1
      ]
     ]
    },
    "similarity": {
-    "cosine_bow": 0.4764038424948394,
-    "cosine_tfidf": 0.44315545400099016,
-    "jaccard": 0.3319799364637428,
+    "cosine_bow": 0.48314234480558294,
+    "cosine_tfidf": 0.4502455074421367,
+    "jaccard": 0.335689556363294,
     "rouge1": 0.4278265031813275,
     "rougeL": 0.42230791744495594,
     "bleu": 0.2358730773894564,
@@ -225,44 +220,44 @@
  "ablation": [
   {
    "variant": "sistem terpilih",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.7586206896551724,
-   "context_accuracy": 1.0
-  },
-  {
-   "variant": "BoW binary",
-   "top1": 0.8260869565217391,
-   "ood_f1": 0.6086956521739131,
-   "context_accuracy": 1.0
-  },
-  {
-   "variant": "BoW count",
-   "top1": 0.8260869565217391,
-   "ood_f1": 0.6086956521739131,
-   "context_accuracy": 1.0
-  },
-  {
-   "variant": "TF-IDF",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.7586206896551724,
-   "context_accuracy": 1.0
-  },
-  {
-   "variant": "unigram saja (tanpa bigram)",
-   "top1": 0.75,
-   "ood_f1": 0.47619047619047616,
-   "context_accuracy": 0.9444444444444444
-  },
-  {
-   "variant": "tanpa stemming",
-   "top1": 0.8369565217391305,
+   "top1": 0.8478260869565217,
    "ood_f1": 0.7407407407407406,
    "context_accuracy": 1.0
   },
   {
+   "variant": "BoW binary",
+   "top1": 0.8586956521739131,
+   "ood_f1": 0.7692307692307693,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "BoW count",
+   "top1": 0.8586956521739131,
+   "ood_f1": 0.7692307692307693,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "TF-IDF",
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.7407407407407406,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "unigram saja (tanpa bigram)",
+   "top1": 0.782608695652174,
+   "ood_f1": 0.6086956521739131,
+   "context_accuracy": 0.9444444444444444
+  },
+  {
+   "variant": "tanpa stemming",
+   "top1": 0.8586956521739131,
+   "ood_f1": 0.7692307692307693,
+   "context_accuracy": 1.0
+  },
+  {
    "variant": "tanpa stopword removal",
-   "top1": 0.8260869565217391,
-   "ood_f1": 0.7586206896551724,
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.7857142857142857,
    "context_accuracy": 1.0
   },
   {
@@ -273,26 +268,26 @@
   },
   {
    "variant": "tanpa semantic (Concept)",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.7586206896551724,
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.7407407407407406,
    "context_accuracy": 1.0
   },
   {
    "variant": "tanpa char n-gram",
    "top1": 0.8043478260869565,
-   "ood_f1": 0.7999999999999999,
+   "ood_f1": 0.7407407407407406,
    "context_accuracy": 0.9444444444444444
   },
   {
    "variant": "IR saja (cosine)",
-   "top1": 0.7391304347826086,
-   "ood_f1": 0.3157894736842105,
+   "top1": 0.782608695652174,
+   "ood_f1": 0.5454545454545454,
    "context_accuracy": 1.0
   },
   {
    "variant": "Logistic Regression saja",
-   "top1": 0.5869565217391305,
-   "ood_f1": 0.4137931034482759,
+   "top1": 0.5978260869565217,
+   "ood_f1": 0.44067796610169485,
    "context_accuracy": 0.7777777777777778
   },
   {
@@ -303,14 +298,14 @@
   },
   {
    "variant": "Hybrid cosine + NB",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.7741935483870969,
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.7586206896551724,
    "context_accuracy": 1.0
   },
   {
    "variant": "tanpa Context",
-   "top1": 0.8369565217391305,
-   "ood_f1": 0.7586206896551724,
+   "top1": 0.8478260869565217,
+   "ood_f1": 0.7407407407407406,
    "context_accuracy": 0.8888888888888888
   }
  ],
@@ -320,87 +315,77 @@
  },
  "routing": {
   "all": {
-   "accuracy": 0.671875,
+   "accuracy": 0.8854166666666666,
    "n": 192,
    "confusions": [
     [
      "corpus",
      "kb",
-     39
-    ],
-    [
-     "corpus",
-     "fallback",
-     10
+     11
     ],
     [
      "fallback",
      "kb",
-     3
-    ],
-    [
-     "lexicon",
-     "kb",
-     3
-    ],
-    [
-     "kb",
-     "fallback",
      2
     ],
     [
-     "web",
+     "lexicon",
+     "corpus",
+     2
+    ],
+    [
+     "lexicon",
      "kb",
      2
     ],
     [
      "kb",
-     "lexicon",
-     1
-    ],
-    [
-     "web",
      "fallback",
      1
     ],
     [
-     "fallback",
-     "web",
+     "kb",
+     "lexicon",
      1
     ],
     [
-     "lexicon",
+     "fallback",
      "corpus",
+     1
+    ],
+    [
+     "web",
+     "fallback",
+     1
+    ],
+    [
+     "corpus",
+     "fallback",
      1
     ]
    ]
   },
   "en": {
-   "accuracy": 0.6458333333333334,
+   "accuracy": 0.8854166666666666,
    "n": 96,
    "confusions": [
     [
      "corpus",
      "kb",
-     21
-    ],
-    [
-     "corpus",
-     "fallback",
      6
     ],
     [
      "kb",
      "fallback",
-     2
+     1
     ],
     [
      "fallback",
      "kb",
-     2
+     1
     ],
     [
-     "web",
+     "corpus",
      "fallback",
      1
     ],
@@ -417,42 +402,42 @@
    ]
   },
   "id": {
-   "accuracy": 0.6979166666666666,
+   "accuracy": 0.8854166666666666,
    "n": 96,
    "confusions": [
     [
      "corpus",
      "kb",
-     18
+     5
     ],
     [
+     "kb",
+     "lexicon",
+     1
+    ],
+    [
+     "fallback",
      "corpus",
-     "fallback",
-     4
-    ],
-    [
-     "web",
-     "kb",
-     2
-    ],
-    [
-     "lexicon",
-     "kb",
-     2
-    ],
-    [
-     "kb",
-     "lexicon",
-     1
-    ],
-    [
-     "fallback",
-     "web",
      1
     ],
     [
      "fallback",
      "kb",
+     1
+    ],
+    [
+     "web",
+     "fallback",
+     1
+    ],
+    [
+     "lexicon",
+     "kb",
+     1
+    ],
+    [
+     "lexicon",
+     "corpus",
      1
     ]
    ]
@@ -460,31 +445,31 @@
  },
  "factual": {
   "all": {
-   "top1": 0.3375,
-   "mrr5": 0.46791666666666665,
+   "top1": 0.8875,
+   "mrr5": 0.9354166666666668,
    "n": 80,
-   "source_accuracy": 0.38372093023255816
+   "source_accuracy": 0.7906976744186046
   },
   "en": {
-   "top1": 0.325,
-   "mrr5": 0.48208333333333336,
+   "top1": 0.9,
+   "mrr5": 0.95,
    "n": 40,
-   "source_accuracy": 0.32558139534883723
+   "source_accuracy": 0.7906976744186046
   },
   "id": {
-   "top1": 0.35,
-   "mrr5": 0.45375,
+   "top1": 0.875,
+   "mrr5": 0.9208333333333332,
    "n": 40,
-   "source_accuracy": 0.4418604651162791
+   "source_accuracy": 0.7906976744186046
   }
  },
  "corpus_ablation": [
   {
-   "variant": "Corpus word 1–2",
+   "variant": "teks saja: word 1–2",
    "top1": 0.3375
   },
   {
-   "variant": "Corpus + char n-gram",
+   "variant": "teks saja: word 1–2 + char 3–5",
    "top1": 0.4125
   }
  ]

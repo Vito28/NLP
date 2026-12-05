@@ -208,8 +208,8 @@ def corpus_ablation(corpus, items: list[dict]) -> list[dict]:
                 hits[name] += passages[int(scores.argmax())].title == item["gold_title"]
         del word_matrix, char_matrix
     n = len(scored) or 1
-    return [{"variant": "Corpus word 1–2", "top1": hits["word"] / n},
-            {"variant": "Corpus + char n-gram", "top1": hits["char"] / n}]
+    return [{"variant": "teks saja: word 1–2", "top1": hits["word"] / n},
+            {"variant": "teks saja: word 1–2 + char 3–5", "top1": hits["char"] / n}]
 
 
 # ======================================================================= tuning & ablation
@@ -335,7 +335,8 @@ def to_markdown(result: dict) -> str:
                   "| Bahasa | n | Top-1 judul | MRR@5 | Source accuracy (corpus vs web) |", "|---|---|---|---|---|"]
         lines += [f"| {scope} | {m['n']} | **{pct(m['top1'])}** | {m['mrr5']:.3f} | {pct(m['source_accuracy'])} |"
                   for scope, m in result["factual"].items()]
-        lines += ["", "| Varian Corpus | Top-1 judul |", "|---|---|"]
+        lines += ["", "| Varian Corpus | Top-1 judul |", "|---|---|",
+                  f"| sistem: teks word 1–2 + judul char 3–5 | {pct(result['factual']['all']['top1'])} |"]
         lines += [f"| {row['variant']} | {pct(row['top1'])} |" for row in result["corpus_ablation"]]
     confusions = result["by_language"]["all"]["retrieval"]["confusions"]
     if confusions:
