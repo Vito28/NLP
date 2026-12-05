@@ -1,14 +1,26 @@
-# Everyday Chatbot (NLP + IR, tanpa model)
+# Everyday Chatbot (NLP + IR, tanpa model pretrained)
 
-Chatbot percakapan sehari-hari dua bahasa (Inggris & Indonesia) yang menjawab dengan cara *mencari* jawaban bergaya LLM di sebuah **Knowledge Base**, bukan dengan model bahasa.
+Chatbot dua bahasa (Inggris & Indonesia) yang menjawab dengan cara *mencari*: obrolan sehari-hari dari **Knowledge Base**, pertanyaan faktual dari **Corpus** lalu web, tanpa model bahasa pretrained.
 
 ## Language
 
 ### Knowledge Base
 
 **Knowledge Base**:
-Kumpulan seluruh **Intent** beserta **Pattern** dan **Response**-nya; satu-satunya sumber jawaban chatbot.
+Kumpulan seluruh **Intent** beserta **Pattern** dan **Response**-nya; **Answer Source** pertama, untuk obrolan sehari-hari.
 _Avoid_: dataset, corpus, glossary, vocabulary
+
+**Corpus**:
+Kumpulan dokumen faktual lokal (artikel Wikipedia, entri kamus KBBI, dan halaman web yang pernah diambil) yang dipecah menjadi **Passage**; **Answer Source** kedua, untuk **Factual Query**.
+_Avoid_: knowledge base, dataset, dokumen
+
+**Passage**:
+Potongan pendek teks dari **Corpus** atau halaman web yang menjadi satuan pencarian dan bahan jawaban ekstraktif.
+_Avoid_: chunk, paragraph, snippet
+
+**Answer Source**:
+Asal jawaban sebuah **Reply**, dicoba berurutan: **Knowledge Base**, **Lexicon Graph** (untuk **Lexical Query**), **Corpus**, web, lalu **Fallback Response**.
+_Avoid_: tier, layer, backend
 
 **Intent**:
 Satu topik percakapan sehari-hari (mis. menanyakan kabar) yang dijawab dengan satu makna yang sama, apa pun cara pengguna bertanya.
@@ -39,8 +51,30 @@ Pesan utuh yang dikirim chatbot dalam satu giliran: **Response**, lalu **Acknowl
 _Avoid_: output, message, jawaban bot
 
 **Fallback Response**:
-Jawaban sopan yang meminta pengguna mengulang/merumuskan ulang, diberikan ketika tidak ada **Intent** yang cukup mirip.
+Jawaban sopan yang meminta pengguna mengulang/merumuskan ulang, diberikan ketika tidak ada **Answer Source** lain yang menghasilkan jawaban.
 _Avoid_: default answer, error message
+
+### Lexicon
+
+**Lexicon Graph**:
+Graf yang menghubungkan setiap **Surface Form** ke **Concept**-nya beserta relasi antarbentuk (singkatan, slang, terjemahan); satu-satunya sumber pemetaan kata di chatbot.
+_Avoid_: kamus slang, synonym list, knowledge graph (tanpa keterangan)
+
+**Concept**:
+Satu makna yang tidak bergantung bahasa maupun cara penulisan (mis. sapaan, "ngomong-ngomong", negasi).
+_Avoid_: meaning, sense, entity
+
+**Surface Form**:
+Satu cara menulis sebuah **Concept** dalam satu bahasa dan satu **Register** (mis. "btw", "by the way", "ngomong-ngomong").
+_Avoid_: word, token, variant, alias
+
+**Register**:
+Ragam bahasa sebuah **Surface Form** atau **Query**: formal, santai, slang, atau singkatan.
+_Avoid_: style, tone, gaya bahasa
+
+**Opener**:
+**Concept** basa-basi di awal **Query** (sapaan, terima kasih, "btw") yang dipisahkan dari maksud utama lalu dipantulkan di awal **Reply**.
+_Avoid_: prefix, greeting intent, secondary intent
 
 ### Conversation
 
@@ -69,6 +103,18 @@ _Avoid_: final test, blind set
 **Query**:
 Kalimat yang diketik pengguna (atau diambil dari **Test Set**) untuk dijawab chatbot.
 _Avoid_: input, prompt, pertanyaan
+
+**Factual Query**:
+**Query** yang menanyakan fakta tentang dunia (siapa/apa/kapan/di mana), bukan obrolan; hanya jenis ini yang boleh dicari di **Corpus** dan web.
+_Avoid_: knowledge question, pertanyaan umum
+
+**Lexical Query**:
+**Query** yang menanyakan arti sebuah **Surface Form** atau relasinya (sinonim, antonim, jenis, bagian, golongan); dijawab dari **Lexicon Graph**.
+_Avoid_: word question, kamus query
+
+**Match Score**:
+Persentase kemiripan antara **Query** dan **Pattern** atau **Passage** yang dipilih, ditampilkan di bawah **Reply**; bukan peluang jawaban benar.
+_Avoid_: accuracy, confidence, akurasi
 
 **Reference Answer**:
 Jawaban yang dianggap "jawaban LLM" untuk sebuah **Query** di **Test Set**, ditulis dengan kata-kata berbeda dari **Response** di **Knowledge Base**.

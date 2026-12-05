@@ -48,3 +48,83 @@ Stopword list **dibuat sendiri dan minimal** (artikel/partikel seperti `the, a, 
 ## Catatan perubahan
 
 - Q16 awalnya menentukan threshold dengan *leave-one-out* pada Pattern KB. Setelah Q23 memperkenalkan Dev Set yang memang boleh dilihat, **threshold, α dan boost di-tuning pada Dev Set**: tidak ada kebocoran ke Held-out, dan leave-one-out pada classifier terlalu mahal (±12.000 retrain).
+
+---
+
+# Revisi 2 — Semantic, Corpus, web, UI (2026-12-05)
+
+Hasil sesi grilling Q1–Q41. Istilah baru di [GLOSSARY.md](../GLOSSARY.md): Corpus, Passage, Answer Source, Lexicon Graph, Concept, Surface Form, Register, Opener, Factual Query, Lexical Query, Match Score. Keputusan besar: [ADR 0003](adr/0003-layered-answer-sources-with-web-search.md) (jawaban berlapis + web), [ADR 0004](adr/0004-flask-on-cpanel-not-streamlit.md) (Flask di cPanel). ADR 0001 & 0002 tetap berlaku.
+
+## Menggantikan keputusan lama
+
+| Lama | Baru |
+|---|---|
+| Q4 tidak ada pemanggilan API | Wikipedia Search API boleh, hanya untuk Factual Query (ADR 0003) |
+| Q8/params: representasi hasil tuning (`binary`) | TF-IDF dikunci; binary/count hanya ablation (Q6) |
+| Q13 + Tambahan 1: kamus `slang`/`synonyms` datar | Diturunkan dari Lexicon Graph (Q2) |
+| Q6: Flask UI sederhana | Flask + Tailwind bergaya aplikasi chat modern (Q33–Q37); Streamlit ditolak (ADR 0004) |
+| Fallback untuk semua Query tak cocok | Fallback hanya bila semua Answer Source gagal / Query bukan faktual |
+
+## Arsitektur
+
+```
+UI (Flask + Tailwind)
+ → Query Processing: clean → tokenize → normalisasi (Lexicon Graph: slang, singkatan, typo) → lepas Opener
+   → Synonym Mapping → Query Expansion (Concept + tetangga 1 lompatan) → stopword → stemming
+ → Lexical Engine: TF-IDF word 1–2 + char 3–5 (KB) + cosine
+ → Symbolic Semantic Engine: cosine himpunan Concept (Lexicon Graph / WordNet) + negasi via antonim
+ → Retrieval & Ranking KB: w1·cos_lex + w2·cos_concept + w3·p_clf (+ boost Context) ≥ τ_KB ?
+     ya → jawaban KB
+     tidak + Factual Query → Corpus (TF-IDF word 1–2, Passage → kalimat) ≥ τ_Corpus ?
+       tidak → Wikipedia live → ekstraksi teks → Passage → kalimat
+       tidak ada hasil → Fallback Response
+     tidak + bukan faktual → Fallback Response
+ → Dialogue Management: Context, Conversation State (nama, topik terakhir, Register, 10 giliran)
+ → Response Composition: Opener + Response/kalimat ekstraktif + Acknowledgment + Follow-up
+ → Reply + Answer Source + Match Score + Sumber
+```
+
+## Keputusan
+
+| # | Keputusan |
+|---|---|
+| Q1/Q18 | Pengolahan bahasa = normalisasi **dan** Lexical Query; keduanya dari satu Lexicon Graph. Family `word_meaning` (arti slang/singkatan, contoh kalimat wajib). |
+| Q2/Q17/Q22 | **Lexicon Graph**: Concept (synset WordNet/OMW bila ada, buatan sendiri untuk slang) ↔ Surface Form (`lang`, `register`, `example`). Edge: `expresses`, `abbreviation_of`, `slang_of`, `translation_of`, `synonym`, `antonym`, `hypernym`, `hyponym`, `meronym`, `related_to`. Concept mencakup kata isi Pattern KB, lintas bahasa. |
+| Q3 | Semantic tanpa model jadi: ekspansi Concept + (opsional) LSA yang dilatih sendiri. Bobot ekspansi awal: sinonim 1.0, hiper/hiponim 0.5, meronim 0.3, `related_to` 0.5; antonim tidak untuk ekspansi. Di-tuning di Dev Set. |
+| Q22 | Ambiguitas makna: hanya synset yang lemanya ada di KB/Corpus, dipilih dengan Lesk sederhana. |
+| Q23 | Negasi + kata sifat ber-antonim → Concept antonim ("gak senang" → SAD). |
+| Q4/Q10 | Web hanya untuk Factual Query (aturan: kata tanya + kata isi tak dikenal KB). Untuk sekarang hanya Wikipedia Search API; Brave dsb. nanti lewat konfigurasi. |
+| Q5/Q24/Q29 | KB = obrolan; Corpus = Passage Wikipedia + KBBI + cache web. Prioritas "apa itu X": `what_is` KB → `word_meaning` → KBBI → Wikipedia. KBBI juga dipakai sebagai daftar lema untuk koreksi typo & deteksi bahasa. File di `data/raw/kbbi.sql` (tidak di-commit); build jalan tanpanya bila tidak ada. |
+| Q6/Q41 | KB: TF-IDF word 1–2 + char_wb 3–5. Corpus: TF-IDF word 1–2. |
+| Q7 | Opener dilepas dari Query dan dipantulkan di awal Reply ("Hai! 👋 …"); tidak ada multi-intent penuh. |
+| Q8 | Intent emosional: empati + tips dari KB + Follow-up penawaran; persetujuan pengguna memicu `search_query` milik Intent ke Corpus/web. |
+| Q9/Q31/Q39 | Corpus = paragraf pembuka ±10 ribu artikel per bahasa (Vital Articles EN + terpopuler 12 bulan idwiki/enwiki), diunduh lewat API saat build. `--max-articles` sebagai parameter. |
+| Q11 | Cari dulu di bahasa Query, lalu bahasa lain; bila jawaban beda bahasa, Reply memberi tahu. Concept lintas bahasa dipakai sebagai kata kunci. |
+| Q12 | Jawaban ekstraktif maks. 2 kalimat, ditulis langsung ("Soekarno adalah …") tanpa "Menurut Wikipedia"; sumber hanya lewat tombol Sumber. |
+| Q13/Q21 | Conversation State: nama (regex "nama saya/aku X", "panggil aku X", "my name is X", "call me X"; bukan "I'm X"; cadangan lewat Context setelah bot bertanya nama), topik terakhir (kata ganti pada Factual Query diganti topik terakhir), Register, 10 giliran terakhir. Response boleh memakai slot `{user_name}`. Disimpan di SQLite server. |
+| Q14 | Register Query dideteksi dari Lexicon Graph; Reply memilih varian Response santai/formal. Varian ditulis untuk Intent inti dulu. |
+| Q16/Q32 | Retrieval Accuracy KB tetap metrik utama. Tambahan: Routing Accuracy (`expected_source` di Test Set; OOD faktual dilabeli ulang), Factual Test Set ±100 Query/bahasa dengan `gold_passage` (MRR@5, Top-1 kalimat), split 50/50 Dev/Held-out. Web dan cache web tidak masuk angka utama. |
+| Q20 | Setiap Reply menampilkan Answer Source + **Match Score** (%) + rincian leksikal/semantik. |
+| Q25 | Family `word_relation`: sinonim, antonim, hiponim ("contoh jenis"), meronim ("bagian dari"), hipernim ("termasuk apa"), EN & ID, maks. 4 contoh. |
+| Q26/Q38 | Artefak build: `data/lexicon_seed.json` (tulisan tangan) + WordNet/OMW (+ KBBI) → `data/lexicon.db`; `corpus_build.py` → `data/corpus/passages.sqlite`, `vectorizer_{id,en}.joblib`, `matrix_{id,en}.npz`. Server hanya memuat, tidak pernah fit. |
+| Q27 | Routing seperti diagram; w dan τ di-tuning di Dev Set. |
+| Q40 | Passage live disimpan sebagai cache; Cron Job cPanel tiap malam `corpus_build.py --refresh` → fit ulang, tukar artefak atomik; aplikasi memuat ulang bila file berubah. |
+| Q19 | Deploy: cPanel "Setup Python App" (Passenger/WSGI), Flask. |
+| Q33 | Tata letak: sidebar kiri yang bisa diciutkan (Obrolan baru + daftar obrolan; off-canvas di HP), kolom tengah `max-w-3xl`, pesan pengguna gelembung abu kanan, Reply tanpa gelembung + avatar, kotak ketik melayang membulat (Enter kirim, Shift+Enter baris baru), layar kosong dengan sapaan + 4 kartu saran. Identitas Vito sendiri, tanpa aset merek lain. |
+| Q34 | Daftar obrolan di `localStorage`, isi + Conversation State di SQLite dengan ID acak; hapus per obrolan; data server dibersihkan setelah 30 hari; tanpa login. |
+| Q35 | Baris aksi per Reply: ikon Answer Source · Match Score · Salin · Sumber. Sumber membuka panel kanan: judul + tautan/nama Intent, Passage dengan kalimat terpakai disorot, rincian skor, Top-3 kandidat. Tanpa 👍/👎 dan jawab ulang di MVP. |
+| Q36 | Indikator mengetik selama proses, efek ketik sisi browser, markdown sederhana dengan HTML di-escape. |
+| Q37 | Tema terang/gelap ikut sistem + tombol pengalih; font Inter/system; label UI berbahasa Indonesia, Reply mengikuti bahasa Query. Tailwind via CSS terkompilasi. |
+
+## Urutan pengerjaan MVP (Q28)
+
+1. Lexicon Graph (seed JSON + WordNet/OMW [+ KBBI] → SQLite), migrasi `slang`/`synonyms`
+2. TF-IDF dikunci + Symbolic Semantic Engine + skor gabungan
+3. Opener + Conversation State (nama, topik, Register, riwayat SQLite)
+4. Family `word_meaning` + `word_relation`
+5. Corpus Wikipedia (+ KBBI) offline + pencarian Passage → kalimat
+6. Wikipedia live search + cache + refresh Cron
+7. UI Tailwind bergaya aplikasi chat + badge Answer Source/Match Score + panel Sumber
+8. Evaluasi: Retrieval Accuracy, Routing Accuracy, Factual Test Set, ablation
+
+Setiap tahap selesai dengan tes hijau sebelum lanjut.
