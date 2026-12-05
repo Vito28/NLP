@@ -70,3 +70,22 @@ def test_passenger_entry_exposes_application(monkeypatch):
     import importlib
     import passenger_wsgi
     assert importlib.reload(passenger_wsgi).application == "APP"
+
+
+# ---------------------------------------------------------------- Task 12: chat page
+
+def test_index_page(client):
+    page = client.get("/")
+    html = page.get_data(as_text=True)
+    assert page.status_code == 200
+    assert "static/css/app.css" in html and "static/js/app.js" in html
+    assert "Mau ngobrol apa hari ini?" in html and "Obrolan baru" in html
+    for suggestion in ("Aku lagi capek 😴", "Btw artinya apa?", "Siapa Soekarno?", "Sinonim senang"):
+        assert suggestion in html
+
+
+def test_static_assets_served(client):
+    css = client.get("/static/css/app.css")
+    js = client.get("/static/js/app.js")
+    assert css.status_code == 200 and len(css.data) > 1000
+    assert js.status_code == 200 and b"renderMarkdown" in js.data and b"/api/chat" in js.data

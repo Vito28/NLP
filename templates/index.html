@@ -1,179 +1,100 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vito — Everyday Chatbot (NLP + IR)</title>
-<style>
-  :root {
-    --bg: #f4f5f7; --panel: #ffffff; --text: #1d2330; --muted: #6b7385; --line: #e3e6ec;
-    --bot: #f0f2f6; --user: #3b5bdb; --user-text: #ffffff; --accent: #3b5bdb; --chip: #eef1fb;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151c; --panel: #1a1e27; --text: #e7e9ee; --muted: #8d95a8; --line: #2a303c;
-      --bot: #232835; --user: #4c6ef5; --user-text: #ffffff; --accent: #748ffc; --chip: #252b3b;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: flex; justify-content: center;
-  }
-  .app { width: 100%; max-width: 760px; height: 100%; display: flex; flex-direction: column; background: var(--panel);
-         border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-  header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
-  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff;
-            display: grid; place-items: center; font-weight: 700; }
-  header h1 { font-size: 16px; margin: 0; }
-  header p { margin: 0; font-size: 12.5px; color: var(--muted); }
-  header .spacer { flex: 1; }
-  button { font: inherit; cursor: pointer; }
-  .ghost { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 6px 10px; }
-  .ghost:hover { color: var(--text); border-color: var(--muted); }
-  .ghost[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-
-  #log { flex: 1; overflow-y: auto; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; }
-  .row { display: flex; flex-direction: column; max-width: 82%; }
-  .row.user { align-self: flex-end; align-items: flex-end; }
-  .bubble { padding: 10px 14px; border-radius: 16px; background: var(--bot); white-space: pre-wrap; word-wrap: break-word; }
-  .user .bubble { background: var(--user); color: var(--user-text); border-bottom-right-radius: 5px; }
-  .bot .bubble { border-bottom-left-radius: 5px; }
-  .meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .meta code { font-size: 11px; }
-  .hide-debug .meta { display: none; }
-  .typing .bubble { color: var(--muted); }
-  .typing .bubble span { animation: blink 1.2s infinite; }
-  .typing .bubble span:nth-child(2) { animation-delay: .2s; }
-  .typing .bubble span:nth-child(3) { animation-delay: .4s; }
-  @keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
-
-  .welcome { text-align: center; color: var(--muted); margin: auto 0; padding: 20px; }
-  .welcome h2 { color: var(--text); font-size: 20px; margin: 0 0 6px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
-  .chip { background: var(--chip); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; }
-  .chip:hover { border-color: var(--accent); }
-
-  form { display: flex; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--line); }
-  input { flex: 1; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
-          background: var(--bg); color: var(--text); outline: none; }
-  input:focus { border-color: var(--accent); }
-  .send { background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 0 18px; font-weight: 600; }
-  .send:disabled { opacity: .5; cursor: default; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vito</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("vito.theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 </head>
-<body>
-<main class="app" id="app">
-  <header>
-    <div class="avatar" aria-hidden="true">V</div>
-    <div>
-      <h1>Vito</h1>
-      <p>Everyday chatbot · NLP + IR (BoW + cosine) · EN / ID</p>
-    </div>
-    <div class="spacer"></div>
-    <button class="ghost" id="debug" aria-pressed="true" title="Show intent, score and language">Details</button>
-    <button class="ghost" id="reset" title="Start a new conversation">New chat</button>
-  </header>
+<body class="h-dvh overflow-hidden bg-white font-sans text-zinc-800 antialiased dark:bg-zinc-900 dark:text-zinc-100">
+<div class="flex h-full">
 
-  <section id="log" aria-live="polite">
-    <div class="welcome" id="welcome">
-      <h2>Hi! I'm Vito 👋</h2>
-      <div>Chat with me in English or Bahasa Indonesia.</div>
-      <div class="chips">
-        <button class="chip">Hello how are you?</button>
-        <button class="chip">Apa kabar?</button>
-        <button class="chip">Tell me a joke</button>
-        <button class="chip">Apa itu pelangi?</button>
-        <button class="chip">I'm so tired today</button>
-        <button class="chip">Rekomendasi film dong</button>
+  <!-- Sidebar -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 hidden bg-black/40 md:hidden"></div>
+  <aside id="sidebar"
+         class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col bg-zinc-50 transition-transform duration-200 md:static md:translate-x-0 dark:bg-zinc-950">
+    <div class="flex items-center justify-between px-4 pt-4 pb-2">
+      <div class="flex items-center gap-2">
+        <span class="grid size-8 place-items-center rounded-full bg-brand-600 text-sm font-semibold text-white">V</span>
+        <span class="text-lg font-semibold tracking-tight">Vito</span>
       </div>
+      <button id="sidebar-close" class="rounded-lg p-2 text-zinc-500 hover:bg-zinc-200 md:hidden dark:hover:bg-zinc-800" aria-label="Tutup menu">✕</button>
     </div>
-  </section>
+    <div class="px-3 py-2">
+      <button id="new-chat"
+              class="flex w-full items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-sm font-medium shadow-sm hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800">
+        <span class="text-base">＋</span> Obrolan baru
+      </button>
+    </div>
+    <p class="px-5 pt-3 pb-1 text-xs font-medium tracking-wide text-zinc-400 uppercase">Riwayat</p>
+    <nav id="conversation-list" class="flex-1 space-y-0.5 overflow-y-auto px-3 pb-3 text-sm"></nav>
+    <div class="border-t border-zinc-200 p-3 dark:border-zinc-800">
+      <button id="theme-toggle"
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-200 dark:text-zinc-300 dark:hover:bg-zinc-800">
+        <span id="theme-icon">🌙</span> <span id="theme-label">Mode gelap</span>
+      </button>
+    </div>
+  </aside>
 
-  <form id="form" autocomplete="off">
-    <input id="input" placeholder="Type a message… / Ketik pesan…" maxlength="500" aria-label="Message" autofocus>
-    <button class="send" id="send" type="submit">Send</button>
-  </form>
-</main>
+  <!-- Chat -->
+  <main class="relative flex min-w-0 flex-1 flex-col">
+    <header class="flex h-14 shrink-0 items-center gap-2 px-3 md:px-5">
+      <button id="sidebar-open" class="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 md:hidden dark:hover:bg-zinc-800" aria-label="Buka menu">☰</button>
+      <h1 id="chat-title" class="truncate text-sm font-medium text-zinc-500 dark:text-zinc-400">Obrolan baru</h1>
+    </header>
 
-<script>
-const log = document.getElementById("log");
-const form = document.getElementById("form");
-const input = document.getElementById("input");
-const send = document.getElementById("send");
-const app = document.getElementById("app");
-const debugBtn = document.getElementById("debug");
+    <div id="scroller" class="flex-1 overflow-y-auto">
+      <div id="empty-state" class="mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-4 pb-32 text-center">
+        <span class="mb-5 grid size-14 place-items-center rounded-full bg-brand-600 text-2xl font-semibold text-white shadow-lg shadow-brand-600/20">V</span>
+        <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">Mau ngobrol apa hari ini?</h2>
+        <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Ngobrol santai, tanya arti kata gaul, atau cari tahu sesuatu.</p>
+        <div class="mt-8 grid w-full max-w-xl grid-cols-1 gap-2 sm:grid-cols-2">
+          {% for prompt, hint in [("Aku lagi capek 😴", "Curhat sebentar"), ("Btw artinya apa?", "Arti singkatan"), ("Siapa Soekarno?", "Cari dari Wikipedia"), ("Sinonim senang", "Relasi kata")] %}
+          <button data-prompt="{{ prompt }}"
+                  class="suggestion rounded-2xl border border-zinc-200 px-4 py-3 text-left text-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-800/60">
+            <span class="block font-medium">{{ prompt }}</span>
+            <span class="block text-zinc-500 dark:text-zinc-400">{{ hint }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      <div id="messages" class="mx-auto hidden max-w-3xl space-y-6 px-4 pt-4 pb-40"></div>
+    </div>
 
-function addRow(who, text, meta) {
-  document.getElementById("welcome")?.remove();
-  const row = document.createElement("div");
-  row.className = `row ${who}`;
-  const bubble = document.createElement("div");
-  bubble.className = "bubble";
-  bubble.textContent = text;
-  row.appendChild(bubble);
-  if (meta) {
-    const m = document.createElement("div");
-    m.className = "meta";
-    m.innerHTML = meta;
-    row.appendChild(m);
-  }
-  log.appendChild(row);
-  log.scrollTop = log.scrollHeight;
-  return row;
-}
+    <!-- Composer -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-white via-white to-transparent pt-8 dark:from-zinc-900 dark:via-zinc-900">
+      <form id="composer" class="pointer-events-auto mx-auto mb-3 max-w-3xl px-3 md:mb-5">
+        <div class="flex items-end gap-2 rounded-3xl border border-zinc-200 bg-white p-2 pl-4 shadow-lg shadow-zinc-900/5 focus-within:border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+          <textarea id="input" rows="1" maxlength="500" placeholder="Ketik pesan untuk Vito…"
+                    class="max-h-48 flex-1 resize-none bg-transparent py-2 text-[15px] outline-none placeholder:text-zinc-400"></textarea>
+          <button id="send" type="submit" disabled aria-label="Kirim"
+                  class="grid size-9 shrink-0 place-items-center rounded-full bg-zinc-900 text-white transition disabled:bg-zinc-200 disabled:text-zinc-400 dark:bg-white dark:text-zinc-900 dark:disabled:bg-zinc-700 dark:disabled:text-zinc-500">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="size-4"><path d="M10 3.5a.75.75 0 0 1 .53.22l5 5a.75.75 0 1 1-1.06 1.06l-3.72-3.72V16a.75.75 0 0 1-1.5 0V6.06L5.53 9.78a.75.75 0 0 1-1.06-1.06l5-5A.75.75 0 0 1 10 3.5Z"/></svg>
+          </button>
+        </div>
+        <p class="mt-2 text-center text-xs text-zinc-400">Vito bisa keliru. Cek sumber jawabannya lewat tombol Sumber.</p>
+      </form>
+    </div>
+  </main>
 
-function describe(r) {
-  const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
-  const intent = r.intent ? `<code>${esc(r.intent)}</code>` : "<em>fallback</em>";
-  const ctx = Object.keys(r.contexts || {}).length ? ` · context: <code>${esc(Object.keys(r.contexts).join(", "))}</code>` : "";
-  const alt = (r.ranking || []).slice(1, 3).map(([n, s]) => `${esc(n)} ${s.toFixed(2)}`).join(", ");
-  return `${intent} · cosine/hybrid ${r.score.toFixed(3)} · ${r.lang.toUpperCase()}${ctx}${alt ? ` · next: ${alt}` : ""}`;
-}
-
-async function ask(message) {
-  addRow("user", message);
-  const typing = addRow("bot typing", "");
-  typing.querySelector(".bubble").innerHTML = "<span>•</span><span>•</span><span>•</span>";
-  send.disabled = true;
-  try {
-    const res = await fetch("/chat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({message})});
-    const data = await res.json();
-    await new Promise(r => setTimeout(r, 250));
-    typing.remove();
-    addRow("bot", data.reply, describe(data));
-  } catch (err) {
-    typing.remove();
-    addRow("bot", "Oops, I couldn't reach the server. Is app.py running?");
-  } finally {
-    send.disabled = false;
-    input.focus();
-  }
-}
-
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const message = input.value.trim();
-  if (!message) return;
-  input.value = "";
-  ask(message);
-});
-
-document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => ask(chip.textContent)));
-
-document.getElementById("reset").addEventListener("click", async () => {
-  await fetch("/reset", {method: "POST"});
-  log.innerHTML = "";
-  addRow("bot", "New conversation started! 👋 What would you like to talk about?");
-});
-
-debugBtn.addEventListener("click", () => {
-  const on = debugBtn.getAttribute("aria-pressed") !== "true";
-  debugBtn.setAttribute("aria-pressed", String(on));
-  app.classList.toggle("hide-debug", !on);
-});
-</script>
+  <!-- Source panel -->
+  <div id="source-backdrop" class="fixed inset-0 z-30 hidden bg-black/30 lg:hidden"></div>
+  <aside id="source-panel"
+         class="fixed inset-y-0 right-0 z-40 flex w-full max-w-md translate-x-full flex-col border-l border-zinc-200 bg-white transition-transform duration-200 dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="flex h-14 shrink-0 items-center justify-between border-b border-zinc-200 px-5 dark:border-zinc-800">
+      <h2 class="font-semibold">Sumber</h2>
+      <button id="source-close" class="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Tutup sumber">✕</button>
+    </div>
+    <div id="source-body" class="flex-1 space-y-6 overflow-y-auto p-5 text-sm"></div>
+  </aside>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
