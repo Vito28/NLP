@@ -81,13 +81,13 @@
     ]
    },
    "similarity": {
-    "cosine_bow": 0.4909927192621689,
-    "cosine_tfidf": 0.45625977990144984,
-    "jaccard": 0.3394310162304257,
-    "rouge1": 0.44121663395203303,
-    "rougeL": 0.42642855995926554,
-    "bleu": 0.22384934171154158,
-    "chrf": 0.45767918718532835
+    "cosine_bow": 0.4899395419459161,
+    "cosine_tfidf": 0.45577211724009636,
+    "jaccard": 0.33827618175519286,
+    "rouge1": 0.44004894199486744,
+    "rougeL": 0.4252608680020999,
+    "bleu": 0.2236178934409744,
+    "chrf": 0.45735658766946036
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -137,13 +137,13 @@
     ]
    },
    "similarity": {
-    "cosine_bow": 0.5050091796740513,
-    "cosine_tfidf": 0.46651772860970936,
-    "jaccard": 0.3465935456739321,
-    "rouge1": 0.4539801983066985,
-    "rougeL": 0.42992263605753517,
-    "bleu": 0.21162637410100146,
-    "chrf": 0.43054014046150363
+    "cosine_bow": 0.5034752413969926,
+    "cosine_tfidf": 0.4655583084256886,
+    "jaccard": 0.34457242704664287,
+    "rouge1": 0.45227138080840723,
+    "rougeL": 0.42821381855924406,
+    "bleu": 0.2113627094924924,
+    "chrf": 0.4297704158797792
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -208,13 +208,13 @@
     ]
    },
    "similarity": {
-    "cosine_bow": 0.4769762588502861,
-    "cosine_tfidf": 0.4430383294202836,
-    "jaccard": 0.3322684867869191,
-    "rouge1": 0.42845306959736756,
-    "rougeL": 0.4229344838609961,
-    "bleu": 0.2360723093220817,
-    "chrf": 0.4848182339091527
+    "cosine_bow": 0.4764038424948394,
+    "cosine_tfidf": 0.44315545400099016,
+    "jaccard": 0.3319799364637428,
+    "rouge1": 0.4278265031813275,
+    "rougeL": 0.42230791744495594,
+    "bleu": 0.2358730773894564,
+    "chrf": 0.4849427594591412
    },
    "dialog": {
     "context_accuracy": 1.0,
@@ -249,7 +249,7 @@
   },
   {
    "variant": "unigram saja (tanpa bigram)",
-   "top1": 0.7608695652173914,
+   "top1": 0.75,
    "ood_f1": 0.47619047619047616,
    "context_accuracy": 0.9444444444444444
   },
@@ -268,7 +268,7 @@
   {
    "variant": "tanpa normalisasi (slang/typo/synonym)",
    "top1": 0.8478260869565217,
-   "ood_f1": 0.823529411764706,
+   "ood_f1": 0.8484848484848485,
    "context_accuracy": 1.0
   },
   {
@@ -291,8 +291,8 @@
   },
   {
    "variant": "Logistic Regression saja",
-   "top1": 0.5760869565217391,
-   "ood_f1": 0.4067796610169491,
+   "top1": 0.5869565217391305,
+   "ood_f1": 0.4137931034482759,
    "context_accuracy": 0.7777777777777778
   },
   {
@@ -312,6 +312,180 @@
    "top1": 0.8369565217391305,
    "ood_f1": 0.7586206896551724,
    "context_accuracy": 0.8888888888888888
+  }
+ ],
+ "router": {
+  "corpus_threshold": 0.15,
+  "kb_trust": 0.4
+ },
+ "routing": {
+  "all": {
+   "accuracy": 0.671875,
+   "n": 192,
+   "confusions": [
+    [
+     "corpus",
+     "kb",
+     39
+    ],
+    [
+     "corpus",
+     "fallback",
+     10
+    ],
+    [
+     "fallback",
+     "kb",
+     3
+    ],
+    [
+     "lexicon",
+     "kb",
+     3
+    ],
+    [
+     "kb",
+     "fallback",
+     2
+    ],
+    [
+     "web",
+     "kb",
+     2
+    ],
+    [
+     "kb",
+     "lexicon",
+     1
+    ],
+    [
+     "web",
+     "fallback",
+     1
+    ],
+    [
+     "fallback",
+     "web",
+     1
+    ],
+    [
+     "lexicon",
+     "corpus",
+     1
+    ]
+   ]
+  },
+  "en": {
+   "accuracy": 0.6458333333333334,
+   "n": 96,
+   "confusions": [
+    [
+     "corpus",
+     "kb",
+     21
+    ],
+    [
+     "corpus",
+     "fallback",
+     6
+    ],
+    [
+     "kb",
+     "fallback",
+     2
+    ],
+    [
+     "fallback",
+     "kb",
+     2
+    ],
+    [
+     "web",
+     "fallback",
+     1
+    ],
+    [
+     "lexicon",
+     "corpus",
+     1
+    ],
+    [
+     "lexicon",
+     "kb",
+     1
+    ]
+   ]
+  },
+  "id": {
+   "accuracy": 0.6979166666666666,
+   "n": 96,
+   "confusions": [
+    [
+     "corpus",
+     "kb",
+     18
+    ],
+    [
+     "corpus",
+     "fallback",
+     4
+    ],
+    [
+     "web",
+     "kb",
+     2
+    ],
+    [
+     "lexicon",
+     "kb",
+     2
+    ],
+    [
+     "kb",
+     "lexicon",
+     1
+    ],
+    [
+     "fallback",
+     "web",
+     1
+    ],
+    [
+     "fallback",
+     "kb",
+     1
+    ]
+   ]
+  }
+ },
+ "factual": {
+  "all": {
+   "top1": 0.3375,
+   "mrr5": 0.46791666666666665,
+   "n": 80,
+   "source_accuracy": 0.38372093023255816
+  },
+  "en": {
+   "top1": 0.325,
+   "mrr5": 0.48208333333333336,
+   "n": 40,
+   "source_accuracy": 0.32558139534883723
+  },
+  "id": {
+   "top1": 0.35,
+   "mrr5": 0.45375,
+   "n": 40,
+   "source_accuracy": 0.4418604651162791
+  }
+ },
+ "corpus_ablation": [
+  {
+   "variant": "Corpus word 1–2",
+   "top1": 0.3375
+  },
+  {
+   "variant": "Corpus + char n-gram",
+   "top1": 0.4125
   }
  ]
 }

@@ -14,9 +14,9 @@ Konfigurasi: `{"representation": "tfidf", "ngram_max": 2, "use_stemming": true, 
 
 | Bahasa | cosine BoW | cosine TF-IDF | Jaccard | ROUGE-1 | ROUGE-L | BLEU | chrF |
 |---|---|---|---|---|---|---|---|
-| all | 0.491 | 0.456 | 0.339 | 0.441 | 0.426 | 0.224 | 0.458 |
-| en | 0.505 | 0.467 | 0.347 | 0.454 | 0.430 | 0.212 | 0.431 |
-| id | 0.477 | 0.443 | 0.332 | 0.428 | 0.423 | 0.236 | 0.485 |
+| all | 0.490 | 0.456 | 0.338 | 0.440 | 0.425 | 0.224 | 0.457 |
+| en | 0.503 | 0.466 | 0.345 | 0.452 | 0.428 | 0.211 | 0.430 |
+| id | 0.476 | 0.443 | 0.332 | 0.428 | 0.422 | 0.236 | 0.485 |
 
 ## Ablation
 
@@ -26,17 +26,42 @@ Konfigurasi: `{"representation": "tfidf", "ngram_max": 2, "use_stemming": true, 
 | BoW binary | 82.6% | 60.9% | 100.0% |
 | BoW count | 82.6% | 60.9% | 100.0% |
 | TF-IDF | 83.7% | 75.9% | 100.0% |
-| unigram saja (tanpa bigram) | 76.1% | 47.6% | 94.4% |
+| unigram saja (tanpa bigram) | 75.0% | 47.6% | 94.4% |
 | tanpa stemming | 83.7% | 74.1% | 100.0% |
 | tanpa stopword removal | 82.6% | 75.9% | 100.0% |
-| tanpa normalisasi (slang/typo/synonym) | 84.8% | 82.4% | 100.0% |
+| tanpa normalisasi (slang/typo/synonym) | 84.8% | 84.8% | 100.0% |
 | tanpa semantic (Concept) | 83.7% | 75.9% | 100.0% |
 | tanpa char n-gram | 80.4% | 80.0% | 94.4% |
 | IR saja (cosine) | 73.9% | 31.6% | 100.0% |
-| Logistic Regression saja | 57.6% | 40.7% | 77.8% |
+| Logistic Regression saja | 58.7% | 41.4% | 77.8% |
 | Naive Bayes saja | 29.3% | 33.0% | 0.0% |
 | Hybrid cosine + NB | 83.7% | 77.4% | 100.0% |
 | tanpa Context | 83.7% | 75.9% | 88.9% |
+
+## Routing (Answer Source)
+
+Router: `{"corpus_threshold": 0.15, "kb_trust": 0.4}`. Corpus/KBBI/web dihitung satu rute "faktual".
+
+| Bahasa | n | Routing Accuracy |
+|---|---|---|
+| all | 192 | **67.2%** |
+| en | 96 | **64.6%** |
+| id | 96 | **69.8%** |
+
+Kesalahan rute (seharusnya → terpilih): `corpus` → `kb` ×39, `corpus` → `fallback` ×10, `fallback` → `kb` ×3, `lexicon` → `kb` ×3, `kb` → `fallback` ×2, `web` → `kb` ×2, `kb` → `lexicon` ×1, `web` → `fallback` ×1, `fallback` → `web` ×1, `lexicon` → `corpus` ×1
+
+## Factual (Corpus)
+
+| Bahasa | n | Top-1 judul | MRR@5 | Source accuracy (corpus vs web) |
+|---|---|---|---|---|
+| all | 80 | **33.8%** | 0.468 | 38.4% |
+| en | 40 | **32.5%** | 0.482 | 32.6% |
+| id | 40 | **35.0%** | 0.454 | 44.2% |
+
+| Varian Corpus | Top-1 judul |
+|---|---|
+| Corpus word 1–2 | 33.8% |
+| Corpus + char n-gram | 41.2% |
 
 ## Kesalahan terbanyak (benar → terpilih)
 

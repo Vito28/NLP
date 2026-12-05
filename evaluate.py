@@ -175,11 +175,15 @@ def tune_router(vito, routing_items: list[dict], factual_items: list[dict]):
 
 
 def corpus_ablation(corpus, items: list[dict]) -> list[dict]:
-    """Factual Top-1: TF-IDF word 1–2 (artefak Corpus) vs word 1–2 + char_wb 3–5 yang di-fit di memori."""
+    """Factual Top-1: TF-IDF word 1–2 (artefak Corpus) vs word 1–2 + char_wb 3–5 yang di-fit di memori.
+
+    Varian char memakai rata-rata cosine word dan cosine char (sama dengan char_weight 0.5 di KB).
+    Karena tiap bagian sudah ber-norma L2, urutannya sama dengan cosine vektor gabungan,
+    tanpa menyalin matriks gabungan ke memori.
+    """
     import functools
 
-    import scipy.sparse
-    from sklearn.preprocessing import normalize
+    import numpy as np
 
     from corpus import analyze
 
@@ -191,16 +195,18 @@ def corpus_ablation(corpus, items: list[dict]) -> list[dict]:
         if not mine or not passages:
             continue
         texts = [p.text for p in passages]
-        word = TfidfVectorizer(analyzer=functools.partial(analyze, lang=lang), sublinear_tf=True).fit(texts)
-        char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True,
-                               min_df=2 if len(texts) > 100 else 1).fit(texts)
-        both = lambda xs: normalize(scipy.sparse.hstack([word.transform(xs), char.transform(xs)]).tocsr())
-        matrices = {"word": word.transform(texts), "char": both(texts)}
+        word = TfidfVectorizer(analyzer=functools.partial(analyze, lang=lang), sublinear_tf=True,
+                               dtype=np.float32)
+        char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, dtype=np.float32,
+                               min_df=2 if len(texts) > 100 else 1)
+        word_matrix = word.fit_transform(texts)
+        char_matrix = char.fit_transform(texts)
         for item in mine:
-            for name, matrix in matrices.items():
-                query = word.transform([item["query"]]) if name == "word" else both([item["query"]])
-                best = int((matrix @ query.T).toarray().ravel().argmax())
-                hits[name] += passages[best].title == item["gold_title"]
+            word_scores = (word_matrix @ word.transform([item["query"]]).T).toarray().ravel()
+            char_scores = (char_matrix @ char.transform([item["query"]]).T).toarray().ravel()
+            for name, scores in (("word", word_scores), ("char", word_scores + char_scores)):
+                hits[name] += passages[int(scores.argmax())].title == item["gold_title"]
+        del word_matrix, char_matrix
     n = len(scored) or 1
     return [{"variant": "Corpus word 1–2", "top1": hits["word"] / n},
             {"variant": "Corpus + char n-gram", "top1": hits["char"] / n}]

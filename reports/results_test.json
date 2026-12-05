@@ -1,0 +1,451 @@
+{
+ "split": "test",
+ "config": {
+  "representation": "tfidf",
+  "ngram_max": 2,
+  "use_stemming": true,
+  "use_stopwords": true,
+  "use_normalization": true,
+  "matcher": "hybrid",
+  "classifier": "lr",
+  "alpha": 0.7,
+  "threshold": 0.35,
+  "context_boost": 0.1,
+  "use_context": true,
+  "context_lifespan": 2,
+  "char_weight": 0.5,
+  "semantic_weight": 0.0,
+  "use_semantic": true
+ },
+ "by_language": {
+  "all": {
+   "retrieval": {
+    "top1": 0.875,
+    "top3": 0.9318181818181818,
+    "mrr": 0.9090909090909091,
+    "ood_precision": 0.9,
+    "ood_recall": 0.6428571428571429,
+    "ood_f1": 0.75,
+    "n": 88,
+    "confusions": [
+     [
+      "greeting_evening",
+      "asking_condition",
+      1
+     ],
+     [
+      "what_are_you_doing",
+      "user_at_work",
+      1
+     ],
+     [
+      "are_you_human",
+      null,
+      1
+     ],
+     [
+      "greeting_evening",
+      "what_are_you_doing",
+      1
+     ],
+     [
+      "user_studying",
+      "user_plans_working",
+      1
+     ],
+     [
+      "user_phone_broken",
+      "talk_later",
+      1
+     ],
+     [
+      null,
+      "user_tells_name",
+      1
+     ],
+     [
+      null,
+      "what_is_rice",
+      1
+     ],
+     [
+      null,
+      "user_plans_working",
+      1
+     ],
+     [
+      null,
+      "ask_day_today",
+      1
+     ]
+    ]
+   },
+   "similarity": {
+    "cosine_bow": 0.5592264891673214,
+    "cosine_tfidf": 0.5262703466507225,
+    "jaccard": 0.3814572150108559,
+    "rouge1": 0.47780825050907555,
+    "rougeL": 0.4556344123665441,
+    "bleu": 0.22016930169949847,
+    "chrf": 0.48806479123729085
+   },
+   "dialog": {
+    "context_accuracy": 0.9375,
+    "n_turns": 16
+   }
+  },
+  "en": {
+   "retrieval": {
+    "top1": 0.8863636363636364,
+    "top3": 0.9545454545454546,
+    "mrr": 0.9318181818181818,
+    "ood_precision": 0.8333333333333334,
+    "ood_recall": 0.7142857142857143,
+    "ood_f1": 0.7692307692307692,
+    "n": 44,
+    "confusions": [
+     [
+      "greeting_evening",
+      "asking_condition",
+      1
+     ],
+     [
+      "what_are_you_doing",
+      "user_at_work",
+      1
+     ],
+     [
+      "are_you_human",
+      null,
+      1
+     ],
+     [
+      null,
+      "user_tells_name",
+      1
+     ],
+     [
+      null,
+      "what_is_rice",
+      1
+     ]
+    ]
+   },
+   "similarity": {
+    "cosine_bow": 0.5261606859223256,
+    "cosine_tfidf": 0.47311410453930225,
+    "jaccard": 0.34464825891498396,
+    "rouge1": 0.46688433517123434,
+    "rougeL": 0.44630815765767023,
+    "bleu": 0.2128674922744251,
+    "chrf": 0.453152934392574
+   },
+   "dialog": {
+    "context_accuracy": 0.875,
+    "n_turns": 8
+   }
+  },
+  "id": {
+   "retrieval": {
+    "top1": 0.8636363636363636,
+    "top3": 0.9090909090909091,
+    "mrr": 0.8863636363636364,
+    "ood_precision": 1.0,
+    "ood_recall": 0.5714285714285714,
+    "ood_f1": 0.7272727272727273,
+    "n": 44,
+    "confusions": [
+     [
+      "greeting_evening",
+      "what_are_you_doing",
+      1
+     ],
+     [
+      "user_studying",
+      "user_plans_working",
+      1
+     ],
+     [
+      "user_phone_broken",
+      "talk_later",
+      1
+     ],
+     [
+      null,
+      "user_plans_working",
+      1
+     ],
+     [
+      null,
+      "ask_day_today",
+      1
+     ],
+     [
+      null,
+      "what_is_wind",
+      1
+     ]
+    ]
+   },
+   "similarity": {
+    "cosine_bow": 0.592292292412317,
+    "cosine_tfidf": 0.5709760447538055,
+    "jaccard": 0.4182661711067284,
+    "rouge1": 0.4887321658469167,
+    "rougeL": 0.4649606670754179,
+    "bleu": 0.227471111124572,
+    "chrf": 0.5229766480820075
+   },
+   "dialog": {
+    "context_accuracy": 1.0,
+    "n_turns": 8
+   }
+  }
+ },
+ "ablation": [
+  {
+   "variant": "sistem terpilih",
+   "top1": 0.875,
+   "ood_f1": 0.75,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "BoW binary",
+   "top1": 0.8522727272727273,
+   "ood_f1": 0.5263157894736842,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "BoW count",
+   "top1": 0.8522727272727273,
+   "ood_f1": 0.5263157894736842,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "TF-IDF",
+   "top1": 0.875,
+   "ood_f1": 0.75,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "unigram saja (tanpa bigram)",
+   "top1": 0.8977272727272727,
+   "ood_f1": 0.6666666666666666,
+   "context_accuracy": 1.0
+  },
+  {
+   "variant": "tanpa stemming",
+   "top1": 0.8295454545454546,
+   "ood_f1": 0.7200000000000001,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "tanpa stopword removal",
+   "top1": 0.8977272727272727,
+   "ood_f1": 0.8,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "tanpa normalisasi (slang/typo/synonym)",
+   "top1": 0.8295454545454546,
+   "ood_f1": 0.7200000000000001,
+   "context_accuracy": 0.875
+  },
+  {
+   "variant": "tanpa semantic (Concept)",
+   "top1": 0.875,
+   "ood_f1": 0.75,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "tanpa char n-gram",
+   "top1": 0.8295454545454546,
+   "ood_f1": 0.5925925925925927,
+   "context_accuracy": 0.8125
+  },
+  {
+   "variant": "IR saja (cosine)",
+   "top1": 0.8068181818181818,
+   "ood_f1": 0.4444444444444445,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "Logistic Regression saja",
+   "top1": 0.6931818181818182,
+   "ood_f1": 0.4680851063829786,
+   "context_accuracy": 0.8125
+  },
+  {
+   "variant": "Naive Bayes saja",
+   "top1": 0.2840909090909091,
+   "ood_f1": 0.3076923076923077,
+   "context_accuracy": 0.125
+  },
+  {
+   "variant": "Hybrid cosine + NB",
+   "top1": 0.8409090909090909,
+   "ood_f1": 0.6923076923076924,
+   "context_accuracy": 0.9375
+  },
+  {
+   "variant": "tanpa Context",
+   "top1": 0.875,
+   "ood_f1": 0.75,
+   "context_accuracy": 0.8125
+  }
+ ],
+ "router": {
+  "corpus_threshold": 0.15,
+  "kb_trust": 0.4
+ },
+ "routing": {
+  "all": {
+   "accuracy": 0.7180851063829787,
+   "n": 188,
+   "confusions": [
+    [
+     "corpus",
+     "kb",
+     36
+    ],
+    [
+     "corpus",
+     "fallback",
+     7
+    ],
+    [
+     "fallback",
+     "kb",
+     4
+    ],
+    [
+     "web",
+     "kb",
+     2
+    ],
+    [
+     "kb",
+     "fallback",
+     1
+    ],
+    [
+     "web",
+     "fallback",
+     1
+    ],
+    [
+     "lexicon",
+     "kb",
+     1
+    ],
+    [
+     "lexicon",
+     "web",
+     1
+    ]
+   ]
+  },
+  "en": {
+   "accuracy": 0.723404255319149,
+   "n": 94,
+   "confusions": [
+    [
+     "corpus",
+     "kb",
+     18
+    ],
+    [
+     "corpus",
+     "fallback",
+     3
+    ],
+    [
+     "fallback",
+     "kb",
+     2
+    ],
+    [
+     "kb",
+     "fallback",
+     1
+    ],
+    [
+     "lexicon",
+     "kb",
+     1
+    ],
+    [
+     "web",
+     "kb",
+     1
+    ]
+   ]
+  },
+  "id": {
+   "accuracy": 0.7127659574468085,
+   "n": 94,
+   "confusions": [
+    [
+     "corpus",
+     "kb",
+     18
+    ],
+    [
+     "corpus",
+     "fallback",
+     4
+    ],
+    [
+     "fallback",
+     "kb",
+     2
+    ],
+    [
+     "web",
+     "fallback",
+     1
+    ],
+    [
+     "lexicon",
+     "web",
+     1
+    ],
+    [
+     "web",
+     "kb",
+     1
+    ]
+   ]
+  }
+ },
+ "factual": {
+  "all": {
+   "top1": 0.3,
+   "mrr5": 0.4741666666666666,
+   "n": 80,
+   "source_accuracy": 0.4642857142857143
+  },
+  "en": {
+   "top1": 0.275,
+   "mrr5": 0.45791666666666664,
+   "n": 40,
+   "source_accuracy": 0.47619047619047616
+  },
+  "id": {
+   "top1": 0.325,
+   "mrr5": 0.49041666666666667,
+   "n": 40,
+   "source_accuracy": 0.4523809523809524
+  }
+ },
+ "corpus_ablation": [
+  {
+   "variant": "Corpus word 1–2",
+   "top1": 0.3
+  },
+  {
+   "variant": "Corpus + char n-gram",
+   "top1": 0.45
+  }
+ ]
+}

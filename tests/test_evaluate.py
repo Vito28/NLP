@@ -131,6 +131,40 @@ def test_corpus_char_ablation_rows(vito):
     assert all(0 <= r["top1"] <= 1 for r in rows)
 
 
+def test_corpus_char_ablation_matches_stacked_cosine():
+    """Skor word + char yang dijumlah memilih Passage yang sama dengan cosine vektor gabungan (hstack + normalize)."""
+    import functools
+
+    import scipy.sparse
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.preprocessing import normalize
+
+    from corpus import Corpus, Passage, analyze
+    from evaluate import corpus_ablation
+
+    rows = [("Cat", "The cat is a small domesticated carnivorous mammal kept as a pet."),
+            ("Dog", "The dog is a domesticated descendant of the wolf, kept as a pet."),
+            ("Catalysis", "Catalysis is the increase in rate of a chemical reaction due to a catalyst."),
+            ("Python", "Python is a high-level programming language with dynamic typing."),
+            ("Mammal", "Mammals are vertebrate animals with mammary glands and hair or fur."),
+            ("Catamaran", "A catamaran is a watercraft with two parallel hulls of equal size.")]
+    passages = [Passage(i, t, "", "en", "wikipedia", x) for i, (t, x) in enumerate(rows)]
+    corpus = Corpus.__new__(Corpus)
+    corpus.passages = lambda lang: passages if lang == "en" else []
+    queries = ["what is a cat", "catalyst reaction", "two hulls boat", "programming language", "furry animals"]
+
+    texts = [p.text for p in passages]
+    word = TfidfVectorizer(analyzer=functools.partial(analyze, lang="en"), sublinear_tf=True).fit(texts)
+    char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True).fit(texts)
+    both = lambda xs: normalize(scipy.sparse.hstack([word.transform(xs), char.transform(xs)]).tocsr())
+    matrix = both(texts)
+    expected = [passages[int((matrix @ both([q]).T).toarray().ravel().argmax())].title for q in queries]
+
+    items = [{"lang": "en", "query": q, "expected_source": "corpus", "gold_title": g}
+             for q, g in zip(queries, expected)]
+    assert corpus_ablation(corpus, items)[1]["top1"] == 1.0
+
+
 def test_test_set_has_expected_source():
     items = json.loads((ROOT / "data/test_set.json").read_text(encoding="utf-8"))
     assert all(item.get("expected_source") in SOURCES for item in items)
