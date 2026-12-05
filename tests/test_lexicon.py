@@ -115,3 +115,29 @@ def test_definition_uses_only_the_top_sense():
     db.execute("INSERT INTO form(text, lang, concept, rank, source) VALUES ('mangan', 'id', 'wn:eat', 1, 'wordnet')")
     db.execute("INSERT INTO form(text, lang, concept, rank, source) VALUES ('mangan', 'id', 'wn:film', 2, 'wordnet')")
     assert lex.definition("mangan", "id") is None
+
+
+def test_wordnet_bahasa_is_read_from_zip_when_not_extracted(tmp_path):
+    """On Windows NLTK leaves omw-2.0 as a zip; the builder must read the .tab from inside it."""
+    import zipfile
+
+    from lexicon_build import read_omw_ind
+
+    corpora = tmp_path / "corpora"
+    corpora.mkdir()
+    with zipfile.ZipFile(corpora / "omw-2.0.zip", "w") as archive:
+        archive.writestr("omw-2.0/msa/wn-data-ind.tab", "# header\n02084071-n\tind:lemma\tanjing\n")
+    assert "anjing" in read_omw_ind(tmp_path)
+    (corpora / "omw-2.0" / "msa").mkdir(parents=True)
+    (corpora / "omw-2.0" / "msa" / "wn-data-ind.tab").write_text("extracted\n", encoding="utf-8")
+    assert read_omw_ind(tmp_path) == "extracted\n"
+
+
+def test_load_works_with_spaces_and_percent_in_path(tmp_path):
+    """The read-only SQLite URI must be a proper file URI (Windows drive letters, spaces, '%')."""
+    from lexicon_build import build_lexicon
+
+    folder = tmp_path / "my 100% project"
+    folder.mkdir()
+    build_lexicon(SEED, folder / "lexicon.db")
+    assert LexiconGraph.load(folder / "lexicon.db").has_word("btw", "en")

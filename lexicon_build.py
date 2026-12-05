@@ -96,6 +96,21 @@ def build_lexicon(seed: dict, out_path, wordnet_dir: Path | None = None, kbbi_pa
 
 # ======================================================================= WordNet + Wordnet Bahasa
 
+def read_omw_ind(nltk_dir: Path) -> str:
+    """Isi wn-data-ind.tab (Wordnet Bahasa) dari folder omw-2.0, atau langsung dari omw-2.0.zip bila NLTK tidak
+    mengekstraknya (perilaku nltk.download di Windows)."""
+    tab = Path(nltk_dir) / OMW_IND
+    if tab.exists():
+        return tab.read_text(encoding="utf-8")
+    archive = Path(nltk_dir) / "corpora" / "omw-2.0.zip"
+    if not archive.exists():
+        raise FileNotFoundError(f"Wordnet Bahasa tidak ditemukan: {tab} atau {archive}")
+    import zipfile
+
+    with zipfile.ZipFile(archive) as zipped:
+        return zipped.read(OMW_IND.relative_to("corpora").as_posix()).decode("utf-8")
+
+
 def _insert_wordnet(db: sqlite3.Connection, nltk_dir: Path) -> None:
     import nltk
 
@@ -126,12 +141,11 @@ def _insert_wordnet(db: sqlite3.Connection, nltk_dir: Path) -> None:
     db.executemany("INSERT INTO form VALUES (?,?,?,?,?,?,?,?,?,?)", forms)
     db.executemany("INSERT INTO relation VALUES (?,?,?)", sorted(relations))
 
-    tab = nltk_dir / OMW_IND
     glosses = []
     ind_forms = []
     # Wordnet Bahasa tidak punya urutan sense; pakai frekuensi korpus SemCor synset Inggrisnya (negatif = sering dulu).
     rank_of = {sid(synset): -sum(lemma.count() for lemma in synset.lemmas()) for synset in wn.all_synsets()}
-    for line in tab.read_text(encoding="utf-8").splitlines():
+    for line in read_omw_ind(nltk_dir).splitlines():
         if line.startswith("#"):
             continue
         parts = line.split("\t")

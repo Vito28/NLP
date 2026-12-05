@@ -56,7 +56,7 @@ class LexiconGraph:
 
     @classmethod
     def load(cls, path) -> "LexiconGraph":
-        uri = f"file:{Path(path)}?mode=ro"
+        uri = Path(path).resolve().as_uri() + "?mode=ro"   # file:///D:/... di Windows; spasi/% di-escape
         return cls(sqlite3.connect(uri, uri=True, check_same_thread=False))
 
     @classmethod
