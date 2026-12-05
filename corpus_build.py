@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import functools
+import json
 import os
 import sqlite3
 import sys
@@ -39,21 +40,39 @@ PAUSE = 0.5                    # detik antar-request; Wikipedia membalas 429 bil
 _session = requests.Session()
 
 
+_pace = {"pause": PAUSE}
+MAX_PAUSE = 10.0
+GIVE_UP_AFTER = 3600            # detik total menunggu 429 untuk satu request
+
+
 def get_json(url: str, params: dict) -> dict:
-    """GET JSON dengan User-Agent proyek; jeda antar-request, patuhi 429/Retry-After, backoff hingga 6×."""
-    for attempt in range(6):
+    """GET JSON dengan User-Agent proyek dan jeda adaptif.
+
+    429/5xx: tunggu Retry-After dan perlambat semua request berikutnya (jeda ×2, maks 10 s); sukses mempercepat
+    lagi pelan-pelan. Rate limit bukan kegagalan; hanya galat jaringan (6×) atau menunggu > 1 jam yang menyerah.
+    """
+    waited, failures = 0.0, 0
+    while True:
         try:
             response = _session.get(url, params=params, headers={"User-Agent": USER_AGENT}, timeout=30)
-            if response.status_code == 429 or response.status_code >= 500:
-                wait = float(response.headers.get("Retry-After") or 5 * 2 ** attempt)
-                time.sleep(min(wait, 120))
-                continue
-            response.raise_for_status()
-            time.sleep(PAUSE)
-            return response.json()
-        except (requests.ConnectionError, requests.Timeout, ValueError):
-            time.sleep(5 * 2 ** attempt)
-    raise requests.HTTPError(f"giving up on {url} after 6 attempts")
+        except (requests.ConnectionError, requests.Timeout):
+            failures += 1
+            if failures >= 6:
+                raise
+            time.sleep(5 * 2 ** failures)
+            continue
+        if response.status_code == 429 or response.status_code >= 500:
+            _pace["pause"] = min(_pace["pause"] * 2, MAX_PAUSE)
+            wait = min(float(response.headers.get("Retry-After") or 30), 120)
+            waited += wait
+            if waited > GIVE_UP_AFTER:
+                raise requests.HTTPError(f"rate limited for over {GIVE_UP_AFTER}s: {url}")
+            time.sleep(wait)
+            continue
+        response.raise_for_status()
+        time.sleep(_pace["pause"])
+        _pace["pause"] = max(PAUSE, _pace["pause"] * 0.95)
+        return response.json()
 
 
 def _api(lang: str) -> str:
@@ -134,20 +153,58 @@ def select_titles(lang: str, max_articles: int, get_json=get_json) -> list[str]:
 
 # ======================================================================= download
 
-def fetch_intros(titles: list[str], lang: str, get_json=get_json) -> list[Passage]:
-    """Satu Passage per paragraf intro (≥ 40 karakter)."""
-    passages: list[Passage] = []
-    for start in range(0, len(titles), BATCH):
-        chunk = titles[start:start + BATCH]
+def _passage_from_json(row: dict) -> Passage:
+    return Passage(0, row["title"], row["url"], row["lang"], row["source"], row["text"])
+
+
+def fetch_intros(titles: list[str], lang: str, get_json=get_json, checkpoint: Path | None = None) -> list[Passage]:
+    """Satu Passage per paragraf intro (≥ 40 karakter).
+
+    `checkpoint` (JSONL): setiap batch yang selesai ditambahkan ke file ini, dan judul yang sudah ada di sana
+    tidak diunduh ulang — build yang terputus bisa dilanjutkan.
+    """
+    done: dict[str, list[Passage]] = {}
+    if checkpoint and Path(checkpoint).exists():
+        for line in Path(checkpoint).read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            done.setdefault(row["requested"], [])
+            if row.get("text"):
+                done[row["requested"]].append(_passage_from_json(row))
+    todo = [t for t in titles if t not in done]
+    for start in range(0, len(todo), BATCH):
+        chunk = todo[start:start + BATCH]
         data = get_json(_api(lang), {"action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1,
                                      "redirects": 1, "titles": "|".join(chunk), "exlimit": BATCH,
                                      "format": "json", "formatversion": 2})
-        for page in data.get("query", {}).get("pages", []):
+        query = data.get("query", {})
+        renamed = {r["from"]: r["to"] for key in ("normalized", "redirects") for r in query.get(key, [])}
+        pages = {page["title"]: page for page in query.get("pages", [])}
+        rows = []
+        for requested in chunk:
+            title = requested
+            while title in renamed:
+                title = renamed[title]
+            page = pages.get(title, {})
+            found = []
             for paragraph in (page.get("extract") or "").split("\n"):
                 paragraph = paragraph.strip()
                 if len(paragraph) >= MIN_PARAGRAPH:
-                    passages.append(Passage(0, page["title"], page_url(page["title"], lang), lang, "wikipedia",
-                                            paragraph))
+                    found.append(Passage(0, page["title"], page_url(page["title"], lang), lang, "wikipedia",
+                                         paragraph))
+            done[requested] = found
+            rows += [{"requested": requested, **p.__dict__} for p in found] or [{"requested": requested}]
+        if checkpoint:
+            Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
+            with open(checkpoint, "a", encoding="utf-8") as handle:
+                handle.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+        print(f"  {lang}: {min(start + BATCH, len(todo))}/{len(todo)} judul baru", flush=True)
+    # Satu judul akhir bisa diminta lewat beberapa redirect: simpan sekali saja.
+    seen, passages = set(), []
+    for title in titles:
+        for p in done.get(title, []):
+            if (p.title, p.text) not in seen:
+                seen.add((p.title, p.text))
+                passages.append(p)
     return passages
 
 
@@ -231,6 +288,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kbbi-def", default="definisi")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--out", type=Path, default=CORPUS_DIR)
+    parser.add_argument("--cache", type=Path, default=DATA / "raw" / "corpus_cache",
+                        help="checkpoint unduhan (judul + intro); hapus untuk mengunduh ulang dari nol")
     args = parser.parse_args(argv)
     started = time.time()
     if args.refresh:
@@ -238,9 +297,15 @@ def main(argv: list[str] | None = None) -> int:
     else:
         passages: list[Passage] = []
         for lang in args.langs:
-            titles = select_titles(lang, args.max_articles)
+            titles_file = args.cache / f"titles_{lang}_{args.max_articles}.json"
+            if titles_file.exists():
+                titles = json.loads(titles_file.read_text(encoding="utf-8"))
+            else:
+                titles = select_titles(lang, args.max_articles)
+                titles_file.parent.mkdir(parents=True, exist_ok=True)
+                titles_file.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
             print(f"{lang}: {len(titles)} judul", flush=True)
-            passages += fetch_intros(titles, lang)
+            passages += fetch_intros(titles, lang, checkpoint=args.cache / f"intros_{lang}.jsonl")
             print(f"{lang}: {sum(p.lang == lang for p in passages)} Passage", flush=True)
         if args.kbbi.exists():
             passages += kbbi_passages(args.kbbi, table=args.kbbi_table, lemma_col=args.kbbi_lemma,

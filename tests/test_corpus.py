@@ -123,3 +123,34 @@ def test_add_cache_and_reload(tmp_path):
     refresh(tmp_path)
     assert corpus.reload_if_changed() is True
     assert corpus.search("pulau bali", "id")[0][0].title == "Bali"
+
+
+def test_fetch_intros_checkpoint_resumes_without_network(tmp_path):
+    checkpoint = tmp_path / "id.jsonl"
+    first = fetch_intros(["Soekarno"], "id", get_json=fake_api, checkpoint=checkpoint)
+
+    def offline(url, params):
+        raise AssertionError("network used although checkpoint has the title")
+    again = fetch_intros(["Soekarno"], "id", get_json=offline, checkpoint=checkpoint)
+    assert [p.text for p in again] == [p.text for p in first]
+
+
+def test_get_json_backs_off_on_429(monkeypatch):
+    import corpus_build
+
+    class Response:
+        def __init__(self, status):
+            self.status_code, self.headers = status, {"Retry-After": "1"}
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"ok": True}
+
+    replies = iter([Response(429)] * 8 + [Response(200)])
+    sleeps = []
+    monkeypatch.setattr(corpus_build._session, "get", lambda *a, **k: next(replies))
+    monkeypatch.setattr(corpus_build.time, "sleep", sleeps.append)
+    assert corpus_build.get_json("https://x", {}) == {"ok": True}      # 8 × 429 is not fatal
+    assert corpus_build._pace["pause"] > corpus_build.PAUSE             # pacing slowed down
