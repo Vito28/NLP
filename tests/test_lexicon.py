@@ -29,3 +29,51 @@ def test_build_writes_sqlite(tmp_path):
     counts = build_lexicon(SEED, tmp_path / "lex.db")
     assert counts["form"] >= 469
     assert LexiconGraph.load(tmp_path / "lex.db").slang_table("en")["u"] == "you"
+
+
+# ---------------------------------------------------------------- Task 2: WordNet, relations, KBBI
+
+FULL_DB = ROOT / "data/lexicon.db"
+needs_full = pytest.mark.skipif(not FULL_DB.exists(), reason="run lexicon_build.py first")
+
+
+@pytest.fixture(scope="module")
+def full_lex():
+    return LexiconGraph.load(FULL_DB)
+
+
+@needs_full
+def test_capek_and_tired_share_a_concept(full_lex):
+    assert set(full_lex.concepts("capek", "id")) & set(full_lex.concepts("tired", "en"))
+
+
+@needs_full
+def test_relations(full_lex):
+    assert "dingin" in full_lex.related_words("panas", "id", "antonym")
+    meronyms = full_lex.related_words("car", "en", "meronym", limit=20)
+    assert any(w in meronyms for w in ("wheel", "engine", "car door", "bumper", "accelerator"))
+    assert "lelah" in full_lex.related_words("capek", "id", "synonym")
+
+
+@needs_full
+def test_lesk_picks_context_sense(full_lex):
+    assert full_lex.concepts("bank", "en", ["river", "water", "shore"]) != full_lex.concepts("bank", "en", ["money", "deposit"])
+
+
+@needs_full
+def test_expand_weights(full_lex):
+    concept = full_lex.concepts("cat", "en")[0]
+    expanded = full_lex.expand({concept: 1.0})
+    assert expanded[concept] == 1.0
+    assert any(0 < w <= 0.5 for k, w in expanded.items() if k != concept)
+
+
+@needs_full
+def test_translate(full_lex):
+    assert full_lex.translate("kucing", "id", "en") == "cat"
+
+
+def test_kbbi_sql_loaded(tmp_path):
+    build_lexicon(SEED, tmp_path / "l.db", kbbi_path=ROOT / "tests/fixtures/mini_kbbi.sql")
+    assert LexiconGraph.load(tmp_path / "l.db").definition("laptop", "id") == (
+        "komputer jinjing yang mudah dibawa ke mana-mana", "kbbi")

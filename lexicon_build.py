@@ -1,6 +1,6 @@
 """Bangun Lexicon Graph: data/lexicon_seed.json (+ WordNet/Wordnet Bahasa, + KBBI) → data/lexicon.db.
 
-    python lexicon_build.py                 seed + WordNet (unduh sekali ke data/raw/nltk_data) + KBBI bila ada
+    python lexicon_build.py                 seed + WordNet (unduh sekali ke ~/nltk_data) + KBBI bila ada
     python lexicon_build.py --no-wordnet    seed saja
     python lexicon_build.py --kbbi data/raw/kbbi.sql --kbbi-table entri --kbbi-lemma kata --kbbi-def arti
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-NLTK_DIR = DATA / "raw" / "nltk_data"
+NLTK_DIR = Path.home() / "nltk_data"   # NLTK menolak folder yang bisa ditulis grup
 OMW_IND = Path("corpora") / "omw-2.0" / "msa" / "wn-data-ind.tab"
 
 SCHEMA = """
@@ -78,6 +78,7 @@ def build_lexicon(seed: dict, out_path, wordnet_dir: Path | None = None, kbbi_pa
     _insert_seed(db, seed)
     if wordnet_dir is not None:
         _insert_wordnet(db, Path(wordnet_dir))
+        _insert_hints(db, seed.get("wordnet_hints", {}))
     if kbbi_path is not None and Path(kbbi_path).exists():
         db.executemany("INSERT OR IGNORE INTO kbbi VALUES (?,?)", load_kbbi(Path(kbbi_path), **kbbi_columns))
     db.executescript(INDEXES)
@@ -126,9 +127,8 @@ def _insert_wordnet(db: sqlite3.Connection, nltk_dir: Path) -> None:
     tab = nltk_dir / OMW_IND
     glosses = []
     ind_forms = []
-    rank_of = {}
-    for row in db.execute("SELECT concept, MIN(rank) FROM form WHERE lang='en' AND source='wordnet' GROUP BY concept"):
-        rank_of[row[0]] = row[1]
+    # Wordnet Bahasa tidak punya urutan sense; pakai frekuensi korpus SemCor synset Inggrisnya (negatif = sering dulu).
+    rank_of = {sid(synset): -sum(lemma.count() for lemma in synset.lemmas()) for synset in wn.all_synsets()}
     for line in tab.read_text(encoding="utf-8").splitlines():
         if line.startswith("#"):
             continue
@@ -138,11 +138,23 @@ def _insert_wordnet(db: sqlite3.Connection, nltk_dir: Path) -> None:
         cid = wordnet_id(parts[0])
         if parts[1] == "ind:lemma":
             ind_forms.append((parts[2].replace("_", " ").lower(), "id", cid, "formal", None, None, None, None,
-                              rank_of.get(cid, 99), "wordnet"))
+                              rank_of.get(cid, 0), "wordnet"))
         elif parts[1] == "ind:def" and len(parts) >= 4:
             glosses.append((parts[3], cid))
     db.executemany("INSERT INTO form VALUES (?,?,?,?,?,?,?,?,?,?)", ind_forms)
     db.executemany("UPDATE concept SET gloss_id = ? WHERE id = ? AND gloss_id IS NULL", glosses)
+
+
+def _insert_hints(db: sqlite3.Connection, hints: dict[str, dict[str, str]]) -> None:
+    """Petunjuk sense tulisan tangan: kata → synset yang harus jadi makna utama (rank sangat kecil)."""
+    from nltk.corpus import wordnet as wn
+
+    for lang, table in hints.items():
+        for word, synset_name in table.items():
+            synset = wn.synset(synset_name)
+            cid = wordnet_id(f"{synset.offset()}-{synset.pos()}")
+            db.execute("INSERT INTO form VALUES (?,?,?,?,?,?,?,?,?,?)",
+                       (word, lang, cid, "formal", None, None, None, None, -10**6, "wordnet"))
 
 
 def _sense_rank(lemma) -> int:
